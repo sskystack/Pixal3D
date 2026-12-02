@@ -137,13 +137,7 @@ class Baseline:
         for key, stage in STAGES.items():
             model = pipeline.models[key]
             self.stages[id(model)] = stage
-            self.event_range(model, "forward", "dit")
-            for block in model.blocks:
-                self.event_range(block.self_attn, "forward", "self_attention_module",
-                                 self_attention=True)
-                for module in block.modules():
-                    if isinstance(module, torch.nn.Linear):
-                        self.event_range(module, "forward", "block_linear")
+            self.instrument_flow_model(model)
 
         for name in ("sparse_structure_sampler", "shape_slat_sampler", "tex_slat_sampler"):
             self.instrument_sampler(getattr(pipeline, name))
@@ -166,8 +160,17 @@ class Baseline:
         self.wrap(pipeline.models["sparse_structure_decoder"], "forward", "structure_decoder")
         self.wrap(pipeline.models["shape_slat_decoder"], "upsample", "shape_upsample")
 
+    def instrument_flow_model(self, model):
+        self.event_range(model, "forward", "dit")
+        for block in model.blocks:
+            self.event_range(block.self_attn, "forward", "self_attention_module",
+                             self_attention=True)
+            for module in block.modules():
+                if isinstance(module, torch.nn.Linear):
+                    self.event_range(module, "forward", "block_linear")
 
-def main():
+
+def main(baseline_factory=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--image", required=True)
     parser.add_argument("--output", required=True)
@@ -176,7 +179,7 @@ def main():
     parser.add_argument("--resolution", type=int, choices=(1024, 1536), default=1024)
     parser.add_argument("--low_vram", action="store_true")
     args = parser.parse_args()
-    baseline = Baseline()
+    baseline = Baseline() if baseline_factory is None else baseline_factory(args)
     original_init = inference.init_pipeline
 
     @wraps(original_init)
