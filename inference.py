@@ -112,14 +112,18 @@ def init_pipeline(model_path=MODEL_PATH, device="cuda", low_vram=False):
     return pipeline
 
 
-def configure_draft_attention2(pipeline, *, lr, hr, sparsity, fp16_ratio):
+def configure_draft_attention2(pipeline, *, lr, hr, sparsity, fp16_ratio, backend="anemoi"):
     if not (lr or hr):
         return
 
     from anemoi.layers.attention import QuantConfig, SparseConfig
 
     sparse_config = SparseConfig(sparsity_ratio=sparsity)
+    if fp16_ratio is None:
+        fp16_ratio = 0.0 if backend == "sparge-sm80" else 0.25
     quant_config = QuantConfig(int8_ratio=1.0 - fp16_ratio, fp16_ratio=fp16_ratio)
+    if backend == "sparge-sm80" and fp16_ratio != 0:
+        raise ValueError("sparge-sm80 uses INT8 QK and FP16 PV for all retained blocks; set FP16 ratio to 0")
     if quant_config.int8_ratio <= 0:
         raise ValueError("DraftAttention2 on SM89 requires a positive INT8 ratio")
 
@@ -131,6 +135,7 @@ def configure_draft_attention2(pipeline, *, lr, hr, sparsity, fp16_ratio):
                     "layer": layer,
                     "sparse_config": sparse_config,
                     "quant_config": quant_config,
+                    "backend": backend,
                 }
 
 
@@ -141,8 +146,10 @@ def add_draft_attention2_arguments(parser):
                         help="Use DraftAttention2 for HR shape self-attention.")
     parser.add_argument("--draftattention2-sparsity", type=float, default=0.5,
                         help="Fraction of attention blocks skipped by each enabled stage.")
-    parser.add_argument("--draftattention2-fp16-ratio", type=float, default=0.25,
-                        help="Fraction of retained blocks using FP16 instead of INT8/FP8.")
+    parser.add_argument("--draftattention2-fp16-ratio", type=float,
+                        help="Fraction of retained blocks in the high-precision Anemoi phase (default 0.25).")
+    parser.add_argument("--draftattention2-backend", choices=("anemoi", "sparge-sm80"),
+                        default="anemoi", help="Kernel used for the DraftAttention2 route.")
 
 # ============================================================================
 # Camera Estimation
@@ -218,13 +225,15 @@ def run_inference(
     draftattention2_lr: bool = False,
     draftattention2_hr: bool = False,
     draftattention2_sparsity: float = 0.5,
-    draftattention2_fp16_ratio: float = 0.25,
+    draftattention2_fp16_ratio: float | None = None,
+    draftattention2_backend: str = "anemoi",
 ):
     # Load models
     pipeline = init_pipeline(model_path, low_vram=low_vram)
     configure_draft_attention2(
         pipeline, lr=draftattention2_lr, hr=draftattention2_hr,
         sparsity=draftattention2_sparsity, fp16_ratio=draftattention2_fp16_ratio,
+        backend=draftattention2_backend,
     )
 
     # Preprocess image first — rembg loads to GPU for this call, then offloads.
@@ -355,4 +364,5 @@ if __name__ == "__main__":
         draftattention2_hr=args.draftattention2_hr,
         draftattention2_sparsity=args.draftattention2_sparsity,
         draftattention2_fp16_ratio=args.draftattention2_fp16_ratio,
+        draftattention2_backend=args.draftattention2_backend,
     )

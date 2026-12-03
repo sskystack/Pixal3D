@@ -1,10 +1,54 @@
-"""Run Anemoi on each sample's active voxels in their existing order."""
+"""Apply DraftAttention2 to each sample's active voxels in their existing order."""
 
+import math
 import torch
+from torch.nn import functional as F
 
 
-def draft_attention2(qkv, *, layer, sparse_config, quant_config):
-    from anemoi.layers.attention import VisualLayout, anemoi_attention
+def _pool_blocks(x, block_size):
+    length = x.shape[-2]
+    padding = -length % block_size
+    positions = torch.arange(length + padding, device=x.device).reshape(-1, block_size)
+    valid = positions < length
+    blocks = F.pad(x, (0, 0, 0, padding)).unflatten(-2, (-1, block_size))
+    mean = blocks.sum(dim=-2) / valid.sum(dim=-1, keepdim=True)
+    maximum = blocks.masked_fill(~valid.unsqueeze(-1), -torch.inf).amax(dim=-2)
+    return mean, maximum
+
+
+def _draft_block_mask(q, k, sparsity, maxpool_weight):
+    q_mean, q_max = _pool_blocks(q.float(), 128)
+    k_mean, k_max = _pool_blocks(k.float(), 64)
+    scale = q.shape[-1] ** -0.5
+    mean_prob = ((q_mean @ k_mean.transpose(-2, -1)) * scale).softmax(dim=-1)
+    max_prob = ((q_max @ k_max.transpose(-2, -1)) * scale).softmax(dim=-1)
+    scores = mean_prob.lerp(max_prob, maxpool_weight)
+    rows, cols = scores.shape[-2:]
+    retained = min(rows * cols, max(rows, math.floor((1.0 - sparsity) * rows * cols + 0.5)))
+    best = scores.argmax(dim=-1, keepdim=True)
+    mask = torch.zeros_like(scores, dtype=torch.bool).scatter_(-1, best, True)
+    if retained > rows:
+        ranked = scores.masked_fill(mask, -torch.inf).flatten(-2)
+        indices = ranked.topk(retained - rows, dim=-1, sorted=False).indices
+        mask.flatten(-2).scatter_(-1, indices, True)
+    return mask
+
+
+def _sparge_attention(q, k, v, sparse_config):
+    q, k, v = (t.transpose(0, 1).unsqueeze(0) for t in (q, k, v))
+    if q.size(-2) < 128:
+        return F.scaled_dot_product_attention(q, k, v).squeeze(0).transpose(0, 1)
+
+    from spas_sage_attn.core import block_sparse_sage2_attn_cuda
+
+    mask = _draft_block_mask(q, k, sparse_config.sparsity_ratio, sparse_config.maxpool_weight)
+    out = block_sparse_sage2_attn_cuda(q, k, v, mask_id=mask, pvthreshd=math.inf)
+    return out.squeeze(0).transpose(0, 1).to(q.dtype)
+
+
+def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi"):
+    if backend == "anemoi":
+        from anemoi.layers.attention import VisualLayout, anemoi_attention
 
     q, k, v = qkv.feats.unbind(dim=1)
     outputs = []
@@ -12,14 +56,18 @@ def draft_attention2(qkv, *, layer, sparse_config, quant_config):
         length = sample.stop - sample.start
         if length == 0:
             continue
-        outputs.append(anemoi_attention(
-            q[sample].unsqueeze(0),
-            k[sample].unsqueeze(0),
-            v[sample].unsqueeze(0),
-            layout=VisualLayout(video_shape=(1, 1, length)),
-            layer=layer,
-            sparse_config=sparse_config,
-            quant_config=quant_config,
-        ).squeeze(0))
+        if backend == "sparge-sm80":
+            out = _sparge_attention(q[sample], k[sample], v[sample], sparse_config)
+        else:
+            out = anemoi_attention(
+                q[sample].unsqueeze(0),
+                k[sample].unsqueeze(0),
+                v[sample].unsqueeze(0),
+                layout=VisualLayout(video_shape=(1, 1, length)),
+                layer=layer,
+                sparse_config=sparse_config,
+                quant_config=quant_config,
+            ).squeeze(0)
+        outputs.append(out)
 
     return qkv.replace(torch.cat(outputs, dim=0) if outputs else q)

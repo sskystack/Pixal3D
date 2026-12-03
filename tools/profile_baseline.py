@@ -205,7 +205,8 @@ def main():
                             draftattention2_lr=args.draftattention2_lr,
                             draftattention2_hr=args.draftattention2_hr,
                             draftattention2_sparsity=args.draftattention2_sparsity,
-                            draftattention2_fp16_ratio=args.draftattention2_fp16_ratio)
+                            draftattention2_fp16_ratio=args.draftattention2_fp16_ratio,
+                            draftattention2_backend=args.draftattention2_backend)
     torch.cuda.synchronize()
     baseline.record_peak()
     baseline.emit({"kind": "complete", "wall_s": time.perf_counter() - start,
