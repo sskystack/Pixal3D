@@ -1,4 +1,4 @@
-"""Profile one stock Pixal3D CLI inference without changing its configuration."""
+"""Profile one Pixal3D CLI inference using the selected attention backend."""
 
 import argparse
 import json
@@ -175,6 +175,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--resolution", type=int, choices=(1024, 1536), default=1024)
     parser.add_argument("--low_vram", action="store_true")
+    inference.add_draft_attention2_arguments(parser)
     args = parser.parse_args()
     baseline = Baseline()
     original_init = inference.init_pipeline
@@ -191,6 +192,7 @@ def main():
     baseline.wrap(inference.o_voxel.postprocess, "to_glb", "mesh_to_glb")
     baseline.instrument_attention(dense_attention, "scaled_dot_product_attention")
     baseline.instrument_attention(sparse_attention, "sparse_scaled_dot_product_attention")
+    baseline.instrument_attention(sparse_attention, "draft_attention2")
 
     start = time.perf_counter()
     baseline.emit({"kind": "config", "args": sys.argv[1:], "torch": torch.__version__,
@@ -199,7 +201,11 @@ def main():
                    "sparse_attention": os.environ["SPARSE_ATTN_BACKEND"]})
     inference.run_inference(image_path=args.image, output_path=args.output,
                             seed=args.seed, model_path=args.model_path,
-                            resolution=args.resolution, low_vram=args.low_vram)
+                            resolution=args.resolution, low_vram=args.low_vram,
+                            draftattention2_lr=args.draftattention2_lr,
+                            draftattention2_hr=args.draftattention2_hr,
+                            draftattention2_sparsity=args.draftattention2_sparsity,
+                            draftattention2_fp16_ratio=args.draftattention2_fp16_ratio)
     torch.cuda.synchronize()
     baseline.record_peak()
     baseline.emit({"kind": "complete", "wall_s": time.perf_counter() - start,

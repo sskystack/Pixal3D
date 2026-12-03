@@ -4,6 +4,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from .. import VarLenTensor, SparseTensor
 from .full_attn import sparse_scaled_dot_product_attention
+from .draft_attention2 import draft_attention2
 from .windowed_attn import sparse_windowed_scaled_dot_product_self_attention
 from .rope import SparseRotaryPositionEmbedder
 
@@ -58,6 +59,7 @@ class SparseMultiHeadAttention(nn.Module):
         self.shift_window = shift_window
         self.use_rope = use_rope
         self.qk_rms_norm = qk_rms_norm
+        self.draft_attention2_options = None
 
         if self._type == "self":
             self.to_qkv = nn.Linear(channels, channels * 3, bias=qkv_bias)
@@ -109,7 +111,10 @@ class SparseMultiHeadAttention(nn.Module):
                     q, k = self.rope(q, k)
                 qkv = qkv.replace(torch.stack([q.feats, k.feats, v.feats], dim=1))
             if self.attn_mode == "full":
-                h = sparse_scaled_dot_product_attention(qkv)
+                if self.draft_attention2_options is None:
+                    h = sparse_scaled_dot_product_attention(qkv)
+                else:
+                    h = draft_attention2(qkv, **self.draft_attention2_options)
             elif self.attn_mode == "windowed":
                 h = sparse_windowed_scaled_dot_product_self_attention(
                     qkv, self.window_size, shift_window=self.shift_window

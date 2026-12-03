@@ -111,6 +111,39 @@ def init_pipeline(model_path=MODEL_PATH, device="cuda", low_vram=False):
 
     return pipeline
 
+
+def configure_draft_attention2(pipeline, *, lr, hr, sparsity, fp16_ratio):
+    if not (lr or hr):
+        return
+
+    from anemoi.layers.attention import QuantConfig, SparseConfig
+
+    sparse_config = SparseConfig(sparsity_ratio=sparsity)
+    quant_config = QuantConfig(int8_ratio=1.0 - fp16_ratio, fp16_ratio=fp16_ratio)
+    if quant_config.int8_ratio <= 0:
+        raise ValueError("DraftAttention2 on SM89 requires a positive INT8 ratio")
+
+    for enabled, resolution in ((lr, 512), (hr, 1024)):
+        if enabled:
+            model = pipeline.models[f"shape_slat_flow_model_{resolution}"]
+            for layer, block in enumerate(model.blocks):
+                block.self_attn.draft_attention2_options = {
+                    "layer": layer,
+                    "sparse_config": sparse_config,
+                    "quant_config": quant_config,
+                }
+
+
+def add_draft_attention2_arguments(parser):
+    parser.add_argument("--draftattention2-lr", action="store_true",
+                        help="Use DraftAttention2 for LR shape self-attention.")
+    parser.add_argument("--draftattention2-hr", action="store_true",
+                        help="Use DraftAttention2 for HR shape self-attention.")
+    parser.add_argument("--draftattention2-sparsity", type=float, default=0.5,
+                        help="Fraction of attention blocks skipped by each enabled stage.")
+    parser.add_argument("--draftattention2-fp16-ratio", type=float, default=0.25,
+                        help="Fraction of retained blocks using FP16 instead of INT8/FP8.")
+
 # ============================================================================
 # Camera Estimation
 # ============================================================================
@@ -182,9 +215,17 @@ def run_inference(
     manual_fov: float = -1.0,
     low_vram: bool = False,
     resolution: int = -1,
+    draftattention2_lr: bool = False,
+    draftattention2_hr: bool = False,
+    draftattention2_sparsity: float = 0.5,
+    draftattention2_fp16_ratio: float = 0.25,
 ):
     # Load models
     pipeline = init_pipeline(model_path, low_vram=low_vram)
+    configure_draft_attention2(
+        pipeline, lr=draftattention2_lr, hr=draftattention2_hr,
+        sparsity=draftattention2_sparsity, fp16_ratio=draftattention2_fp16_ratio,
+    )
 
     # Preprocess image first — rembg loads to GPU for this call, then offloads.
     # MoGe is loaded afterwards so both never occupy VRAM at the same time.
@@ -298,6 +339,7 @@ if __name__ == "__main__":
                              "Reduces peak VRAM from ~18GB to ~10-12GB at the cost of slower inference.")
     parser.add_argument("--resolution", type=int, default=-1,
                         help="Pipeline resolution (1024 or 1536). Default: 1024 if --low_vram, else 1536.")
+    add_draft_attention2_arguments(parser)
 
     args = parser.parse_args()
 
@@ -309,4 +351,8 @@ if __name__ == "__main__":
         model_path=args.model_path,
         low_vram=args.low_vram,
         resolution=args.resolution,
+        draftattention2_lr=args.draftattention2_lr,
+        draftattention2_hr=args.draftattention2_hr,
+        draftattention2_sparsity=args.draftattention2_sparsity,
+        draftattention2_fp16_ratio=args.draftattention2_fp16_ratio,
     )
