@@ -46,11 +46,11 @@ def _sparge_attention(q, k, v, sparse_config):
     return out.squeeze(0).transpose(0, 1).to(q.dtype)
 
 
-def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi"):
+def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi", operands=None):
     if backend == "anemoi":
         from anemoi.layers.attention import VisualLayout, anemoi_attention
 
-    q, k, v = qkv.feats.unbind(dim=1)
+    q, k, v = qkv.feats.unbind(dim=1) if operands is None else operands
     outputs = []
     for sample in qkv.layout:
         length = sample.stop - sample.start
@@ -70,4 +70,6 @@ def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi
             ).squeeze(0)
         outputs.append(out)
 
+    if operands is not None and len(outputs) == 1:
+        return qkv.replace(outputs[0])
     return qkv.replace(torch.cat(outputs, dim=0) if outputs else q)

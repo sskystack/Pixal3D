@@ -102,6 +102,7 @@ class SparseMultiHeadAttention(nn.Module):
         if self._type == "self":
             qkv = self._linear(self.to_qkv, x)
             qkv = self._fused_pre(qkv, num_fused=3)
+            separate_qkv = None
             if self.qk_rms_norm or self.use_rope:
                 q, k, v = qkv.unbind(dim=-3)
                 if self.qk_rms_norm:
@@ -109,12 +110,19 @@ class SparseMultiHeadAttention(nn.Module):
                     k = self.k_rms_norm(k)
                 if self.use_rope:
                     q, k = self.rope(q, k)
-                qkv = qkv.replace(torch.stack([q.feats, k.feats, v.feats], dim=1))
+                parts = (q.feats, k.feats, v.feats)
+                if (self.attn_mode == "full" and self.draft_attention2_options is not None
+                        and self.draft_attention2_options.get("backend", "anemoi") == "anemoi"
+                        and q.feats.is_cuda and torch.cuda.get_device_capability(q.feats.device) == (8, 0)):
+                    # SM80 packs directly from independently strided Q, K and V.
+                    separate_qkv = parts
+                else:
+                    qkv = qkv.replace(torch.stack(parts, dim=1))
             if self.attn_mode == "full":
                 if self.draft_attention2_options is None:
                     h = sparse_scaled_dot_product_attention(qkv)
                 else:
-                    h = draft_attention2(qkv, **self.draft_attention2_options)
+                    h = draft_attention2(qkv, operands=separate_qkv, **self.draft_attention2_options)
             elif self.attn_mode == "windowed":
                 h = sparse_windowed_scaled_dot_product_self_attention(
                     qkv, self.window_size, shift_window=self.shift_window
