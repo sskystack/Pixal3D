@@ -38,3 +38,30 @@ for n in (1, 65, 257):
     err = (out - ref).norm() / ref.norm()
     print("public dispatcher", n, err.item(), flush=True)
     assert out.dtype == q.dtype and out.shape == q.shape and err < 0.025
+
+# Check the fused transforms separately: pooling must exclude padded slots,
+# including when every real value in the block is negative.
+from anemoi.layers.attention.mpa.backends.sm80_layout import pack, unpack
+from anemoi.layers.attention.mpa.executor import _pool_query
+from anemoi.layers.attention.mpa.layout import materialize_ragged_2d_layout
+
+for dtype in (torch.float16, torch.bfloat16):
+    layout = materialize_ragged_2d_layout(q.device, frames=2, height=11,
+                                          width=13, logical_block=64)
+    for d in (64, 128):
+        batch, heads = 2, 3
+        tensor = -torch.rand(batch, layout.inverse.numel(), 3, heads, d, device=q.device, dtype=dtype)
+        operand = tensor[:, :, 1]
+        reference = operand.index_select(1, layout.indices).transpose(1, 2).half()
+        reference = reference.masked_fill(~layout.slot_valid[:, None], 0).contiguous()
+        counts = layout.counts.expand(batch, -1).contiguous()
+        for maximum in (False, True):
+            packed, high = pack(operand, layout, maximum=maximum)
+            assert torch.equal(packed, reference)
+            if maximum:
+                assert torch.equal(high, _pool_query(reference, counts, maximum=True))
+            else:
+                assert high is None
+            expected = reference.index_select(2, layout.inverse).transpose(1, 2).to(dtype)
+            assert torch.equal(unpack(packed, layout.inverse, dtype), expected)
+print("Strided pack, negative MaxPool, padding and unpack passed.")

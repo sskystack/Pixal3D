@@ -1,9 +1,9 @@
 diff --git a/anemoi/layers/attention/mpa/backends/sm80.py b/anemoi/layers/attention/mpa/backends/sm80.py
 new file mode 100644
-index 0000000..87ef34f
+index 0000000..1dce491
 --- /dev/null
 +++ b/anemoi/layers/attention/mpa/backends/sm80.py
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,33 @@
 +"""Prefix-free Anemoi attention on SM80 (INT8 or FP16 QK, FP16 PV)."""
 +import torch
 +
@@ -14,6 +14,7 @@ index 0000000..87ef34f
 +def sm80_attention(q, k, v, shape, sparsity, int8_ratio, fp16_ratio, maxpool_weight):
 +    from .. import _cuda_sm80
 +    from ..executor import _pool_query
++    from .sm80_layout import pack, unpack
 +
 +    if q.shape != k.shape or q.shape != v.shape or q.size(-1) not in (64, 128):
 +        raise ValueError("SM80 self-attention requires matching BSHD tensors with D64 or D128")
@@ -25,20 +26,89 @@ index 0000000..87ef34f
 +                                          width=shape[2], logical_block=64)
 +    valid = layout.counts.expand(q.size(0), -1).contiguous()
 +
-+    def pack(t):
-+        physical = t.index_select(1, layout.indices).transpose(1, 2).to(torch.float16)
-+        return physical.masked_fill_(~layout.slot_valid[:, None], 0).contiguous()
-+
-+    qp, kp, vp = map(pack, (q, k, v))
-+    qmax = _pool_query(qp, valid, maximum=True) if maxpool_weight else None
-+    kmax = _pool_query(kp, valid, maximum=True) if maxpool_weight else None
-+    probability = _cuda_sm80.draft_probability(_pool_query(qp, valid), _pool_query(kp, valid),
-+                                               qmax, kmax, maxpool_weight)
++    qp, qmax = pack(q, layout, maximum=bool(maxpool_weight))
++    kp, kmax = pack(k, layout, maximum=bool(maxpool_weight))
++    vp, _ = pack(v, layout, maximum=False)
++    # Keep the reference FP32 reduction order: one FP16 ULP can change top-k ties.
++    qmean, kmean = _pool_query(qp, valid), _pool_query(kp, valid)
++    probability = _cuda_sm80.draft_probability(qmean, kmean, qmax, kmax, maxpool_weight)
 +    n16, n8, n4 = _route_counts(probability.size(-1) ** 2, sparsity_ratio=sparsity,
 +                                fp8_ratio=int8_ratio, fp16_ratio=fp16_ratio, nvfp4_ratio=0)
 +    ids, _, low, high = _cuda_sm80.route_precision(probability, n16, n8, n4, None, None, 0)
 +    output = _cuda_sm80.forward(qp, kp, vp, ids, low, high, valid)
-+    return output.index_select(2, layout.inverse).transpose(1, 2).to(q.dtype).contiguous()
++    return unpack(output, layout.inverse, q.dtype)
+diff --git a/anemoi/layers/attention/mpa/backends/sm80_layout.py b/anemoi/layers/attention/mpa/backends/sm80_layout.py
+new file mode 100644
+index 0000000..be6bff7
+--- /dev/null
++++ b/anemoi/layers/attention/mpa/backends/sm80_layout.py
+@@ -0,0 +1,66 @@
++"""Fused layout transforms for the SM80 Q64 executor."""
++import torch
++import triton
++import triton.language as tl
++
++
++@triton.jit
++def _pack_kernel(X, INDEX, COUNT, PACKED, MAXIMUM,
++                 BSTRIDE, TSTRIDE, HSTRIDE, DSTRIDE,
++                 HEADS: tl.constexpr, ROWS: tl.constexpr, DIM: tl.constexpr,
++                 MAXPOOL: tl.constexpr, WIDTH: tl.constexpr):
++    block = tl.program_id(0)
++    head = tl.program_id(1)
++    batch = tl.program_id(2)
++    row = tl.arange(0, 64)
++    col = tl.arange(0, WIDTH)
++    tile = block * 64 + row
++    logical = tl.load(INDEX + tile)
++    count = tl.load(COUNT + block)
++    values = tl.load(X + batch * BSTRIDE + head * HSTRIDE +
++                     logical[:, None] * TSTRIDE + col[None, :] * DSTRIDE,
++                     mask=row[:, None] < count, other=0).to(tl.float16)
++    bh = batch * HEADS + head
++    tl.store(PACKED + (bh * ROWS * 64 + tile[:, None]) * DIM + col[None, :], values)
++    if MAXPOOL:
++        pool_offset = (bh * ROWS + block) * DIM + col
++        maximum = tl.max(tl.where(row[:, None] < count, values.to(tl.float32),
++                                  -float('inf')), axis=0)
++        tl.store(MAXIMUM + pool_offset, maximum.to(tl.float16))
++
++
++
++def pack(x, layout, *, maximum):
++    batch, _, heads, dim = x.shape
++    rows = layout.counts.numel()
++    options = dict(device=x.device, dtype=torch.float16)
++    packed = torch.empty((batch, heads, rows * 64, dim), **options)
++    high = torch.empty((batch, heads, rows, dim), **options) if maximum else None
++    with torch.cuda.device(x.device):
++        _pack_kernel[(rows, heads, batch)](
++            x, layout.indices, layout.counts, packed,
++            high if maximum else packed,
++            *x.stride(), heads, rows, dim, maximum, dim, num_warps=8)
++    return packed, high
++
++
++@triton.jit
++def _unpack_kernel(X, INVERSE, OUT, N, PADDED, H: tl.constexpr, D: tl.constexpr,
++                   T: tl.constexpr):
++    t = tl.program_id(0) * T + tl.arange(0, T)
++    h = tl.program_id(1)
++    b = tl.program_id(2)
++    col = tl.arange(0, D)
++    physical = tl.load(INVERSE + t, mask=t < N, other=0)
++    x = tl.load(X + ((b * H + h) * PADDED + physical[:, None]) * D + col[None, :])
++    tl.store(OUT + ((b * N + t[:, None]) * H + h) * D + col[None, :],
++             x, mask=t[:, None] < N)
++
++
++def unpack(x, inverse, dtype):
++    b, h, padded, d = x.shape
++    n = inverse.numel()
++    out = torch.empty((b, n, h, d), dtype=dtype, device=x.device)
++    with torch.cuda.device(x.device):
++        _unpack_kernel[(triton.cdiv(n, 16), h, b)](x, inverse, out, n, padded, h, d, 16)
++    return out
 diff --git a/anemoi/layers/attention/mpa/executor.py b/anemoi/layers/attention/mpa/executor.py
 index 0feff92..7405d38 100644
 --- a/anemoi/layers/attention/mpa/executor.py
