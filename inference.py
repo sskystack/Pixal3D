@@ -124,7 +124,7 @@ def configure_draft_attention2(pipeline, *, lr, hr, sparsity, fp16_ratio, backen
     quant_config = QuantConfig(int8_ratio=1.0 - fp16_ratio, fp16_ratio=fp16_ratio)
     if backend == "sparge-sm80" and fp16_ratio != 0:
         raise ValueError("sparge-sm80 uses INT8 QK and FP16 PV for all retained blocks; set FP16 ratio to 0")
-    if quant_config.int8_ratio <= 0:
+    if quant_config.int8_ratio <= 0 and torch.cuda.get_device_capability() != (8, 0):
         raise ValueError("DraftAttention2 on SM89 requires a positive INT8 ratio")
 
     for enabled, resolution in ((lr, 512), (hr, 1024)):

@@ -1,0 +1,377 @@
+diff --git a/anemoi/layers/attention/mpa/backends/sm80.py b/anemoi/layers/attention/mpa/backends/sm80.py
+new file mode 100644
+index 0000000..87ef34f
+--- /dev/null
++++ b/anemoi/layers/attention/mpa/backends/sm80.py
+@@ -0,0 +1,35 @@
++"""Prefix-free Anemoi attention on SM80 (INT8 or FP16 QK, FP16 PV)."""
++import torch
++
++from ..layout import materialize_ragged_2d_layout
++from ..routing import _route_counts
++
++
++def sm80_attention(q, k, v, shape, sparsity, int8_ratio, fp16_ratio, maxpool_weight):
++    from .. import _cuda_sm80
++    from ..executor import _pool_query
++
++    if q.shape != k.shape or q.shape != v.shape or q.size(-1) not in (64, 128):
++        raise ValueError("SM80 self-attention requires matching BSHD tensors with D64 or D128")
++    if any(t.device != q.device or t.dtype != q.dtype for t in (k, v)):
++        raise ValueError("SM80 Q/K/V must share a device and dtype")
++    if q.dtype not in (torch.float16, torch.bfloat16):
++        raise TypeError("SM80 Q/K/V must be float16 or bfloat16")
++    layout = materialize_ragged_2d_layout(q.device, frames=shape[0], height=shape[1],
++                                          width=shape[2], logical_block=64)
++    valid = layout.counts.expand(q.size(0), -1).contiguous()
++
++    def pack(t):
++        physical = t.index_select(1, layout.indices).transpose(1, 2).to(torch.float16)
++        return physical.masked_fill_(~layout.slot_valid[:, None], 0).contiguous()
++
++    qp, kp, vp = map(pack, (q, k, v))
++    qmax = _pool_query(qp, valid, maximum=True) if maxpool_weight else None
++    kmax = _pool_query(kp, valid, maximum=True) if maxpool_weight else None
++    probability = _cuda_sm80.draft_probability(_pool_query(qp, valid), _pool_query(kp, valid),
++                                               qmax, kmax, maxpool_weight)
++    n16, n8, n4 = _route_counts(probability.size(-1) ** 2, sparsity_ratio=sparsity,
++                                fp8_ratio=int8_ratio, fp16_ratio=fp16_ratio, nvfp4_ratio=0)
++    ids, _, low, high = _cuda_sm80.route_precision(probability, n16, n8, n4, None, None, 0)
++    output = _cuda_sm80.forward(qp, kp, vp, ids, low, high, valid)
++    return output.index_select(2, layout.inverse).transpose(1, 2).to(q.dtype).contiguous()
+diff --git a/anemoi/layers/attention/mpa/executor.py b/anemoi/layers/attention/mpa/executor.py
+index 0feff92..7405d38 100644
+--- a/anemoi/layers/attention/mpa/executor.py
++++ b/anemoi/layers/attention/mpa/executor.py
+@@ -1246,6 +1246,13 @@ def execute_ragged_attention(
+     """Dispatch the stable routing configuration to the native backend."""
+ 
+     capability = tuple(torch.cuda.get_device_capability(query.device))
++    if capability == (8, 0):
++        from .backends.sm80 import sm80_attention
++
++        if prefix_tokens or query_block_size != 64 or nvfp4_ratio or smooth_k:
++            raise ValueError("SM80 supports prefix-free Q64 INT8/FP16 visual attention")
++        return sm80_attention(query, key, value, video_shape, sparsity_ratio,
++                              int8_ratio, fp16_ratio, maxpool_weight)
+     if capability == (12, 0):
+         ratios = (nvfp4_ratio, int8_ratio, 0.0, fp16_ratio)
+         phases = _sm120_phase_config(ratios)
+@@ -1292,7 +1299,7 @@ def execute_ragged_attention(
+             maxpool_weight=maxpool_weight,
+             enable_anchors=False,
+         )
+-    raise RuntimeError("Anemoi attention requires SM89 or SM120")
++    raise RuntimeError("Anemoi attention requires SM80, SM89 or SM120")
+ 
+ 
+ __all__ = [
+diff --git a/csrc/attention/cuda/sm120/h3_draft_probability.cu b/csrc/attention/cuda/sm120/h3_draft_probability.cu
+index 56b74f2..cd00cb8 100644
+--- a/csrc/attention/cuda/sm120/h3_draft_probability.cu
++++ b/csrc/attention/cuda/sm120/h3_draft_probability.cu
+@@ -686,6 +686,23 @@ torch::Tensor sm89_h3_draft_probability(
+       "sm89_h3_draft_probability");
+ }
+ 
++torch::Tensor sm80_h3_draft_probability(
++    torch::Tensor q_pool,
++    torch::Tensor k_pool,
++    std::optional<torch::Tensor> q_max_pool,
++    std::optional<torch::Tensor> k_max_pool,
++    double maxpool_weight) {
++  return h3_draft_probability_impl(
++      std::move(q_pool),
++      std::move(k_pool),
++      std::move(q_max_pool),
++      std::move(k_max_pool),
++      maxpool_weight,
++      8,
++      0,
++      "sm80_h3_draft_probability");
++}
++
+ namespace {
+ 
+ template <int TailCount>
+diff --git a/csrc/attention/cuda/sm80/attention.cu b/csrc/attention/cuda/sm80/attention.cu
+new file mode 100644
+index 0000000..3ec777f
+--- /dev/null
++++ b/csrc/attention/cuda/sm80/attention.cu
+@@ -0,0 +1,80 @@
++// Anemoi's Q64 mixed executor with INT8 QK and FP16 PV on Ampere.
++#include <ATen/cuda/CUDAContext.h>
++#include <c10/cuda/CUDAGuard.h>
++#include <torch/extension.h>
++
++#include "../sm89/api.h"
++#define MPA_SM80_HALF_PV 1
++#define MPA_CTA_Q 64
++#define MPA_WARP_Q 16
++#define MPA_K64_BLOCK_MODE 1
++#define MPA_ATTENTION_KERNEL_ENTRY attention_sm80_kernel
++#define MPA_ATTENTION_LAUNCH_ENTRY launch_attention_sm80
++#include "../sm89/mixed_attention.cuh"
++
++torch::Tensor sm80_h3_draft_probability(torch::Tensor q_pool,
++                                        torch::Tensor k_pool,
++                                        std::optional<torch::Tensor> q_max_pool,
++                                        std::optional<torch::Tensor> k_max_pool,
++                                        double maxpool_weight);
++
++// Stable global DraftMap route with compact Anchor correction. The returned
++// logical IDs are phase-packed but do not yet contain physical prefix blocks.
++std::tuple<torch::Tensor, torch::Tensor, torch::Tensor, torch::Tensor>
++sm80_h3_route_precision(torch::Tensor probability, int64_t n16, int64_t n8,
++                        int64_t n4, std::optional<torch::Tensor> anchors,
++                        std::optional<torch::Tensor> anchor_ids,
++                        int64_t anchor_count);
++
++namespace {
++using torch::Tensor;
++// ids and counts are produced by Anemoi's private route_probability.
++Tensor forward(Tensor q, Tensor k, Tensor v, Tensor ids, Tensor low,
++               Tensor high, Tensor valid) {
++  TORCH_CHECK(q.is_cuda() && q.dim() == 4 && q.scalar_type() == at::kHalf);
++  const auto b = q.size(0), h = q.size(1), n = q.size(2), d = q.size(3),
++             r = n / 64;
++  TORCH_CHECK(b > 0 && h > 0 && n > 0 && n % 64 == 0 && (d == 64 || d == 128));
++  TORCH_CHECK(q.sizes() == k.sizes() && q.sizes() == v.sizes() &&
++              k.scalar_type() == at::kHalf && v.scalar_type() == at::kHalf);
++  for (const auto& t : {q, k, v, ids, low, high, valid})
++    TORCH_CHECK(t.device() == q.device() && t.is_contiguous());
++  for (const auto& t : {ids, low, high, valid})
++    TORCH_CHECK(t.scalar_type() == at::kInt);
++  TORCH_CHECK(ids.sizes() == at::IntArrayRef({b, h, r, r}) &&
++              low.sizes() == at::IntArrayRef({b, h, r}) &&
++              high.sizes() == low.sizes() &&
++              valid.sizes() == at::IntArrayRef({b, r}));
++  c10::cuda::CUDAGuard guard(q.device());
++  const auto* prop = at::cuda::getDeviceProperties(q.get_device());
++  TORCH_CHECK(prop->major == 8 && prop->minor == 0, "requires SM80");
++  auto quantized = quantize_sm89_qk_int8(q, k, std::nullopt, 64);
++  const auto &q8 = std::get<0>(quantized), &qs = std::get<1>(quantized),
++             &k8 = std::get<2>(quantized), &ks = std::get<3>(quantized);
++  // The upstream kernel deliberately skips stores for empty global-top-k rows.
++  auto out = torch::zeros_like(q);
++  auto half_ptr = [](const Tensor& t) {
++    return reinterpret_cast<half*>(t.data_ptr<at::Half>());
++  };
++  auto launch = [&](auto dim) {
++    launch_attention_sm80<decltype(dim)::value, true, true, false>(
++        q8.data_ptr<int8_t>(), k8.data_ptr<int8_t>(), nullptr, half_ptr(q),
++        half_ptr(k), half_ptr(v), nullptr, half_ptr(out), ids.data_ptr<int>(),
++        low.data_ptr<int>(), ids.data_ptr<int>(), high.data_ptr<int>(),
++        qs.data_ptr<float>(), ks.data_ptr<float>(), nullptr,
++        valid.data_ptr<int>(), nullptr, 0, b, n, n, 0, h, h,
++        1.f / std::sqrt(float(d)), at::cuda::getCurrentCUDAStream());
++  };
++  if (d == 64)
++    launch(std::integral_constant<int, 64>{});
++  else
++    launch(std::integral_constant<int, 128>{});
++  C10_CUDA_KERNEL_LAUNCH_CHECK();
++  return out;
++}
++}  // namespace
++PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
++  m.def("forward", &forward);
++  m.def("draft_probability", &sm80_h3_draft_probability);
++  m.def("route_precision", &sm80_h3_route_precision);
++}
+diff --git a/csrc/attention/cuda/sm80/low_phase.inl b/csrc/attention/cuda/sm80/low_phase.inl
+new file mode 100644
+index 0000000..c9b64fb
+--- /dev/null
++++ b/csrc/attention/cuda/sm80/low_phase.inl
+@@ -0,0 +1,64 @@
++// Q64 x K64. The Q tile stays resident; K8 and V16 reuse the same
++// scratch region after the warp finishes reading the previous operand.
++if (low_iterations) {
++  LowQKSmem<HeadDim> sq(smem), sk(smem + kCtaQ * HeadDim);
++  HalfQKVSmem<HeadDim> sv(smem + kCtaQ * HeadDim);
++  constexpr unsigned lanes = HeadDim / kPackInt8;
++  constexpr unsigned rows = 32 / lanes;
++  constexpr unsigned per_warp = kCtaK / num_warps;
++  constexpr auto swizzle = HeadDim == 64 ? SwizzleMode::k64B : SwizzleMode::k128B;
++  const unsigned row = warp_id * per_warp + lane_id / lanes;
++  const unsigned col = lane_id % lanes;
++  auto load_i8 = [&](int8_t* ptr, LowQKSmem<HeadDim>& dest) {
++    auto offset = dest.get_permuted_offset(row, col);
++    load_global_to_share<lanes, rows, 1, per_warp / rows, swizzle,
++                         HeadDim / kPackInt8, kCtaK>(
++        ptr + row * HeadDim + col * kPackInt8, offset, HeadDim, dest, row, kCtaK);
++    cp_async::commit_group();
++    cp_async::wait_group<0>();
++    __syncthreads();
++  };
++  const unsigned qhead = batch_id * num_qo_heads + head_id;
++  const unsigned khead = batch_id * num_kv_heads + kv_head;
++  load_i8(q8 + (qhead * qo_len + query_block * kCtaQ) * HeadDim, sq);
++  const float qs = q_scale[qhead * num_query_blocks + query_block];
++  for (unsigned i = 0; i < low_iterations; ++i) {
++    const unsigned block = fp8_lut[metadata_row * num_physical_stages + i];
++    const unsigned start = (khead * kv_len + block * kCtaK) * HeadDim;
++    load_i8(k8 + start, sk);
++    auto qo = sq.get_permuted_offset(warp_id * kWarpQ + lane_id % 16, lane_id / 16);
++    auto ko = sk.get_permuted_offset(lane_id % 8 + lane_id / 16 * 8, lane_id / 8 % 2);
++    int32_t dots[num_tiles_q][num_tiles_k][8];
++    compute_int_qk<num_warps_q, num_warps_k, num_tiles_q, num_tiles_k,
++                   low_qk_inner, swizzle, HeadDim / kPackInt8, DataType::kInt8>(
++        sq, sk, dots, qo, ko);
++    __syncthreads();
++    const unsigned vr = warp_id * per_warp + lane_id / 8;
++    const unsigned vc = lane_id % 8;
++    auto vo = sv.get_permuted_offset(vr, vc);
++    load_global_to_share<8, 4, HeadDim / 64, per_warp / 4,
++                         SwizzleMode::k128B, HeadDim / kPackHalf, kCtaK>(
++        v16 + start + vr * HeadDim + vc * kPackHalf, vo, HeadDim, sv, vr, kCtaK);
++    cp_async::commit_group();
++    float rs[num_tiles_q][num_tiles_k][8];
++    const float dequant = qs * k_scale[khead * num_physical_stages + block];
++#pragma unroll
++    for (unsigned fq = 0; fq < num_tiles_q; ++fq)
++#pragma unroll
++      for (unsigned fk = 0; fk < num_tiles_k; ++fk)
++#pragma unroll
++        for (unsigned j = 0; j < 8; ++j)
++          rs[fq][fk][j] = dots[fq][fk][j] * dequant;
++    apply_out_of_bound_mask<num_tiles_q, num_tiles_k>(
++        2 * (lane_id % 4), rs, valid_k_counts[batch_id * num_physical_stages + block]);
++    update_mdo<num_tiles_q, num_tiles_k, num_tiles_v, false, false, false>(
++        rs, ro, m, d, base2_softmax_scale);
++    accumulate_d<num_tiles_q, num_tiles_k, ComputeUnit::kCudaCore>(rs, d);
++    pack_rs_fp16_inplace<num_tiles_q, num_tiles_k>(rs);
++    cp_async::wait_group<0>();
++    __syncthreads();
++    compute_fp16_sv_stage_tilewise<0, num_tiles_q, num_tiles_k, num_tiles_v,
++        SwizzleMode::k128B, HeadDim / kPackHalf>(sv, rs, ro);
++    __syncthreads();
++  }
++}
+diff --git a/csrc/attention/cuda/sm80/route.cu b/csrc/attention/cuda/sm80/route.cu
+new file mode 100644
+index 0000000..2a655f2
+--- /dev/null
++++ b/csrc/attention/cuda/sm80/route.cu
+@@ -0,0 +1,8 @@
++// Instantiate Anemoi's stable per-head DraftMap routing for Ampere.
++#define MPA_ROUTE_PRECISION_FUNCTION sm80_h3_route_precision
++#define MPA_MATERIALIZE_ROUTE_FUNCTION sm80_h3_materialize_route
++#define MPA_ROUTE_DEVICE_OK(p) ((p)->major == 8 && (p)->minor == 0)
++#define MPA_ROUTE_DEVICE_LABEL "SM80"
++#define MPA_ROUTE_THREADS 256
++#define MPA_IMPLICIT_HIGH_PREFIX 1
++#include "../sm120/h3_route_precision.cu"
+diff --git a/csrc/attention/cuda/sm89/mixed_attention_phase_composer.inl b/csrc/attention/cuda/sm89/mixed_attention_phase_composer.inl
+index d9830e5..8f398ce 100644
+--- a/csrc/attention/cuda/sm89/mixed_attention_phase_composer.inl
++++ b/csrc/attention/cuda/sm89/mixed_attention_phase_composer.inl
+@@ -8,6 +8,9 @@
+  * LUT cursors, metadata-derived values, and async-pipeline state stay in their
+  * lexical phase scope, and disabled phases disappear via if constexpr.
+  */
++#ifdef MPA_SM80_HALF_PV
++#include "../sm80/low_phase.inl"
++#else
+   // Phase: INT8 QK with E4M3 V. All copy-pipeline cursors, score fragments,
+   // and dequantization scales die before the precision transition below.
+   if constexpr (HasFp8) {
+@@ -440,6 +443,7 @@
+     }
+   }
+ 
++#endif
+   // Load future-phase metadata at its consuming boundary. In the mixed
+   // specialization, keeping this count live through the INT8 mainloop makes
+   // ptxas spill persistent softmax state. Pure FP16 keeps its entry load.
+@@ -500,6 +504,7 @@
+     }
+   }
+ 
++#ifndef MPA_SM80_HALF_PV
+   // Precision-boundary conversion: every executed FP8 phase leaves both the
+   // probability-offset domain and the quantized-V domain before the final
+   // normalize, including the compile-time FP8-only family.
+@@ -511,6 +516,7 @@
+     }
+   }
+ 
++#endif
+   if constexpr (HasFp8 && HasFp16 && kCtaQ == 128) {
+     handoff_online_softmax_registers(ro, m, d);
+   }
+diff --git a/csrc/attention/cuda/sm89/raster_preprocess.cu b/csrc/attention/cuda/sm89/raster_preprocess.cu
+index 96c7a92..9d009c5 100644
+--- a/csrc/attention/cuda/sm89/raster_preprocess.cu
++++ b/csrc/attention/cuda/sm89/raster_preprocess.cu
+@@ -155,11 +155,12 @@ Raster8x16Layout checked_layout(
+ void check_raster_and_grid(
+     const torch::Tensor& anchor,
+     int64_t patch_count,
+-    int64_t max_heads) {
++    int64_t max_heads, bool allow_sm80 = false) {
+   const cudaDeviceProp* properties =
+       at::cuda::getDeviceProperties(anchor.get_device());
+   TORCH_CHECK(
+-      mpa::attention::sm89_or_sm120_execution_device(properties),
++      mpa::attention::sm89_or_sm120_execution_device(properties) ||
++          (allow_sm80 && properties->major == 8 && properties->minor == 0),
+       "Raster preprocessing requires sm89 or sm120, found sm_",
+       properties->major,
+       properties->minor);
+@@ -1383,8 +1384,8 @@ quantize_sm89_qk_int8(
+       (query.size(2) + query_block_size - 1) / query_block_size;
+   const int64_t key_blocks = (key.size(2) + 63) / 64;
+   c10::cuda::CUDAGuard device_guard(query.device());
+-  check_raster_and_grid(query, query_blocks, query.size(1));
+-  check_raster_and_grid(key, key_blocks, key.size(1));
++  check_raster_and_grid(query, query_blocks, query.size(1), true);
++  check_raster_and_grid(key, key_blocks, key.size(1), true);
+   auto q8 = torch::empty_like(query, query.options().dtype(at::ScalarType::Char));
+   auto k8 = torch::empty_like(key, key.options().dtype(at::ScalarType::Char));
+   auto q_scale = torch::empty(
+diff --git a/setup.py b/setup.py
+index a8622d6..9e95950 100644
+--- a/setup.py
++++ b/setup.py
+@@ -25,7 +25,7 @@ def _requested_components() -> set[str]:
+         "attention": ("sm89",),
+         "sm120": ("sm89", "sm120_q64"),
+     }
+-    known = {"sm89", "sm120_q64", *aliases}
++    known = {"sm80", "sm89", "sm120_q64", *aliases}
+     unknown = requested - known
+     if unknown:
+         raise RuntimeError(
+@@ -45,7 +45,7 @@ def _extensions():
+         return [], {}
+ 
+     components = _requested_components()
+-    default_arch = "12.0a" if "sm120_q64" in components else "8.9"
++    default_arch = "12.0a" if "sm120_q64" in components else ("8.0" if components == {"sm80"} else "8.9")
+     os.environ["TORCH_CUDA_ARCH_LIST"] = os.environ.get(
+         "MPA_CUDA_ARCH_LIST",
+         os.environ.get(
+@@ -67,6 +67,20 @@ def _extensions():
+ 
+     modules = []
+ 
++    if "sm80" in components:
++        cuda = ROOT / "csrc" / "attention" / "cuda"
++        modules.append(CUDAExtension(
++            name="anemoi.layers.attention.mpa._cuda_sm80",
++            sources=[_source(cuda / "sm80" / "attention.cu"),
++                     _source(cuda / "sm89" / "raster_preprocess.cu"),
++                     _source(cuda / "sm80" / "route.cu"),
++                     _source(cuda / "sm120" / "h3_draft_probability.cu")],
++            extra_compile_args={"nvcc": ["-O3", "-std=c++17", "--use_fast_math",
++                                         "-U__CUDA_NO_HALF_OPERATORS__",
++                                         "-U__CUDA_NO_HALF_CONVERSIONS__",
++                                         "-Xcompiler", "-include,cassert"]},
++        ))
++
+     if "sm89" in components:
+         attention = ROOT / "csrc" / "attention" / "cuda"
+         sm89 = attention / "sm89"
