@@ -1,0 +1,46 @@
+{
+  "10_img": {
+    "sdpa": {
+      "surface": 109052,
+      "filled": 112282
+    },
+    "hr": {
+      "surface": 101082,
+      "filled": 103525
+    },
+    "unfilled_surface_iou": 0.7867777730538668
+  },
+  "4_img": {
+    "sdpa": {
+      "surface": 78691,
+      "filled": 104681
+    },
+    "hr": {
+      "surface": 75607,
+      "filled": 77360
+    },
+    "unfilled_surface_iou": 0.8347840563165906
+  },
+  "1_img": {
+    "sdpa": {
+      "surface": 71212,
+      "filled": 71958
+    },
+    "hr": {
+      "surface": 67923,
+      "filled": 68517
+    },
+    "unfilled_surface_iou": 0.800797276833672
+  },
+  "0_img": {
+    "sdpa": {
+      "surface": 76232,
+      "filled": 418751
+    },
+    "hr": {
+      "surface": 74327,
+      "filled": 74412
+    },
+    "unfilled_surface_iou": 0.8103867057861575
+  }
+}

@@ -1,0 +1,4 @@
+{"image": "0_img", "mse_by_order": [0.3037177324295044, 0.3037177324295044], "bitwise_repeat": {"sdpa": true, "hr": true}}
+{"image": "1_img", "mse_by_order": [0.34230121970176697, 0.34230121970176697], "bitwise_repeat": {"sdpa": true, "hr": true}}
+{"image": "4_img", "mse_by_order": [0.29023098945617676, 0.29023098945617676], "bitwise_repeat": {"sdpa": true, "hr": true}}
+{"image": "10_img", "mse_by_order": [0.39888691902160645, 0.39888691902160645], "bitwise_repeat": {"sdpa": true, "hr": true}}
