@@ -19,7 +19,7 @@ fn=getattr(owner,name); src=inspect.getsource(fn); a=src.index(start);b=src.inde
 origop=getattr(opowner,opname)
 def catch(*args,**kwargs):
  global op,route
- route=tuple(sys._getframe(1).f_locals[k.strip()] for k in ids.split(','))
+ caller=sys._getframe(1).f_locals;route=tuple(caller[k.strip()] for k in ids.split(','))
  op=lambda:origop(*args,**kwargs);return op()
 setattr(opowner,opname,catch)
 import sys
