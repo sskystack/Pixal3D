@@ -59,10 +59,12 @@ def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi
         if backend == "sparge-sm80":
             out = _sparge_attention(q[sample], k[sample], v[sample], sparse_config)
         else:
+            query, key, value = (t[sample].unsqueeze(0) for t in (q, k, v))
+            if torch.cuda.get_device_capability(q.device) == (8, 9):
+                # SM89's native packer expects contiguous BSHD inputs.
+                query, key, value = (t.contiguous() for t in (query, key, value))
             out = anemoi_attention(
-                q[sample].unsqueeze(0),
-                k[sample].unsqueeze(0),
-                v[sample].unsqueeze(0),
+                query, key, value,
                 layout=VisualLayout(video_shape=(1, 1, length)),
                 layer=layer,
                 sparse_config=sparse_config,
