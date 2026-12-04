@@ -1,0 +1,4 @@
+f18c69e21f7b616d25dfcb4006387d859aafd3ca
+index, name, memory.free [MiB]
+7, NVIDIA A100-SXM4-80GB, 52424 MiB
+RESULT torch.Size([1, 3204, 12, 128]) {"sdpa": 0.34828799962997437, "fixed": 0.3360639959573746, "online": 0.6370559930801392, "core": 0.22592000663280487}
