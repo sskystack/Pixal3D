@@ -1,0 +1,25 @@
+{
+  "image": "0_img",
+  "mode": "neighbor_bf16",
+  "mesh_reused": false,
+  "previous_geometry_input": {
+    "exact": false,
+    "source": null
+  },
+  "cd_mean_unsquared": 0.0031229117500920457,
+  "voxel_iou": 0.1705741320735943,
+  "surface_f1": 0.995476745288705,
+  "surface_precision": 0.99728,
+  "surface_recall": 0.99368,
+  "reference_cells": 418795,
+  "prediction_cells": 75302,
+  "intersection_cells": 71999,
+  "union_cells": 422098,
+  "samples_per_mesh": 100000,
+  "seed": 42,
+  "voxel_resolution": 128,
+  "reference_longest_side": 0.9188569188117981,
+  "voxel_pitch": 0.007178569678217173,
+  "threshold_fraction": 0.01,
+  "threshold_distance": 0.009188569188117982
+}

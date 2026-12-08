@@ -159,15 +159,17 @@ def run(args):
                              logical_block=BLOCK, enable_anchors=False)
         candidate, _ = build_layout(noise.coords, native)
         selected = torch.tensor([12105, 8069, 2923, 4437], device=noise.coords.device) if name == "0_img" else None
-        if selected is not None:
+        if selected is not None and not args.shape_only_fixture:
             assert noise.coords[selected, 1:].tolist() == [[48, 31, 51], [34, 18, 58], [16, 41, 38], [22, 52, 31]]
             probe = run_probe(model, sampler, noise, cond, neg, sampler_cfg["params"], native, candidate, selected)
             (args.output / "probe.json").write_text(json.dumps(probe, indent=2, allow_nan=False) + "\n")
             print("FP32_PROBE_DONE", flush=True)
         metrics = []
         modes = ("original", "bf16") if args.bf16 else ("original", "fp32", "log")
-        for layout_name, mode in [("native", "sdpa"), *((l, m) for l in ("native", "neighbor")
-                                                      for m in modes)]:
+        variants = [("native", "sdpa"), *((l, m) for l in ("native", "neighbor") for m in modes)]
+        if args.shape_only_fixture:
+            variants = [("native", "sdpa"), ("neighbor", "original"), ("neighbor", "bf16")]
+        for layout_name, mode in variants:
             torch.set_rng_state(rng[0])
             torch.cuda.set_rng_state(rng[1])
             layout = candidate if layout_name == "neighbor" else native
@@ -189,6 +191,10 @@ def run(args):
             assert runner is None or runner.calls == 630
             observed = outcome.samples.feats.float()
             assert torch.isfinite(observed).all()
+            if args.shape_only_fixture:
+                dst = args.output / name / mode
+                dst.mkdir(parents=True, exist_ok=True)
+                torch.save((noise.coords.cpu(), observed.cpu()), dst / "shape_hr.pt")
             if mode == "sdpa":
                 reference = observed
             mse = (observed - reference).square().mean().item()
@@ -206,5 +212,6 @@ if __name__ == "__main__":
     for flag in ("model", "coords", "conditions", "output"):
         parser.add_argument("--" + flag, required=True, type=Path)
     parser.add_argument("--bf16", action="store_true")
+    parser.add_argument("--shape-only-fixture", action="store_true", help="Save a matched SDPA and neighbor latent triplet")
     parser.add_argument("samples", nargs="+")
     run(parser.parse_args())

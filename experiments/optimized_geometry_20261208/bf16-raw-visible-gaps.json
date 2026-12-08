@@ -1,0 +1,35 @@
+[
+  {
+    "azimuth": 25,
+    "fp16_draftmap": {
+      "silhouette_iou": 0.9191020983571002,
+      "reference_interior_missing_fraction": 0.06433704551368881
+    },
+    "bf16_draftmap": {
+      "silhouette_iou": 0.9869604289427815,
+      "reference_interior_missing_fraction": 0.0028425203680596794
+    }
+  },
+  {
+    "azimuth": 115,
+    "fp16_draftmap": {
+      "silhouette_iou": 0.9420907684762515,
+      "reference_interior_missing_fraction": 0.04193774337543926
+    },
+    "bf16_draftmap": {
+      "silhouette_iou": 0.9852093810470939,
+      "reference_interior_missing_fraction": 0.0037218634248266692
+    }
+  },
+  {
+    "azimuth": 215,
+    "fp16_draftmap": {
+      "silhouette_iou": 0.9216171566110001,
+      "reference_interior_missing_fraction": 0.06446095134251056
+    },
+    "bf16_draftmap": {
+      "silhouette_iou": 0.9876347514876069,
+      "reference_interior_missing_fraction": 0.0036118304484121576
+    }
+  }
+]
