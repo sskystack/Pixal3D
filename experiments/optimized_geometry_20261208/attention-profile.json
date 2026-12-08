@@ -1,0 +1,91 @@
+{
+  "image": "0_img",
+  "seed": 42,
+  "steps": 12,
+  "modes": {
+    "sdpa": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.32848281401395796
+      },
+      "hr": {
+        "tokens": 13731,
+        "calls": 630,
+        "self_backend_s": 4.851082272052765
+      }
+    },
+    "lr50": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.21677465531229972
+      },
+      "hr": {
+        "tokens": 13630,
+        "calls": 630,
+        "self_backend_s": 4.828812331676483
+      }
+    },
+    "hr50": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.33036390697956086
+      },
+      "hr": {
+        "tokens": 13731,
+        "calls": 630,
+        "self_backend_s": 1.563168767929077
+      }
+    },
+    "lrhr50": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.21683199968934058
+      },
+      "hr": {
+        "tokens": 13630,
+        "calls": 630,
+        "self_backend_s": 1.5356385262012482
+      }
+    },
+    "lr80": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.16609894424676896
+      },
+      "hr": {
+        "tokens": 13809,
+        "calls": 630,
+        "self_backend_s": 4.873867237091065
+      }
+    },
+    "hr80": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.3303280678987503
+      },
+      "hr": {
+        "tokens": 13731,
+        "calls": 630,
+        "self_backend_s": 0.8253102084398269
+      }
+    },
+    "lrhr80": {
+      "lr": {
+        "tokens": 3208,
+        "calls": 630,
+        "self_backend_s": 0.16443084794282914
+      },
+      "hr": {
+        "tokens": 13809,
+        "calls": 630,
+        "self_backend_s": 0.8279234552383423
+      }
+    }
+  }
+}
