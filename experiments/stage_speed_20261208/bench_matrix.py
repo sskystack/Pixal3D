@@ -17,6 +17,8 @@ def run(args):
     sampler = getattr(samplers, sampler_cfg["name"])(**sampler_cfg["args"])
     bench = StageBenchmark(args)
     for stage, resolution, ratios in (("lr", 512, (.5, .8)), ("hr", 1024, (.5,))):
+        if args.stage and args.stage != stage:
+            continue
         stem = args.model / cfg["models"][f"shape_slat_flow_model_{resolution}"]
         model = models.from_pretrained(str(stem)).eval().cuda()
         for name in args.samples:
@@ -41,5 +43,6 @@ if __name__ == "__main__":
     for field in ("repo", "model", "coords", "conditions"):
         parser.add_argument("--" + field, required=True, type=Path)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--stage", choices=("lr", "hr"))
     parser.add_argument("samples", nargs="+")
     run(parser.parse_args())
