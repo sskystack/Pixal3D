@@ -1,0 +1,266 @@
+{
+  "gpu": "RTX 4090 SM89, device 2",
+  "base_repository": "71baff1",
+  "researchboost": "f55512babed53dbe80f81c76eebcbf94b439b44a",
+  "anemoi": "97a1c8b, SM89 extension built with CUDA 12.8",
+  "steps": 12,
+  "dit_forwards": 21,
+  "self_attention_calls": 630,
+  "noise_seed": 42,
+  "image": "0_img.png",
+  "conditions_sha256": {
+    "conditions_lr.pt": "ce811b5fbb342017fa7b3150457cd35a946d8de677ce41b091af4f9c9bd46625",
+    "conditions_hr.pt": "93f34f625840a8ac104439ed92170c18bd8b787e28fa5cc4a40b11eb529f6b3c"
+  },
+  "runs": {
+    "controlled": [
+      {
+        "stage": "lr",
+        "fixture": "real_coords_synthetic_condition",
+        "tokens": 3208,
+        "ratio": 0.8,
+        "times_s": {
+          "sdpa": [
+            1.9539004719699733,
+            1.9610918299877085,
+            1.964601251995191
+          ],
+          "current": [
+            1.8858443039935082,
+            1.8914138620020822,
+            1.8776504129637033
+          ],
+          "graph": [
+            1.7680548279895447,
+            1.7700493919546716,
+            1.7743914470192976
+          ]
+        },
+        "median_s": {
+          "sdpa": 1.9610918299877085,
+          "current": 1.8858443039935082,
+          "graph": 1.7700493919546716
+        },
+        "against_current": {
+          "exact": true,
+          "mse": 0.0,
+          "max_abs": 0.0
+        },
+        "against_sdpa": {
+          "current": {
+            "exact": false,
+            "mse": 0.2568027675151825,
+            "max_abs": 3.4688706398010254
+          },
+          "graph": {
+            "exact": false,
+            "mse": 0.2568027675151825,
+            "max_abs": 3.4688706398010254
+          }
+        },
+        "capture_seconds": 0.053866908012423664,
+        "percent_faster_than_sdpa": 9.74163652674206,
+        "percent_faster_than_current": 6.140215912502778
+      },
+      {
+        "stage": "hr",
+        "fixture": "real_coords_synthetic_condition",
+        "tokens": 13731,
+        "ratio": 0.5,
+        "times_s": {
+          "sdpa": [
+            13.6600133140455,
+            13.712875369004905,
+            13.721651141997427
+          ],
+          "current": [
+            10.579616087023169,
+            10.583535794052295,
+            10.616167678963393
+          ],
+          "direct": [
+            10.25783889403101,
+            10.26758017897373,
+            10.288332837983035
+          ]
+        },
+        "median_s": {
+          "sdpa": 13.712875369004905,
+          "current": 10.583535794052295,
+          "direct": 10.26758017897373
+        },
+        "against_current": {
+          "exact": true,
+          "mse": 0.0,
+          "max_abs": 0.0
+        },
+        "against_sdpa": {
+          "current": {
+            "exact": false,
+            "mse": 0.08074457943439484,
+            "max_abs": 3.270174026489258
+          },
+          "direct": {
+            "exact": false,
+            "mse": 0.08074457943439484,
+            "max_abs": 3.270174026489258
+          }
+        },
+        "capture_seconds": 0.0,
+        "percent_faster_than_sdpa": 25.124527842049417,
+        "percent_faster_than_current": 2.9853502763804607
+      }
+    ],
+    "real-image": [
+      {
+        "stage": "lr",
+        "fixture": "real_image_condition_fixed_coords",
+        "tokens": 3208,
+        "ratio": 0.8,
+        "times_s": {
+          "sdpa": [
+            1.9647613569977693,
+            1.9753349899547175,
+            1.9786034579738043
+          ],
+          "current": [
+            2.0244369140127674,
+            1.9729684510384686,
+            1.970984262006823
+          ],
+          "graph": [
+            1.797622664947994,
+            1.7850679580005817,
+            1.7885451770271175
+          ]
+        },
+        "median_s": {
+          "sdpa": 1.9753349899547175,
+          "current": 1.9729684510384686,
+          "graph": 1.7885451770271175
+        },
+        "against_current": {
+          "exact": true,
+          "mse": 0.0,
+          "max_abs": 0.0
+        },
+        "against_sdpa": {
+          "current": {
+            "exact": false,
+            "mse": 0.6032024025917053,
+            "max_abs": 5.962444305419922
+          },
+          "graph": {
+            "exact": false,
+            "mse": 0.6032024025917053,
+            "max_abs": 5.962444305419922
+          }
+        },
+        "capture_seconds": 0.06125750398496166,
+        "cold_graph_sampler_s": 1.8512544590048492,
+        "percent_faster_than_sdpa": 9.45610814760498,
+        "percent_faster_than_current": 9.347502435443422
+      },
+      {
+        "stage": "hr",
+        "fixture": "real_image_condition_fixed_coords",
+        "tokens": 13731,
+        "ratio": 0.5,
+        "times_s": {
+          "sdpa": [
+            13.696116963983513,
+            13.72053379600402,
+            13.734414868988097
+          ],
+          "current": [
+            10.6047475389787,
+            10.610901370004285,
+            10.62848449300509
+          ],
+          "direct": [
+            10.281177291006315,
+            10.288648370013107,
+            10.295018785982393
+          ]
+        },
+        "median_s": {
+          "sdpa": 13.72053379600402,
+          "current": 10.610901370004285,
+          "direct": 10.288648370013107
+        },
+        "against_current": {
+          "exact": true,
+          "mse": 0.0,
+          "max_abs": 0.0
+        },
+        "against_sdpa": {
+          "current": {
+            "exact": false,
+            "mse": 0.3414258360862732,
+            "max_abs": 5.0030951499938965
+          },
+          "direct": {
+            "exact": false,
+            "mse": 0.3414258360862732,
+            "max_abs": 5.0030951499938965
+          }
+        },
+        "capture_seconds": 0.0,
+        "cold_graph_sampler_s": null,
+        "percent_faster_than_sdpa": 25.01276901479167,
+        "percent_faster_than_current": 3.036999296800069
+      }
+    ],
+    "real-image-lr50": [
+      {
+        "stage": "lr",
+        "fixture": "real_image_condition_fixed_coords",
+        "tokens": 3208,
+        "ratio": 0.5,
+        "times_s": {
+          "sdpa": [
+            1.974280430993531,
+            1.988336773996707,
+            1.9937727730139159
+          ],
+          "current": [
+            1.892955299001187,
+            1.8928698939853348,
+            1.8989525370416231
+          ],
+          "graph": [
+            1.8381017060019076,
+            1.8465411399956793,
+            1.853545593970921
+          ]
+        },
+        "median_s": {
+          "sdpa": 1.988336773996707,
+          "current": 1.892955299001187,
+          "graph": 1.8465411399956793
+        },
+        "against_current": {
+          "exact": true,
+          "mse": 0.0,
+          "max_abs": 0.0
+        },
+        "against_sdpa": {
+          "current": {
+            "exact": false,
+            "mse": 0.27101320028305054,
+            "max_abs": 5.50250244140625
+          },
+          "graph": {
+            "exact": false,
+            "mse": 0.27101320028305054,
+            "max_abs": 5.50250244140625
+          }
+        },
+        "capture_seconds": 0.04719230899354443,
+        "cold_graph_sampler_s": 1.8981312839896418,
+        "percent_faster_than_sdpa": 7.131369084725414,
+        "percent_faster_than_current": 2.4519416295777363
+      }
+    ]
+  }
+}
