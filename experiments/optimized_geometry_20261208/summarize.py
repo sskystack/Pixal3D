@@ -93,7 +93,7 @@ if __name__ == "__main__":
     (args.output / "summary.json").write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
     with (args.output / "per_sample.csv").open("w") as f:
         rows = result["per_sample"]
-        writer = csv.DictWriter(f, fieldnames=rows[0].keys())
+        writer = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     for row in result["mean"]:
