@@ -103,12 +103,12 @@ def replay(qkv, order, inverse, ratio, layer):
     return {"mask": mask, "block": token_blocks, "mixed": output.permute(1, 0, 2).float()}
 
 
-def diagnose_snapshot(qkv, order, inverse, layer):
+def diagnose_snapshot(qkv, order, inverse, layer, *, alternate="morton", ratios=(.5, .8), coords=None):
     tokens, _, heads, dim = qkv.shape
     identity = torch.arange(tokens, device=qkv.device)
-    layouts = {"native": (identity, identity), "morton": (order, inverse)}
+    layouts = {"native": (identity, identity), alternate: (order, inverse)}
     variants = {(name, ratio): replay(qkv, *perm, ratio, layer)
-                for name, perm in layouts.items() for ratio in (.5, .8)}
+                for name, perm in layouts.items() for ratio in ratios}
     q, k, v = [x.permute(1, 0, 2).float().contiguous() for x in qkv.unbind(1)]
     scale = dim ** -0.5
     # Independent small control for the permutation and dense reference.
@@ -120,7 +120,10 @@ def diagnose_snapshot(qkv, order, inverse, layer):
     for entry in variants.values():
         entry["mass"] = []
         entry["error_sums"] = torch.zeros(4, device=qkv.device, dtype=torch.float64)
+        if coords is not None:
+            entry["retained_near_far"] = torch.zeros(2, device=qkv.device, dtype=torch.float64)
     dense_l2 = torch.zeros((), device=qkv.device, dtype=torch.float64)
+    dense_near_far = torch.zeros(2, device=qkv.device, dtype=torch.float64)
 
     for left in range(0, tokens, 256):
         segment = slice(left, min(left + 256, tokens))
@@ -128,11 +131,24 @@ def diagnose_snapshot(qkv, order, inverse, layer):
         probabilities = logits.softmax(-1)
         dense = probabilities @ v
         dense_l2 += dense.square().sum(dtype=torch.float64)
+        if coords is not None:
+            near = torch.ones((dense.size(1), tokens), dtype=torch.bool, device=qkv.device)
+            far = torch.zeros_like(near)
+            for axis in range(3):
+                delta = (coords[segment, axis, None] - coords[None, :, axis]).abs()
+                near &= delta <= 1
+                far |= delta >= 8
+            dense_near_far += torch.stack(((probabilities * near).sum(dtype=torch.float64),
+                                           (probabilities * far).sum(dtype=torch.float64)))
         for entry in variants.values():
             block = entry["block"]
             selected = entry["mask"][coordinates, block[segment, None], block[None, :]]
-            mass = (probabilities * selected).sum(-1)
+            kept = probabilities * selected
+            mass = kept.sum(-1)
             entry["mass"].append(mass)
+            if coords is not None:
+                entry["retained_near_far"] += torch.stack(((kept * near).sum(dtype=torch.float64),
+                                                          (kept * far).sum(dtype=torch.float64)))
             nonempty = selected.any(-1, keepdim=True)
             masked_logits = logits.masked_fill(~selected, -torch.inf)
             # Normalize on retained logits directly. The dense softmax can underflow
@@ -158,12 +174,17 @@ def diagnose_snapshot(qkv, order, inverse, layer):
         assert not (mass[~nonempty] != 0).any()
         route, numeric, total, interaction = (entry["error_sums"] / (tokens * heads * dim)).tolist()
         assert abs(route + numeric + interaction - total) < 1e-5 * max(total, 1e-8)
+        extra = {}
+        if coords is not None:
+            assert torch.all(dense_near_far > 0)
+            retention = (entry["retained_near_far"] / dense_near_far).tolist()
+            extra = {"near_dense_mass_recall": retention[0], "far_dense_mass_recall": retention[1]}
         rows.append({
             "grouping": name, "sparsity_pct": int(ratio * 100),
             "retained_dense_mass": mass.mean().item(), "mass_p05": torch.quantile(mass.flatten(), .05).item(),
             "empty_queries": (~nonempty).float().mean().item(), "dense_power": reference_power,
             "zero_mass_nonempty_queries": ((mass == 0) & nonempty).float().mean().item(),
-            "mask_mse": route, "numeric_mse": numeric, "mixed_mse": total, "interaction": interaction,
+            "mask_mse": route, "numeric_mse": numeric, "mixed_mse": total, "interaction": interaction, **extra,
         })
     return rows
 
