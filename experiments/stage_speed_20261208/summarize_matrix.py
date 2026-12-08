@@ -37,6 +37,26 @@ def read_matrix(path):
     return results
 
 
+def read_focused(path):
+    if path is None:
+        return []
+    lines = path.read_text().splitlines()
+    assert lines[-1] == "CROSS_SAMPLE_BENCH_DONE", path
+    rows = [json.loads(line[7:]) for line in lines if line.startswith("RESULT ")]
+    assert [r["ratio"] for r in rows] == [0.5, 0.8]
+    for row in rows:
+        assert row["stage"] == "lr" and row["tokens"] == 2547
+        pairs = row["cold_pairs_s"]
+        assert len(pairs) == 5
+        assert row["against_current"] == {"exact": True, "mse": 0.0, "max_abs": 0.0}
+        assert row["against_sdpa"]["graph"] == row["against_sdpa"]["current"]
+        deltas = [100 * (1 - pair["graph"] / pair["sdpa"]) for pair in pairs]
+        row["cold_paired_percent_less_vs_sdpa"] = deltas
+        row["cold_paired_median_percent_less_vs_sdpa"] = statistics.median(deltas)
+        row["cold_graph_faster_pairs"] = sum(delta > 0 for delta in deltas)
+    return rows
+
+
 def summarize(args):
     reference = json.loads(args.previous.read_text())["runs"]
     first = [{"sample": "0_img", **row}
@@ -84,7 +104,8 @@ def summarize(args):
     result = {"source_0_img": "5baebb7", "hardware": "RTX 4090 GPU 2",
               "conditions": "official image features and previously captured fixed SDPA voxel coordinates",
               "steps": 12, "forwards": 21, "self_attention_calls": 630, "noise_seed": 42,
-              "groups": summaries, "per_sample": flat, "raw": rows}
+              "groups": summaries, "per_sample": flat, "raw": rows,
+              "focused_1_img": read_focused(args.focused)}
     args.json.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     for row in flat:
         print(row)
@@ -94,4 +115,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for name in ("matrix", "previous", "csv", "json"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--focused", type=Path)
     summarize(parser.parse_args())
