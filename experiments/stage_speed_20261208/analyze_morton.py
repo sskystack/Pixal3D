@@ -53,13 +53,15 @@ def route_mask(ids, counts, blocks):
     return mask
 
 
-def replay(qkv, order, inverse, ratio, layer):
+def replay(qkv, order, inverse, ratio, layer, *, return_scores=False):
     order_function = executor._route_sm89_probability
     lower_function = executor.sm89_h3_materialize_route
     traced = {}
 
     def intercept(*args, **kwargs):
         assert "logical" not in traced
+        if return_scores:
+            traced["scores"] = args[0][0]
         route = order_function(*args, **kwargs)
         traced["logical"] = route
         return route
@@ -100,7 +102,10 @@ def replay(qkv, order, inverse, ratio, layer):
     )
     token_blocks = packed.inverse[inverse] // BLOCK
     assert torch.equal(token_blocks.bincount(minlength=blocks), packed.counts.long())
-    return {"mask": mask, "block": token_blocks, "mixed": output.permute(1, 0, 2).float()}
+    result = {"mask": mask, "block": token_blocks, "mixed": output.permute(1, 0, 2).float()}
+    if return_scores:
+        result["draft_scores"] = traced["scores"]
+    return result
 
 
 def diagnose_snapshot(qkv, order, inverse, layer, *, alternate="morton", ratios=(.5, .8), coords=None):
