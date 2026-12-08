@@ -35,6 +35,12 @@ def probabilities(mean, max_, weight, *, log):
     return mean.softmax(-1) * (1 - weight) + max_.softmax(-1) * weight
 
 
+def bf16_probabilities(mean, max_, weight, *, round_logits=True):
+    if round_logits:
+        mean, max_ = mean.bfloat16().float(), max_.bfloat16().float()
+    return probabilities(mean, max_, weight, log=False).bfloat16().float()
+
+
 def phase_route(scores, route, options):
     n16, n8, n4 = executor._route_counts(
         scores.size(-2) * scores.size(-1), sparsity_ratio=options["sparsity_ratio"],
@@ -91,8 +97,14 @@ class ScoreOverride:
             pre_cast = values[2]
             self.diagnostics = {"native": native, "fp32_from_fp16_logits": pre_cast,
                                 "fp32_probability": probabilities(mean, max_, maxpool_weight, log=False),
-                                "fp32_log": probabilities(mean, max_, maxpool_weight, log=True)}
+                                "fp32_log": probabilities(mean, max_, maxpool_weight, log=True),
+                                "bf16_score_from_fp16_logits": pre_cast.bfloat16().float(),
+                                "bf16_score_from_fp32_logits": bf16_probabilities(mean, max_, maxpool_weight,
+                                                                                round_logits=False),
+                                "bf16_logits_and_score": bf16_probabilities(mean, max_, maxpool_weight)}
             return native
+        if self.mode == "bf16":
+            return bf16_probabilities(mean, max_, maxpool_weight)
         return probabilities(mean, max_, maxpool_weight, log=self.mode == "log")
 
     def route(self, scores, anchors, anchor_ids, **options):
@@ -153,8 +165,9 @@ def run(args):
             (args.output / "probe.json").write_text(json.dumps(probe, indent=2, allow_nan=False) + "\n")
             print("FP32_PROBE_DONE", flush=True)
         metrics = []
+        modes = ("original", "bf16") if args.bf16 else ("original", "fp32", "log")
         for layout_name, mode in [("native", "sdpa"), *((l, m) for l in ("native", "neighbor")
-                                                      for m in ("original", "fp32", "log"))]:
+                                                      for m in modes)]:
             torch.set_rng_state(rng[0])
             torch.cuda.set_rng_state(rng[1])
             layout = candidate if layout_name == "neighbor" else native
@@ -192,5 +205,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for flag in ("model", "coords", "conditions", "output"):
         parser.add_argument("--" + flag, required=True, type=Path)
+    parser.add_argument("--bf16", action="store_true")
     parser.add_argument("samples", nargs="+")
     run(parser.parse_args())
