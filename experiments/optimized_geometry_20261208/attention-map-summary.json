@@ -1,0 +1,307 @@
+{
+  "regions": [
+    {
+      "label": "Head",
+      "token": 12105,
+      "xyz": [
+        48,
+        31,
+        51
+      ],
+      "local_dense_mass": 0.11666277050971985,
+      "far_dense_mass": 0.7550795078277588,
+      "skipped_weight_first_layer": [
+        0.3544609248638153,
+        0.3183790445327759
+      ],
+      "own_block_skipped_head_count_first_layer": [
+        0,
+        0
+      ],
+      "block_ids": [
+        189,
+        189
+      ],
+      "latent_mse": [
+        0.9631180763244629,
+        0.4544827342033386
+      ]
+    },
+    {
+      "label": "Front leg",
+      "token": 8069,
+      "xyz": [
+        34,
+        18,
+        58
+      ],
+      "local_dense_mass": 0.12228988856077194,
+      "far_dense_mass": 0.7494490742683411,
+      "skipped_weight_first_layer": [
+        0.3356574475765228,
+        0.2918507158756256
+      ],
+      "own_block_skipped_head_count_first_layer": [
+        1,
+        0
+      ],
+      "block_ids": [
+        126,
+        133
+      ],
+      "latent_mse": [
+        0.26108819246292114,
+        0.3959973156452179
+      ]
+    },
+    {
+      "label": "Shell back",
+      "token": 2923,
+      "xyz": [
+        16,
+        41,
+        38
+      ],
+      "local_dense_mass": 0.11802294105291367,
+      "far_dense_mass": 0.7689309120178223,
+      "skipped_weight_first_layer": [
+        0.33993783593177795,
+        0.3188383877277374
+      ],
+      "own_block_skipped_head_count_first_layer": [
+        0,
+        1
+      ],
+      "block_ids": [
+        45,
+        39
+      ],
+      "latent_mse": [
+        0.07574595510959625,
+        0.41462084650993347
+      ]
+    },
+    {
+      "label": "Castle",
+      "token": 4437,
+      "xyz": [
+        22,
+        52,
+        31
+      ],
+      "local_dense_mass": 0.11144160479307175,
+      "far_dense_mass": 0.7125930190086365,
+      "skipped_weight_first_layer": [
+        0.32251957058906555,
+        0.32084569334983826
+      ],
+      "own_block_skipped_head_count_first_layer": [
+        2,
+        0
+      ],
+      "block_ids": [
+        69,
+        63
+      ],
+      "latent_mse": [
+        0.04363599792122841,
+        0.13514623045921326
+      ]
+    }
+  ],
+  "spatial": [
+    {
+      "layout": "original",
+      "spatial_bins": [
+        {
+          "axis": "x",
+          "low_max": 18.0,
+          "high_min": 41.0,
+          "latent_mse_low": 0.13818694651126862,
+          "latent_mse_high": 0.4408450126647949,
+          "layer0_fp32_relative_mse_low": 0.00021492144151125103,
+          "layer0_fp32_relative_mse_high": 0.8976287245750427,
+          "diagonal_skip_low": 0.08281104266643524,
+          "diagonal_skip_high": 0.07551173865795135
+        },
+        {
+          "axis": "y",
+          "low_max": 19.0,
+          "high_min": 38.0,
+          "latent_mse_low": 0.31751734018325806,
+          "latent_mse_high": 0.31093689799308777,
+          "layer0_fp32_relative_mse_low": 0.4261389374732971,
+          "layer0_fp32_relative_mse_high": 0.345468133687973,
+          "diagonal_skip_low": 0.08138584345579147,
+          "diagonal_skip_high": 0.07001481205224991
+        },
+        {
+          "axis": "z",
+          "low_max": 20.0,
+          "high_min": 41.0,
+          "latent_mse_low": 0.29311874508857727,
+          "latent_mse_high": 0.3066823482513428,
+          "layer0_fp32_relative_mse_low": 0.28852659463882446,
+          "layer0_fp32_relative_mse_high": 0.5813154578208923,
+          "diagonal_skip_low": 0.07408922910690308,
+          "diagonal_skip_high": 0.0753450095653534
+        }
+      ],
+      "spearman_latent_vs_layer0_diagonal_skip": 0.016477633276709445,
+      "spearman_latent_vs_layer0_attention_error": 0.48783276497411754,
+      "layer0_masked_fp32_relative_mse": 0.41631951928138733,
+      "layer0_mixed_vs_masked_fp32_relative_mse": 0.00017642359307501465
+    },
+    {
+      "layout": "neighbor",
+      "spatial_bins": [
+        {
+          "axis": "x",
+          "low_max": 18.0,
+          "high_min": 41.0,
+          "latent_mse_low": 0.24270309507846832,
+          "latent_mse_high": 0.5288293361663818,
+          "layer0_fp32_relative_mse_low": 0.00020785817469004542,
+          "layer0_fp32_relative_mse_high": 0.9379332065582275,
+          "diagonal_skip_low": 0.04715874791145325,
+          "diagonal_skip_high": 0.07204143702983856
+        },
+        {
+          "axis": "y",
+          "low_max": 19.0,
+          "high_min": 38.0,
+          "latent_mse_low": 0.3680186867713928,
+          "latent_mse_high": 0.3663605749607086,
+          "layer0_fp32_relative_mse_low": 0.49955323338508606,
+          "layer0_fp32_relative_mse_high": 0.428014874458313,
+          "diagonal_skip_low": 0.06301692873239517,
+          "diagonal_skip_high": 0.04924757778644562
+        },
+        {
+          "axis": "z",
+          "low_max": 20.0,
+          "high_min": 41.0,
+          "latent_mse_low": 0.34005653858184814,
+          "latent_mse_high": 0.36103639006614685,
+          "layer0_fp32_relative_mse_low": 0.3652268648147583,
+          "layer0_fp32_relative_mse_high": 0.6871265769004822,
+          "diagonal_skip_low": 0.0338648185133934,
+          "diagonal_skip_high": 0.04720447212457657
+        }
+      ],
+      "spearman_latent_vs_layer0_diagonal_skip": 0.1567719220683499,
+      "spearman_latent_vs_layer0_attention_error": 0.4566990300904464,
+      "layer0_masked_fp32_relative_mse": 0.4900015890598297,
+      "layer0_mixed_vs_masked_fp32_relative_mse": 0.0004018181352876127
+    }
+  ],
+  "head_mask_example": {
+    "query": {
+      "label": "Head",
+      "token": 12105,
+      "xyz": [
+        48,
+        31,
+        51
+      ]
+    },
+    "call": 0,
+    "head": 1,
+    "lost_mass": [
+      0.37373632192611694,
+      0.2580675780773163
+    ],
+    "self_kept": [
+      true,
+      true
+    ]
+  },
+  "direct_verified_calls": [
+    0,
+    314,
+    629
+  ],
+  "late_head5": [
+    {
+      "label": "Head",
+      "self_weight": 1.0,
+      "own_block_kept": [
+        false,
+        false
+      ]
+    },
+    {
+      "label": "Front leg",
+      "self_weight": 1.0,
+      "own_block_kept": [
+        false,
+        false
+      ]
+    },
+    {
+      "label": "Shell back",
+      "self_weight": 1.0,
+      "own_block_kept": [
+        true,
+        true
+      ]
+    },
+    {
+      "label": "Castle",
+      "self_weight": 1.0,
+      "own_block_kept": [
+        true,
+        true
+      ]
+    }
+  ],
+  "own_block_control": {
+    "layouts": [
+      "original",
+      "neighbor"
+    ],
+    "methods": [
+      "draftmap",
+      "same_budget_own_block",
+      "mixed_output"
+    ],
+    "regions": [
+      "x<=18",
+      "x>=41"
+    ],
+    "relative_mse": [
+      [
+        [
+          0.00021492143553859783,
+          0.8976287714609137
+        ],
+        [
+          0.00021280443369010865,
+          0.00021827890082459973
+        ],
+        [
+          0.0005038087491162527,
+          0.897681731681951
+        ]
+      ],
+      [
+        [
+          0.00020785816843506248,
+          0.9379332414514571
+        ],
+        [
+          0.00020510890434370606,
+          0.0002058655409430238
+        ],
+        [
+          0.0004867868915483801,
+          0.9379828604947321
+        ]
+      ]
+    ],
+    "head5_share_of_high_x_route_error": [
+      0.9997559851725691,
+      0.999776236775584
+    ]
+  }
+}

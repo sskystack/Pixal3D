@@ -98,6 +98,27 @@ def plot_masks(path, view, query, h, weights, kept, blocks):
     plt.close(fig)
 
 
+def plot_own_block(path, view, queries, weights, kept, blocks):
+    from matplotlib.colors import ListedColormap
+    cmap = ListedColormap(["#c8d3dd", "#487aa8", "#ec7437"])
+    fig, axes = plt.subplots(4, 2, figsize=(8.0, 11.7), layout="constrained")
+    for j, query in enumerate(queries):
+        token = query["token"]
+        for i, title in enumerate(("Original blocks", "3D neighbor blocks")):
+            selected = kept[i, j]
+            own = blocks[i] == blocks[i][token]
+            palette = 1 + np.where(own, 2, np.where(selected, 1, 0))
+            draw(axes[j, i], view, palette, Normalize(1, 3), cmap, mark=token)
+            lost = (weights[j] * ~selected).sum()
+            verdict = "own block skipped" if not selected[token] else "own block kept"
+            prefix = title + "\n" if j == 0 else ""
+            axes[j, i].set_title(f"{prefix}{query['label']} · {verdict}\n{lost:.1%} dense weight skipped", fontsize=9)
+    fig.suptitle("Forward 20 · layer 0 · attention head 5 (zero-based)\n"
+                 "Blue: selected keys · gray: skipped · orange: query's own block", fontsize=12)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
 def save_interactive(path, vertices, queries, calls, weights, kept):
     dense = weights.mean(2)
     dropped = (weights[:, None] * ~kept).mean(3)
@@ -237,11 +258,29 @@ def run(args):
     lost = (weights[0, 0][None] * ~kept[0, :, 0]).sum(-1)
     h = int(np.abs(lost[0] - lost[1]).argmax())
     plot_masks(out / "03-head-token-mask.png", view, queries[0], h, weights[0, 0, h], kept[0, :, 0, h], blocks)
+    last = list(calls).index(600)
+    plot_own_block(out / "05-head5-failure.png", view, queries, weights[last, :, 5],
+                   kept[last, :, :, 5], blocks)
     save_interactive(out / "attention-3d.html", vertices, queries, calls, weights, kept)
     stats = summaries(queries, coords, calls, weights, kept, metrics, energy, latent, blocks)
     stats["head_mask_example"] = {"query": queries[0], "call": int(calls[0]), "head": h,
                                   "lost_mass": lost[:, h].tolist(), "self_kept": kept[0, :, 0, h, queries[0]["token"]].tolist()}
     stats["direct_verified_calls"] = maps["direct_verified_calls"].tolist()
+    stats["late_head5"] = [
+        {"label": q["label"], "self_weight": float(weights[last, v, 5, q["token"]]),
+         "own_block_kept": kept[last, :, v, 5, q["token"]].tolist()}
+        for v, q in enumerate(queries)
+    ]
+    if (out / "diagonal.npz").exists():
+        audit = np.load(out / "diagonal.npz")
+        errors, reference = audit["error"].sum(0), audit["energy"].sum(0)
+        stats["own_block_control"] = {
+            "layouts": ["original", "neighbor"],
+            "methods": ["draftmap", "same_budget_own_block", "mixed_output"],
+            "regions": ["x<=18", "x>=41"],
+            "relative_mse": (errors.sum(2) / reference.sum(0)).tolist(),
+            "head5_share_of_high_x_route_error": (errors[:, 0, 5, 1] / errors[:, 0, :, 1].sum(1)).tolist(),
+        }
     (out / "summary.json").write_text(json.dumps(stats, indent=2, allow_nan=False) + "\n")
     for f in out.glob("*.png"):
         with Image.open(f) as image:
