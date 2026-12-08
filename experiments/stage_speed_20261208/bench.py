@@ -133,6 +133,25 @@ class StageBenchmark:
                 module.draft_attention2_options = options
 
 
+def stage_input(model, stage, coords_dir, condition_dir):
+    coords, _ = torch.load(coords_dir / f"shape_{stage}.pt", weights_only=True)
+    gen = torch.Generator(device="cuda").manual_seed(42)
+    noise = SparseTensor(coords=coords.cuda(),
+                         feats=torch.randn((len(coords), model.in_channels),
+                                           device="cuda", generator=gen))
+    if condition_dir:
+        condition = torch.load(condition_dir / f"conditions_{stage}.pt", weights_only=True)
+        if not torch.equal(condition["coords"], coords):
+            raise ValueError(f"{stage} coordinate order differs from the image conditioning capture")
+        proj, global_features = condition["proj"].cuda(), condition["global"].cuda()
+    else:
+        proj = torch.randn((len(coords), model.proj_in_channels), device="cuda", generator=gen)
+        global_features = torch.randn((1, 5, model.cond_channels), device="cuda", generator=gen)
+    cond = {"global": global_features, "proj": noise.replace(proj)}
+    neg = {"global": torch.zeros_like(global_features), "proj": noise.replace(torch.zeros_like(proj))}
+    return noise, cond, neg
+
+
 def run_fixture(args, bench):
     cfg = json.loads((args.model / "pipeline.json").read_text())["args"]
     sampler_cfg = cfg["shape_slat_sampler"]
@@ -142,23 +161,9 @@ def run_fixture(args, bench):
             continue
         model = models.from_pretrained(str(args.model / cfg["models"][f"shape_slat_flow_model_{resolution}"]))
         model = model.eval().cuda()
-        coords, _ = torch.load(args.coords / f"shape_{stage}.pt", weights_only=True)
-        coords = coords.cuda()
-        gen = torch.Generator(device="cuda").manual_seed(42)
-        noise = SparseTensor(coords=coords, feats=torch.randn((len(coords), model.in_channels),
-                                                                device="cuda", generator=gen))
-        if args.condition_dir:
-            condition = torch.load(args.condition_dir / f"conditions_{stage}.pt", weights_only=True)
-            if not torch.equal(condition["coords"], coords.cpu()):
-                raise ValueError(f"{stage} coordinate order differs from the image conditioning capture")
-            proj, global_features = condition["proj"].cuda(), condition["global"].cuda()
-        else:
-            proj = torch.randn((len(coords), model.proj_in_channels), device="cuda", generator=gen)
-            global_features = torch.randn((1, 5, model.cond_channels), device="cuda", generator=gen)
-        cond = {"global": global_features, "proj": noise.replace(proj)}
-        neg = {"global": torch.zeros_like(global_features), "proj": noise.replace(torch.zeros_like(proj))}
+        noise, cond, neg = stage_input(model, stage, args.coords, args.condition_dir)
         bench.compare(stage, sampler.sample, model, noise, cond=cond, neg_cond=neg, **sampler_cfg["params"])
-        del model
+        del model, noise, cond, neg
         torch.cuda.empty_cache()
 
 
