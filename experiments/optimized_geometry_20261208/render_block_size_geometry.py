@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 
 import numpy as np
 from PIL import Image
@@ -18,14 +19,22 @@ LABELS = ("SDPA", "64 tokens · FP16 DraftMap", "128 tokens · FP16 DraftMap",
           "64 tokens · FP32 log scores", "128 tokens · FP32 log scores")
 
 
-def render_comparison(source, out, modes, labels):
+def render_comparison(source, out, modes, labels, frame_from=None):
     out.mkdir(parents=True, exist_ok=True)
     meshes = []
     for mode in modes:
         with np.load(source / f"{mode}.npz") as row:
             meshes.append(trimesh.Trimesh(vertices=row["vertices"] * [-1, 1, -1],
                                            faces=row["faces"], process=False))
-    center, extent = framed(meshes)
+    if frame_from is None:
+        center, extent = framed(meshes)
+    else:
+        bounds = []
+        for mode in MODES:
+            with np.load(frame_from / f"{mode}.npz") as row:
+                verts = row["vertices"] * [-1, 1, -1]
+                bounds.append(SimpleNamespace(bounds=np.stack((verts.min(0), verts.max(0)))))
+        center, extent = framed(bounds)
     with tempfile.TemporaryDirectory() as temp:
         engine = rasterizer(temp)
         rows = [[render(mesh, engine, camera(angle), center, extent) for angle in ANGLES]
@@ -77,7 +86,8 @@ if __name__ == "__main__":
     ap.add_argument("meshes", type=Path)
     ap.add_argument("output", type=Path)
     ap.add_argument("--bf16", action="store_true")
+    ap.add_argument("--frame-from", type=Path)
     args = ap.parse_args()
     modes = ("sdpa", "64_bf16", "128_bf16") if args.bf16 else MODES
     labels = ("SDPA", "64 tokens · BF16 DraftMap", "128 tokens · BF16 DraftMap") if args.bf16 else LABELS
-    render_comparison(args.meshes, args.output, modes, labels)
+    render_comparison(args.meshes, args.output, modes, labels, args.frame_from)
