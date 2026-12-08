@@ -1,0 +1,70 @@
+[
+  {
+    "query": "Head",
+    "token": 12105,
+    "top32_dense_mass": 0.4760757088661194,
+    "original": {
+      "own_block_id": 189,
+      "own_block_dense_mass": 0.17943434417247772,
+      "top32_distinct_blocks": 9,
+      "top32_in_own_block": 8
+    },
+    "neighbor": {
+      "own_block_id": 189,
+      "own_block_dense_mass": 0.47086915373802185,
+      "top32_distinct_blocks": 4,
+      "top32_in_own_block": 23
+    }
+  },
+  {
+    "query": "Front leg",
+    "token": 8069,
+    "top32_dense_mass": 0.44463294744491577,
+    "original": {
+      "own_block_id": 126,
+      "own_block_dense_mass": 0.23523032665252686,
+      "top32_distinct_blocks": 11,
+      "top32_in_own_block": 6
+    },
+    "neighbor": {
+      "own_block_id": 133,
+      "own_block_dense_mass": 0.4673357605934143,
+      "top32_distinct_blocks": 4,
+      "top32_in_own_block": 28
+    }
+  },
+  {
+    "query": "Shell back",
+    "token": 2923,
+    "top32_dense_mass": 0.4475085139274597,
+    "original": {
+      "own_block_id": 45,
+      "own_block_dense_mass": 0.11022207885980606,
+      "top32_distinct_blocks": 8,
+      "top32_in_own_block": 6
+    },
+    "neighbor": {
+      "own_block_id": 39,
+      "own_block_dense_mass": 0.2206924855709076,
+      "top32_distinct_blocks": 5,
+      "top32_in_own_block": 16
+    }
+  },
+  {
+    "query": "Castle",
+    "token": 4437,
+    "top32_dense_mass": 0.46162039041519165,
+    "original": {
+      "own_block_id": 69,
+      "own_block_dense_mass": 0.2511146068572998,
+      "top32_distinct_blocks": 4,
+      "top32_in_own_block": 10
+    },
+    "neighbor": {
+      "own_block_id": 63,
+      "own_block_dense_mass": 0.19863031804561615,
+      "top32_distinct_blocks": 4,
+      "top32_in_own_block": 10
+    }
+  }
+]
