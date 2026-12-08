@@ -68,7 +68,7 @@ def view(xyz, rgb, center, scale, angle, size):
     return Image.fromarray(canvas.reshape(width, width, 3)).resize((size, size), Image.Resampling.LANCZOS)
 
 
-def render(paths, destination, font_path=None):
+def render(paths, destination, font_path=None, labels=None):
     scenes = [trimesh.load_scene(path, process=False) for path in paths]
     center = scenes[0].bounds.mean(0)
     scale = float(max(np.linalg.norm(scene.bounds - center, axis=-1).max() for scene in scenes) * 2.03)
@@ -78,7 +78,8 @@ def render(paths, destination, font_path=None):
     image = Image.new("RGB", (2 * margin + 3 * cell, 2 * margin + 3 * row_height), BACKGROUND)
     draw = ImageDraw.Draw(image)
     font = ImageFont.truetype(font_path, 19) if font_path else ImageFont.load_default(size=19)
-    for idx, (scene, (_, label)) in enumerate(zip(scenes, MODES)):
+    labels = labels or [label for _, label in MODES]
+    for idx, (scene, label) in enumerate(zip(scenes, labels)):
         top = margin + idx * row_height
         draw.text((margin, top), label, font=font, fill=(24, 36, 49))
         xyz, rgb = surface(scene)
@@ -93,5 +94,6 @@ if __name__ == "__main__":
     parser.add_argument("glb", nargs=3, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--font")
+    parser.add_argument("--labels", nargs=3)
     args = parser.parse_args()
-    render(args.glb, args.output, args.font)
+    render(args.glb, args.output, args.font, args.labels)
