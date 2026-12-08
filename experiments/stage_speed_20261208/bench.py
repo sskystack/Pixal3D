@@ -132,6 +132,8 @@ def run_fixture(args, bench):
     sampler_cfg = cfg["shape_slat_sampler"]
     sampler = getattr(samplers, sampler_cfg["name"])(**sampler_cfg["args"])
     for stage, resolution in (("lr", 512), ("hr", 1024)):
+        if args.stage is not None and args.stage != stage:
+            continue
         model = models.from_pretrained(str(args.model / cfg["models"][f"shape_slat_flow_model_{resolution}"]))
         model = model.eval().cuda()
         coords, _ = torch.load(args.coords / f"shape_{stage}.pt", weights_only=True)
@@ -139,8 +141,14 @@ def run_fixture(args, bench):
         gen = torch.Generator(device="cuda").manual_seed(42)
         noise = SparseTensor(coords=coords, feats=torch.randn((len(coords), model.in_channels),
                                                                 device="cuda", generator=gen))
-        proj = torch.randn((len(coords), model.proj_in_channels), device="cuda", generator=gen)
-        global_features = torch.randn((1, 5, model.cond_channels), device="cuda", generator=gen)
+        if args.condition_dir:
+            condition = torch.load(args.condition_dir / f"conditions_{stage}.pt", weights_only=True)
+            if not torch.equal(condition["coords"], coords.cpu()):
+                raise ValueError(f"{stage} coordinate order differs from the image conditioning capture")
+            proj, global_features = condition["proj"].cuda(), condition["global"].cuda()
+        else:
+            proj = torch.randn((len(coords), model.proj_in_channels), device="cuda", generator=gen)
+            global_features = torch.randn((1, 5, model.cond_channels), device="cuda", generator=gen)
         cond = {"global": global_features, "proj": noise.replace(proj)}
         neg = {"global": torch.zeros_like(global_features), "proj": noise.replace(torch.zeros_like(proj))}
         bench.compare(stage, sampler.sample, model, noise, cond=cond, neg_cond=neg, **sampler_cfg["params"])
@@ -188,13 +196,19 @@ def main():
     parser.add_argument("--model", type=Path, required=True)
     parser.add_argument("--coords", type=Path)
     parser.add_argument("--image", type=Path)
+    parser.add_argument("--condition-dir", type=Path)
+    parser.add_argument("--stage", choices=("lr", "hr"))
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--lr-ratio", type=float, choices=(.5, .8), default=.8)
     parser.add_argument("--hr-ratio", type=float, choices=(.5, .8), default=.5)
     args = parser.parse_args()
     if bool(args.image) == bool(args.coords):
         parser.error("Choose --image or --coords")
-    args.fixture = "real_image" if args.image else "real_coords_synthetic_condition"
+    if args.image and (args.condition_dir or args.stage):
+        parser.error("--condition-dir and --stage are for isolated stages")
+    args.fixture = "real_image" if args.image else (
+        "real_image_condition_fixed_coords" if args.condition_dir else "real_coords_synthetic_condition"
+    )
     assert torch.cuda.get_device_capability() == (8, 9)
     torch.manual_seed(42)
     bench = StageBenchmark(args)
