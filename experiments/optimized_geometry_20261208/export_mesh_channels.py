@@ -189,8 +189,8 @@ def run(args):
             raw_views = []
             for name in names[:3]:
                 with np.load(args.raw / f"{name}.npz") as data:
-                    # Match the Z-up to Y-up transform used in o_voxel's GLB export.
-                    vertices = data["vertices"][:, [0, 2, 1]] * [1, 1, -1]
+                    # Compose o_voxel's axis swap with the rotation in inference.py.
+                    vertices = data["vertices"] * [-1, 1, -1]
                     mesh = trimesh.Trimesh(vertices=vertices, faces=data["faces"], process=False)
                 mesh.export(args.output / name / "raw_shape.glb")
                 raw_views.append([render(mesh, ctx, camera(a), center, extent)["shape"] for a in ANGLES])
