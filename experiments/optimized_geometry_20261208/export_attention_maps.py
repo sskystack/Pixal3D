@@ -87,6 +87,52 @@ def check_layer0(qkv, coords, layouts):
     return errors.cpu().numpy(), energy.cpu().numpy()
 
 
+def own_block_scores(qkv, ids, queries, results, head=5):
+    q, k, _ = [item[:, head].float().contiguous() for item in qkv.unbind(1)]
+    rows = []
+    for name, result in zip(("original", "neighbor"), results):
+        blocks = result["block"]
+        scores = result["draft_scores"][head]
+        keep = result["mask"][head]
+        cutoff = scores[keep].amin().item()
+        max_dropped = scores[~keep].amax().item()
+        assert max_dropped <= cutoff
+        stable_order = scores.flatten().argsort(descending=True, stable=True)
+        stable_rank = torch.empty_like(stable_order)
+        stable_rank[stable_order] = torch.arange(stable_order.numel(), device=q.device) + 1
+        stable_rank = stable_rank.view_as(scores)
+        assert torch.equal(stable_rank <= keep.sum(), keep)
+        zero = scores == 0
+        for token, query in zip(ids.tolist(), queries):
+            own = int(blocks[token])
+            query_ids = (blocks == own).nonzero(as_tuple=True)[0]
+            logits = (q[query_ids] @ k.T) * q.size(-1)**-.5
+            probability = logits.softmax(-1)
+            tile_mass = torch.zeros(scores.size(-1), device=q.device)
+            tile_mass.scatter_add_(0, blocks, probability.mean(0))
+            own_score = scores[own, own]
+            rows.append({
+                "layout": name, "query": query["label"], "token": token, "block": own,
+                "dense_self_probability": probability[query_ids == token, token].item(),
+                "dense_own_block_mass_averaged_over_block_queries": tile_mass[own].item(),
+                "dense_own_block_rank_in_row": int((tile_mass > tile_mass[own]).sum()) + 1,
+                "draft_own_score": own_score.item(),
+                "draft_own_row_rank": int((scores[own] > own_score).sum()) + 1,
+                "draft_own_global_rank": int((scores > own_score).sum()) + 1,
+                "draft_own_global_rank_after_ties": int(stable_rank[own, own]),
+                "draft_row_block_budget": int(keep[own].sum()),
+                "draft_head_block_budget": int(keep.sum()),
+                "draft_head_zero_scores": int(zero.sum()),
+                "draft_head_selected_zero_scores": int((keep & zero).sum()),
+                "draft_head_total_scores": scores.numel(),
+                "draft_score_dtype": str(scores.dtype),
+                "draft_head_min_kept_score": cutoff,
+                "draft_head_max_dropped_score": max_dropped,
+                "kept": bool(keep[own, own]),
+            })
+    return rows
+
+
 @torch.inference_mode()
 def run(args):
     torch.set_float32_matmul_precision("highest")
@@ -110,12 +156,17 @@ def run(args):
     assert torch.equal(native.indices[native.slot_valid], identity)
     assert torch.equal(order[inverse], identity) and torch.equal(candidate.indices[candidate.inverse], identity)
     branches, checks, layer0_checks = [], [], []
-    calls = (0, 300, 600) if args.audit_only else QKV_CALLS
+    calls = (600,) if args.score_only else (0, 300, 600) if args.audit_only else QKV_CALLS
     for call, qkv in capture_qkv(model, sampler, noise, cond, neg, sampler_cfg["params"], calls).items():
         layer = call % 30
-        orig = replay(qkv, identity, identity, .5, layer, return_scores=args.audit_only)
-        neighbor = replay(qkv, order, inverse, .5, layer, return_scores=args.audit_only)
+        orig = replay(qkv, identity, identity, .5, layer, return_scores=args.audit_only or args.score_only)
+        neighbor = replay(qkv, order, inverse, .5, layer, return_scores=args.audit_only or args.score_only)
         assert torch.equal(neighbor["block"], candidate.inverse // BLOCK)
+        if args.score_only:
+            scores = own_block_scores(qkv, ids, queries, (orig, neighbor))
+            args.output.write_text(json.dumps({"call": call, "head": 5, "rows": scores}, indent=2) + "\n")
+            print("DRAFTMAP_SCORE_DONE", flush=True)
+            return
         if args.audit_only:
             layer0_checks.append(check_layer0(qkv, coords, (orig, neighbor)))
             print("SPATIAL_DIAGONAL_CONTROL", call, flush=True)
@@ -152,5 +203,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for name in ("model", "coords", "conditions", "queries", "output"):
         parser.add_argument("--" + name, required=True, type=Path)
-    parser.add_argument("--audit-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--audit-only", action="store_true")
+    mode.add_argument("--score-only", action="store_true")
     run(parser.parse_args())
