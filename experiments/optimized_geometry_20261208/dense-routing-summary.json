@@ -1,0 +1,80 @@
+[
+  {
+    "policy": "draftmap",
+    "layout": "native",
+    "snapshots": 18,
+    "mask_relative_mse": 0.07670736281717737,
+    "retained_dense_mass": 0.7986149806863111,
+    "empty_query_head_fraction": 0.0,
+    "by_layer": {
+      "0": 0.22178342010384453,
+      "14": 0.006108950638811451,
+      "29": 0.002229717708876137
+    }
+  },
+  {
+    "policy": "draftmap",
+    "layout": "neighbor",
+    "snapshots": 18,
+    "mask_relative_mse": 0.08650798027288546,
+    "retained_dense_mass": 0.8272470208036247,
+    "empty_query_head_fraction": 0.0,
+    "by_layer": {
+      "0": 0.2513900628662283,
+      "14": 0.0032491930042486926,
+      "29": 0.004884684948179421
+    }
+  },
+  {
+    "policy": "dense_global",
+    "layout": "native",
+    "snapshots": 18,
+    "mask_relative_mse": 0.0018348952282330883,
+    "retained_dense_mass": 0.8257289765254023,
+    "empty_query_head_fraction": 0.0,
+    "by_layer": {
+      "0": 0.0003518344557956424,
+      "14": 0.0040585684002457665,
+      "29": 0.0010942828286578561
+    }
+  },
+  {
+    "policy": "dense_global",
+    "layout": "neighbor",
+    "snapshots": 18,
+    "mask_relative_mse": 0.0013444473838006817,
+    "retained_dense_mass": 0.8500409901090387,
+    "empty_query_head_fraction": 0.0,
+    "by_layer": {
+      "0": 0.00040208209575866657,
+      "14": 0.002494444919258478,
+      "29": 0.0011368151363849001
+    }
+  },
+  {
+    "policy": "dense_same_rows",
+    "layout": "native",
+    "snapshots": 18,
+    "mask_relative_mse": 0.001759920207793938,
+    "retained_dense_mass": 0.8237637591462358,
+    "empty_query_head_fraction": 0.0,
+    "by_layer": {
+      "0": 0.0003376228151172124,
+      "14": 0.003924038772317539,
+      "29": 0.0010180990359470626
+    }
+  },
+  {
+    "policy": "dense_same_rows",
+    "layout": "neighbor",
+    "snapshots": 18,
+    "mask_relative_mse": 0.0012697264054802968,
+    "retained_dense_mass": 0.8483666402459464,
+    "empty_query_head_fraction": 0.0,
+    "by_layer": {
+      "0": 0.000393546401974631,
+      "14": 0.002411170787145101,
+      "29": 0.0010044620273211584
+    }
+  }
+]
