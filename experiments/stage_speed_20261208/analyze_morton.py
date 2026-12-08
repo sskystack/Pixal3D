@@ -95,11 +95,11 @@ def replay(qkv, order, inverse, ratio, layer):
     assert torch.equal(logical, mask)
     assert torch.equal(int8, route.fp8_counts) and torch.equal(fp16, route.fp16_counts)
     assert torch.all(mask.sum((-1, -2)) == route.fp8_blocks_per_head + route.fp16_blocks_per_head)
-    physical = executor.materialize_ragged_2d_layout(
+    packed = executor.materialize_ragged_2d_layout(
         qkv.device, frames=1, height=1, width=tokens, logical_block=BLOCK, enable_anchors=False,
-    ).inverse
-    token_blocks = physical[inverse] // BLOCK
-    assert torch.equal(token_blocks, inverse // BLOCK)
+    )
+    token_blocks = packed.inverse[inverse] // BLOCK
+    assert torch.equal(token_blocks.bincount(minlength=blocks), packed.counts.long())
     return {"mask": mask, "block": token_blocks, "mixed": output.permute(1, 0, 2).float()}
 
 
@@ -162,6 +162,23 @@ def diagnose_snapshot(qkv, order, inverse, layer):
     return rows
 
 
+def packed_locality(coords, order):
+    layout = executor.materialize_ragged_2d_layout(
+        coords.device, frames=1, height=1, width=len(coords), logical_block=BLOCK, enable_anchors=False,
+    )
+    indices = layout.indices[layout.slot_valid]
+    counts = layout.counts.tolist()
+    extents = {}
+    for name, xyz in (("native", coords), ("morton", coords[order])):
+        blocks = xyz[indices].float().cpu().split(counts)
+        extents[name] = sum((block.amax(0) - block.amin(0)).amax().item()
+                            for block in blocks) / len(counts)
+    return {
+        "mean_block_longest_extent_voxels": extents,
+        "min_tokens": min(counts), "max_tokens": max(counts), "blocks": len(counts),
+    }
+
+
 @torch.inference_mode()
 def run(args):
     assert torch.cuda.get_device_capability() == (8, 9)
@@ -178,13 +195,15 @@ def run(args):
         noise, cond, neg = stage_input(model, stage, args.coords / sample / "sdpa", args.conditions / sample)
         order, inverse = [perm.to(noise.coords.device) for perm in morton_permutation(noise.coords[:, 1:].cpu())]
         print("ROUTE_CASE", sample, stage, len(noise.coords), flush=True)
+        locality = packed_locality(noise.coords[:, 1:], order)
+        print("ROUTE_PACKING", sample, stage, json.dumps(locality), flush=True)
         inputs = capture_qkv(model, sampler, noise, cond, neg, sample_cfg["params"], args.calls)
         for call in sorted(inputs):
             forward, layer = divmod(call, 30)
             metrics = diagnose_snapshot(inputs.pop(call), order, inverse, layer)
             for row in metrics:
                 record = {"sample": sample, "stage": stage, "tokens": len(order),
-                          "call": call, "forward": forward, "layer": layer, **row}
+                          "call": call, "forward": forward, "layer": layer, "packed_layout": locality, **row}
                 result.append(record)
                 print("ROUTE_METRIC", json.dumps(record, allow_nan=False), flush=True)
         del noise, cond, neg
