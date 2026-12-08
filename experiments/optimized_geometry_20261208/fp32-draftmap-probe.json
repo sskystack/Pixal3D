@@ -1,0 +1,246 @@
+{
+  "native": {
+    "native": {
+      "zero_scores": 45090,
+      "cutoff": 0.0,
+      "own_score": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "score_is_log": false,
+      "own_rank": [
+        40974,
+        27733,
+        10587,
+        15667
+      ],
+      "own_kept": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        126,
+        45,
+        69
+      ],
+      "budget": 23113
+    },
+    "fp32_from_fp16_logits": {
+      "zero_scores": 27697,
+      "cutoff": 0.0,
+      "own_score": [
+        2.9378418486354795e-39,
+        1.0142437114521302e-20,
+        1.401298464324817e-45,
+        7.563203772845747e-16
+      ],
+      "score_is_log": false,
+      "own_rank": [
+        13622,
+        3943,
+        18254,
+        2548
+      ],
+      "own_kept": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        126,
+        45,
+        69
+      ],
+      "budget": 23113
+    },
+    "fp32_probability": {
+      "zero_scores": 27617,
+      "cutoff": 0.0,
+      "own_score": [
+        2.8106754142964667e-39,
+        8.284895612489075e-21,
+        2.802596928649634e-45,
+        8.979220514506283e-16
+      ],
+      "score_is_log": false,
+      "own_rank": [
+        13674,
+        3974,
+        17994,
+        2512
+      ],
+      "own_kept": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        126,
+        45,
+        69
+      ],
+      "budget": 23113
+    },
+    "fp32_log": {
+      "zero_scores": 0,
+      "cutoff": -117.40289306640625,
+      "own_score": [
+        -88.76739501953125,
+        -46.23985290527344,
+        -103.08063507080078,
+        -34.64645004272461
+      ],
+      "score_is_log": true,
+      "own_rank": [
+        13674,
+        3974,
+        18217,
+        2512
+      ],
+      "own_kept": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        126,
+        45,
+        69
+      ],
+      "budget": 23113
+    }
+  },
+  "neighbor": {
+    "native": {
+      "zero_scores": 45292,
+      "cutoff": 0.0,
+      "own_score": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "score_is_log": false,
+      "own_rank": [
+        40942,
+        29081,
+        9203,
+        14273
+      ],
+      "own_kept": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        133,
+        39,
+        63
+      ],
+      "budget": 23113
+    },
+    "fp32_from_fp16_logits": {
+      "zero_scores": 33505,
+      "cutoff": 0.0,
+      "own_score": [
+        2.0874881450169107e-23,
+        0.0,
+        0.0,
+        9.603832192572276e-33
+      ],
+      "score_is_log": false,
+      "own_rank": [
+        2941,
+        34095,
+        18681,
+        5749
+      ],
+      "own_kept": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        133,
+        39,
+        63
+      ],
+      "budget": 23113
+    },
+    "fp32_probability": {
+      "zero_scores": 33413,
+      "cutoff": 0.0,
+      "own_score": [
+        3.884276313294447e-23,
+        0.0,
+        0.0,
+        7.692446052040588e-33
+      ],
+      "score_is_log": false,
+      "own_rank": [
+        2874,
+        34134,
+        18758,
+        5778
+      ],
+      "own_kept": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "block_ids": [
+        189,
+        133,
+        39,
+        63
+      ],
+      "budget": 23113
+    },
+    "fp32_log": {
+      "zero_scores": 0,
+      "cutoff": -135.60006713867188,
+      "own_score": [
+        -51.60251998901367,
+        -111.65924072265625,
+        -160.05963134765625,
+        -73.945068359375
+      ],
+      "score_is_log": true,
+      "own_rank": [
+        2874,
+        15166,
+        30901,
+        5778
+      ],
+      "own_kept": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "block_ids": [
+        189,
+        133,
+        39,
+        63
+      ],
+      "budget": 23113
+    }
+  }
+}
