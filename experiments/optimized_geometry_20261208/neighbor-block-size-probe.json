@@ -1,0 +1,174 @@
+{
+  "64_fp16": {
+    "fixed_forward20": {
+      "logical_block_size": 64,
+      "block_count": 215,
+      "block_min": 63,
+      "block_max": 64,
+      "executed_q_block_size": 64,
+      "executed_k_tile_size": 64,
+      "kernel_shapes": [
+        13760,
+        13760,
+        215,
+        215
+      ],
+      "calls": 1,
+      "retained_logical_pairs_per_head": [
+        23113
+      ],
+      "valid_token_pair_fraction": 0.5001005469946387,
+      "pair_fraction_min": 0.49987601858893227,
+      "pair_fraction_max": 0.5010209670702815,
+      "head5_l0_own_kept_forwards": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "head5_last_l0_own_kept": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "head5_last_l0_zeros": 45292,
+      "head5_last_l0_cutoff_ties": 45292,
+      "query_block_ids": [
+        189,
+        133,
+        39,
+        63
+      ]
+    }
+  },
+  "64_log": {
+    "fixed_forward20": {
+      "logical_block_size": 64,
+      "block_count": 215,
+      "block_min": 63,
+      "block_max": 64,
+      "executed_q_block_size": 64,
+      "executed_k_tile_size": 64,
+      "kernel_shapes": [
+        13760,
+        13760,
+        215,
+        215
+      ],
+      "calls": 1,
+      "retained_logical_pairs_per_head": [
+        23113
+      ],
+      "valid_token_pair_fraction": 0.5000117176502064,
+      "pair_fraction_min": 0.49986346955175287,
+      "pair_fraction_max": 0.5001411130214183,
+      "head5_l0_own_kept_forwards": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "head5_last_l0_own_kept": [
+        true,
+        true,
+        false,
+        true
+      ],
+      "head5_last_l0_zeros": 0,
+      "head5_last_l0_cutoff_ties": 1,
+      "query_block_ids": [
+        189,
+        133,
+        39,
+        63
+      ]
+    }
+  },
+  "128_fp16": {
+    "fixed_forward20": {
+      "logical_block_size": 128,
+      "block_count": 108,
+      "block_min": 127,
+      "block_max": 128,
+      "executed_q_block_size": 128,
+      "executed_k_tile_size": 64,
+      "kernel_shapes": [
+        13824,
+        13824,
+        108,
+        216
+      ],
+      "calls": 1,
+      "retained_logical_pairs_per_head": [
+        5832
+      ],
+      "valid_token_pair_fraction": 0.49999249099772325,
+      "pair_fraction_min": 0.4997452349208136,
+      "pair_fraction_max": 0.5005260014326588,
+      "head5_l0_own_kept_forwards": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "head5_last_l0_own_kept": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "head5_last_l0_zeros": 11265,
+      "head5_last_l0_cutoff_ties": 11265,
+      "query_block_ids": [
+        85,
+        66,
+        21,
+        39
+      ]
+    }
+  },
+  "128_log": {
+    "fixed_forward20": {
+      "logical_block_size": 128,
+      "block_count": 108,
+      "block_min": 127,
+      "block_max": 128,
+      "executed_q_block_size": 128,
+      "executed_k_tile_size": 64,
+      "kernel_shapes": [
+        13824,
+        13824,
+        108,
+        216
+      ],
+      "calls": 1,
+      "retained_logical_pairs_per_head": [
+        5832
+      ],
+      "valid_token_pair_fraction": 0.4999303513408817,
+      "pair_fraction_min": 0.49974051444613493,
+      "pair_fraction_max": 0.5001828123157142,
+      "head5_l0_own_kept_forwards": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "head5_last_l0_own_kept": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "head5_last_l0_zeros": 0,
+      "head5_last_l0_cutoff_ties": 1,
+      "query_block_ids": [
+        85,
+        66,
+        21,
+        39
+      ]
+    }
+  }
+}
