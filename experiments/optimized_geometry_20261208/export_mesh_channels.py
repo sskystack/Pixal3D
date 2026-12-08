@@ -73,9 +73,32 @@ def render(mesh, ctx, basis, center, extent):
     triangle = faces[face_id[visible]]
     coords = bary[visible]
     weights = np.column_stack([1 - coords.sum(1), coords])
-    normal = np.einsum("ni,nij->nj", weights, mesh.vertex_normals[triangle])
+    textured = isinstance(mesh.visual, trimesh.visual.TextureVisuals)
+    if textured:
+        normal = np.einsum("ni,nij->nj", weights, mesh.vertex_normals[triangle])
+    else:
+        a, b, c = mesh.vertices[triangle].transpose(1, 0, 2)
+        normal = np.cross(b - a, c - a)
     normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-12)
     normal *= np.where((normal @ basis[:, 2])[:, None] >= 0, 1, -1)
+    light = basis @ np.array([-.38, -.58, .72])
+    light /= np.linalg.norm(light)
+    shade = np.maximum(0, normal @ light)[:, None]
+    half = light + basis[:, 2]
+    half /= np.linalg.norm(half)
+    highlight = np.maximum(0, normal @ half)[:, None]
+    clay_spec = highlight ** 23
+    clay = np.array([185, 192, 201]) * (.38 + .62 * shade) + 9 * clay_spec
+
+    def compose(pixel):
+        result = np.full((side, side, 3), BACKGROUND, dtype=np.uint8)
+        result[visible] = np.clip(pixel, 0, 255).astype(np.uint8)
+        return Image.fromarray(result).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+
+    result = {"shape": compose(clay), "visible": visible, "depth": depth}
+    if not textured:
+        return result
+
     uv = np.einsum("ni,nij->nj", weights, mesh.visual.uv[triangle])
     mat = mesh.visual.material
     texture = np.asarray(mat.baseColorTexture.convert("RGB"))
@@ -89,23 +112,10 @@ def render(mesh, ctx, basis, center, extent):
         roughness *= mat.roughnessFactor
     if mat.metallicFactor is not None:
         metallic *= mat.metallicFactor
-    light = basis @ np.array([-.38, -.58, .72])
-    light /= np.linalg.norm(light)
-    shade = np.maximum(0, normal @ light)[:, None]
-    half = light + basis[:, 2]
-    half /= np.linalg.norm(half)
-    spec = np.maximum(0, normal @ half)[:, None] ** (6 + 42 * (1 - roughness))
+    spec = highlight ** (6 + 42 * (1 - roughness))
     photo = albedo * (.50 + .50 * shade) + spec * (12 + 28 * metallic)
-    clay_spec = np.maximum(0, normal @ half)[:, None] ** 23
-    clay = np.array([185, 192, 201]) * (.38 + .62 * shade) + 9 * clay_spec
-
-    def compose(pixel):
-        result = np.full((side, side, 3), BACKGROUND, dtype=np.uint8)
-        result[visible] = np.clip(pixel, 0, 255).astype(np.uint8)
-        return Image.fromarray(result).resize((SIZE, SIZE), Image.Resampling.LANCZOS)
-
-    return {"textured": compose(photo), "shape": compose(clay), "albedo": compose(albedo),
-            "visible": visible, "depth": depth}
+    result.update(textured=compose(photo), albedo=compose(albedo))
+    return result
 
 
 def font(size):
@@ -175,6 +185,16 @@ def run(args):
         center, extent = framed(new_meshes + legacy_meshes)
         views = [[render(m, ctx, camera(a), center, extent) for a in ANGLES]
                  for m in new_meshes + legacy_meshes]
+        if args.raw:
+            raw_views = []
+            for name in names[:3]:
+                with np.load(args.raw / f"{name}.npz") as data:
+                    # Match the Z-up to Y-up transform used in o_voxel's GLB export.
+                    vertices = data["vertices"][:, [0, 2, 1]] * [1, 1, -1]
+                    mesh = trimesh.Trimesh(vertices=vertices, faces=data["faces"], process=False)
+                mesh.export(args.output / name / "raw_shape.glb")
+                raw_views.append([render(mesh, ctx, camera(a), center, extent)["shape"] for a in ANGLES])
+            gallery(raw_views, NEW_LABELS, args.output / "08-shape-decoder-three-view.png")
     for key, filename in (("textured", "01-textured-three-view.png"),
                           ("shape", "02-shape-three-view.png"),
                           ("albedo", "03-base-color-three-view.png")):
@@ -202,4 +222,5 @@ if __name__ == "__main__":
     parser.add_argument("glb", nargs=3, type=Path)
     parser.add_argument("--legacy", nargs=2, type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--raw", type=Path, help="Decoder-only mesh arrays from decode_shape_galleries.py")
     run(parser.parse_args())
