@@ -46,7 +46,7 @@ def _sparge_attention(q, k, v, sparse_config):
     return out.squeeze(0).transpose(0, 1).to(q.dtype)
 
 
-def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi", operands=None):
+def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi", operands=None, anemoi_runner=None):
     if backend == "anemoi":
         from anemoi.layers.attention import VisualLayout, anemoi_attention
 
@@ -60,10 +60,11 @@ def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi
             out = _sparge_attention(q[sample], k[sample], v[sample], sparse_config)
         else:
             query, key, value = (t[sample].unsqueeze(0) for t in (q, k, v))
-            if torch.cuda.get_device_capability(q.device) == (8, 9):
+            if anemoi_runner is None and torch.cuda.get_device_capability(q.device) == (8, 9):
                 # SM89's native packer expects contiguous BSHD inputs.
                 query, key, value = (t.contiguous() for t in (query, key, value))
-            out = anemoi_attention(
+            runner = anemoi_attention if anemoi_runner is None else anemoi_runner
+            out = runner(
                 query, key, value,
                 layout=VisualLayout(video_shape=(1, 1, length)),
                 layer=layer,
