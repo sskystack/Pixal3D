@@ -110,10 +110,23 @@ class StageBenchmark:
                     timings[mode].append(elapsed)
                     del out
             cold_graph = None
+            cold_pairs = []
             if graph is not None and self.args.condition_dir:
-                graph = GraphAttention()
-                out, cold_graph = once("graph", True)
-                del out
+                repeats = getattr(self.args, "cold_repeats", 1)
+                for index in range(repeats):
+                    graph = GraphAttention()
+                    if repeats == 1:
+                        order = ("graph",)
+                    elif index % 2:
+                        order = ("graph", "sdpa")
+                    else:
+                        order = ("sdpa", "graph")
+                    pair = {}
+                    for mode in order:
+                        out, pair[mode] = once(mode, True)
+                        del out
+                    cold_pairs.append(pair)
+                cold_graph = statistics.median(pair["graph"] for pair in cold_pairs)
             result = {
                 "stage": stage, "fixture": self.args.fixture, "tokens": noise.feats.size(0),
                 "ratio": ratio, "times_s": timings,
@@ -123,6 +136,7 @@ class StageBenchmark:
                                  for mode in ("current", variant)},
                 "capture_seconds": graph.capture_seconds if graph else 0.0,
                 "cold_graph_sampler_s": cold_graph,
+                "cold_pairs_s": cold_pairs,
             }
             print("RESULT", json.dumps(result), flush=True)
             return baseline

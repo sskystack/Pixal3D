@@ -44,5 +44,6 @@ if __name__ == "__main__":
         parser.add_argument("--" + field, required=True, type=Path)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--stage", choices=("lr", "hr"))
+    parser.add_argument("--cold-repeats", type=int, default=1)
     parser.add_argument("samples", nargs="+")
     run(parser.parse_args())
