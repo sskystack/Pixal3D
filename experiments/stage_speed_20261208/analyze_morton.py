@@ -124,16 +124,21 @@ def diagnose_snapshot(qkv, order, inverse, layer):
 
     for left in range(0, tokens, 256):
         segment = slice(left, min(left + 256, tokens))
-        probabilities = ((q[:, segment] @ k.transpose(-1, -2)) * scale).softmax(-1)
+        logits = (q[:, segment] @ k.transpose(-1, -2)) * scale
+        probabilities = logits.softmax(-1)
         dense = probabilities @ v
         dense_l2 += dense.square().sum(dtype=torch.float64)
         for entry in variants.values():
             block = entry["block"]
             selected = entry["mask"][coordinates, block[segment, None], block[None, :]]
-            weights = probabilities * selected
-            mass = weights.sum(-1)
+            mass = (probabilities * selected).sum(-1)
             entry["mass"].append(mass)
-            masked = (weights / mass.unsqueeze(-1).clamp_min(torch.finfo(weights.dtype).tiny)) @ v
+            nonempty = selected.any(-1, keepdim=True)
+            masked_logits = logits.masked_fill(~selected, -torch.inf)
+            # Normalize on retained logits directly. The dense softmax can underflow
+            # all retained entries if the route drops a dominant high-logit key.
+            masked_logits.masked_fill_(~nonempty, 0.)
+            masked = (masked_logits.softmax(-1) * nonempty) @ v
             route_error = masked - dense
             numeric_error = entry["mixed"][:, segment] - masked
             total_error = entry["mixed"][:, segment] - dense
@@ -150,13 +155,14 @@ def diagnose_snapshot(qkv, order, inverse, layer):
     for (name, ratio), entry in variants.items():
         mass = torch.cat(entry["mass"], dim=-1)
         nonempty = entry["mask"].any(-1)[:, entry["block"]]
-        assert torch.equal(mass > 0, nonempty)
+        assert not (mass[~nonempty] != 0).any()
         route, numeric, total, interaction = (entry["error_sums"] / (tokens * heads * dim)).tolist()
         assert abs(route + numeric + interaction - total) < 1e-5 * max(total, 1e-8)
         rows.append({
             "grouping": name, "sparsity_pct": int(ratio * 100),
             "retained_dense_mass": mass.mean().item(), "mass_p05": torch.quantile(mass.flatten(), .05).item(),
             "empty_queries": (~nonempty).float().mean().item(), "dense_power": reference_power,
+            "zero_mass_nonempty_queries": ((mass == 0) & nonempty).float().mean().item(),
             "mask_mse": route, "numeric_mse": numeric, "mixed_mse": total, "interaction": interaction,
         })
     return rows
