@@ -1,0 +1,191 @@
+{
+  "mean": {
+    "sdpa": {
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "diagonal_swaps": 0
+    },
+    "native": {
+      "mse": 0.3347763866186142,
+      "relative_rmse": 0.5866600101953057,
+      "diagonal_swaps": 0
+    },
+    "native_diagonal": {
+      "mse": 0.16698757000267506,
+      "relative_rmse": 0.4116505273786549,
+      "diagonal_swaps": 38152.5
+    },
+    "neighbor": {
+      "mse": 0.4434693902730942,
+      "relative_rmse": 0.6739301621160869,
+      "diagonal_swaps": 0
+    },
+    "neighbor_diagonal": {
+      "mse": 0.2675429880619049,
+      "relative_rmse": 0.5245485827212504,
+      "diagonal_swaps": 29388.5
+    }
+  },
+  "per_sample": [
+    {
+      "sample": "0_img",
+      "mode": "sdpa",
+      "tokens": 13731,
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "0_img",
+      "mode": "native",
+      "tokens": 13731,
+      "mse": 0.3414258360862732,
+      "relative_rmse": 0.6017292495023215,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "0_img",
+      "mode": "native_diagonal",
+      "tokens": 13731,
+      "mse": 0.22439049184322357,
+      "relative_rmse": 0.487815007474093,
+      "diagonal_swaps": 40724
+    },
+    {
+      "sample": "0_img",
+      "mode": "neighbor",
+      "tokens": 13731,
+      "mse": 0.36024728417396545,
+      "relative_rmse": 0.6180922377589669,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "0_img",
+      "mode": "neighbor_diagonal",
+      "tokens": 13731,
+      "mse": 0.25168177485466003,
+      "relative_rmse": 0.5166290416353945,
+      "diagonal_swaps": 31850
+    },
+    {
+      "sample": "1_img",
+      "mode": "sdpa",
+      "tokens": 10970,
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "1_img",
+      "mode": "native",
+      "tokens": 10970,
+      "mse": 0.34819549322128296,
+      "relative_rmse": 0.5710359908947175,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "1_img",
+      "mode": "native_diagonal",
+      "tokens": 10970,
+      "mse": 0.1653711199760437,
+      "relative_rmse": 0.39353353123171886,
+      "diagonal_swaps": 27638
+    },
+    {
+      "sample": "1_img",
+      "mode": "neighbor",
+      "tokens": 10970,
+      "mse": 0.5082062482833862,
+      "relative_rmse": 0.6898773856137816,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "1_img",
+      "mode": "neighbor_diagonal",
+      "tokens": 10970,
+      "mse": 0.2925495505332947,
+      "relative_rmse": 0.5234215827151489,
+      "diagonal_swaps": 21341
+    },
+    {
+      "sample": "4_img",
+      "mode": "sdpa",
+      "tokens": 14535,
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "4_img",
+      "mode": "native",
+      "tokens": 14535,
+      "mse": 0.295480340719223,
+      "relative_rmse": 0.5701834525158206,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "4_img",
+      "mode": "native_diagonal",
+      "tokens": 14535,
+      "mse": 0.11386013776063919,
+      "relative_rmse": 0.35394531344322505,
+      "diagonal_swaps": 41607
+    },
+    {
+      "sample": "4_img",
+      "mode": "neighbor",
+      "tokens": 14535,
+      "mse": 0.4352516829967499,
+      "relative_rmse": 0.6920230230532403,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "4_img",
+      "mode": "neighbor_diagonal",
+      "tokens": 14535,
+      "mse": 0.2610448896884918,
+      "relative_rmse": 0.5359298065268976,
+      "diagonal_swaps": 30020
+    },
+    {
+      "sample": "10_img",
+      "mode": "sdpa",
+      "tokens": 16177,
+      "mse": 0.0,
+      "relative_rmse": 0.0,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "10_img",
+      "mode": "native",
+      "tokens": 16177,
+      "mse": 0.3540038764476776,
+      "relative_rmse": 0.6036913478683631,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "10_img",
+      "mode": "native_diagonal",
+      "tokens": 16177,
+      "mse": 0.16432853043079376,
+      "relative_rmse": 0.4113082573655826,
+      "diagonal_swaps": 42641
+    },
+    {
+      "sample": "10_img",
+      "mode": "neighbor",
+      "tokens": 16177,
+      "mse": 0.47017234563827515,
+      "relative_rmse": 0.6957280020383589,
+      "diagonal_swaps": 0
+    },
+    {
+      "sample": "10_img",
+      "mode": "neighbor_diagonal",
+      "tokens": 16177,
+      "mse": 0.2648957371711731,
+      "relative_rmse": 0.5222139000075606,
+      "diagonal_swaps": 34343
+    }
+  ]
+}
