@@ -11,25 +11,35 @@ OFFSETS = sorted(
 )
 
 
-def neighbor_order(coords, counts):
-    """Group voxels by breadth-first traversal of their occupied 26-neighborhood."""
+def voxel_neighbors(coords):
     keys = [tuple(map(int, voxel)) for voxel in coords]
     lookup = {key: i for i, key in enumerate(keys)}
-    if len(lookup) != len(keys) or sum(counts) != len(keys) or min(counts) < 1:
-        raise ValueError("Expected unique voxels and block counts covering every voxel")
+    if len(lookup) != len(keys):
+        raise ValueError("Expected unique voxel coordinates")
     neighbors = [
         [lookup[p] for dx, dy, dz in OFFSETS
          if (p := (x + dx, y + dy, z + dz)) in lookup]
         for x, y, z in keys
     ]
+    return keys, neighbors
+
+
+def neighbor_order(coords, counts):
+    """Group voxels by breadth-first traversal of their occupied 26-neighborhood."""
+    keys, neighbors = voxel_neighbors(coords)
+    if sum(counts) != len(keys) or min(counts) < 1:
+        raise ValueError("Expected block counts covering every voxel")
     seeds = iter(sorted(range(len(keys)), key=keys.__getitem__))
     assigned = np.full(len(keys), -1, dtype=np.int32)
     order = []
+    restarts = []
     for block, count in enumerate(counts):
         frontier = deque()
         queued = set()
-        for _ in range(count):
+        restarts.append(0)
+        for position in range(count):
             if not frontier:
+                restarts[-1] += int(position > 0)
                 seed = next(i for i in seeds if assigned[i] == -1)
                 frontier.append(seed)
                 queued.add(seed)
@@ -50,4 +60,5 @@ def neighbor_order(coords, counts):
         "neighbor_edges": edges // 2,
         "in_block_neighbor_fraction_native": within(native),
         "in_block_neighbor_fraction_candidate": within(assigned),
+        "mid_block_restarts": restarts,
     }
