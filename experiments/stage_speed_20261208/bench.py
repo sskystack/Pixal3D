@@ -109,6 +109,11 @@ class StageBenchmark:
                     out, elapsed = once(mode, False)
                     timings[mode].append(elapsed)
                     del out
+            cold_graph = None
+            if graph is not None and self.args.condition_dir:
+                graph = GraphAttention()
+                out, cold_graph = once("graph", True)
+                del out
             result = {
                 "stage": stage, "fixture": self.args.fixture, "tokens": noise.feats.size(0),
                 "ratio": ratio, "times_s": timings,
@@ -117,6 +122,7 @@ class StageBenchmark:
                 "against_sdpa": {mode: difference(references[mode], references["sdpa"])
                                  for mode in ("current", variant)},
                 "capture_seconds": graph.capture_seconds if graph else 0.0,
+                "cold_graph_sampler_s": cold_graph,
             }
             print("RESULT", json.dumps(result), flush=True)
             return baseline
