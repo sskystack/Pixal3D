@@ -1,0 +1,478 @@
+{
+  "0_img": {
+    "layout": {
+      "tokens": 13731,
+      "original": {
+        "blocks": 215,
+        "disconnected_blocks": 199,
+        "extra_components": 322,
+        "tokens_outside_largest_component": 4897,
+        "minor_component_sizes": {
+          "1": 20,
+          "2": 28,
+          "3": 20,
+          "4": 15,
+          "5": 16,
+          "6": 9,
+          "7": 10,
+          "8": 7,
+          "9": 7,
+          "10": 6,
+          "11": 3,
+          "12": 1,
+          "13": 8,
+          "14": 6,
+          "15": 6,
+          "16": 8,
+          "17": 8,
+          "18": 7,
+          "19": 6,
+          "20": 8,
+          "21": 7,
+          "22": 7,
+          "23": 5,
+          "24": 9,
+          "25": 12,
+          "26": 11,
+          "27": 12,
+          "28": 9,
+          "29": 19,
+          "30": 12,
+          "31": 14,
+          "32": 6
+        },
+        "in_block_neighbor_fraction": 0.2975786181622825
+      },
+      "neighbor": {
+        "blocks": 215,
+        "disconnected_blocks": 26,
+        "extra_components": 30,
+        "tokens_outside_largest_component": 148,
+        "minor_component_sizes": {
+          "1": 10,
+          "2": 9,
+          "3": 1,
+          "4": 2,
+          "6": 1,
+          "8": 1,
+          "9": 1,
+          "12": 3,
+          "21": 1,
+          "29": 1
+        },
+        "in_block_neighbor_fraction": 0.7090120685354669
+      },
+      "repaired": {
+        "blocks": 215,
+        "disconnected_blocks": 21,
+        "extra_components": 23,
+        "tokens_outside_largest_component": 138,
+        "minor_component_sizes": {
+          "1": 5,
+          "2": 8,
+          "4": 2,
+          "6": 1,
+          "8": 1,
+          "9": 1,
+          "12": 3,
+          "21": 1,
+          "29": 1
+        },
+        "in_block_neighbor_fraction": 0.7089353210921161
+      },
+      "blocks_reseeded": 26,
+      "reseed_events": 30,
+      "repair_swaps": 8,
+      "changed_block_memberships": 16
+    },
+    "metrics": {
+      "sdpa": {
+        "mse": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "mse_fragment_tokens": 0.0,
+        "mse_other_tokens": 0.0,
+        "sampler_s": 15.870534772984684
+      },
+      "original": {
+        "mse": 0.3414258360862732,
+        "rmse": 0.5843165546912676,
+        "relative_rmse": 0.6017292495023215,
+        "mse_fragment_tokens": 0.31906718015670776,
+        "mse_other_tokens": 0.3416694700717926,
+        "sampler_s": 10.52953181299381
+      },
+      "neighbor": {
+        "mse": 0.36024731397628784,
+        "rmse": 0.6002060595964421,
+        "relative_rmse": 0.6180922633255493,
+        "mse_fragment_tokens": 0.34912925958633423,
+        "mse_other_tokens": 0.36036843061447144,
+        "sampler_s": 10.20227586501278
+      },
+      "repaired": {
+        "mse": 0.3606056272983551,
+        "rmse": 0.6005044773341454,
+        "relative_rmse": 0.6183995739432354,
+        "mse_fragment_tokens": 0.3555680513381958,
+        "mse_other_tokens": 0.36066052317619324,
+        "sampler_s": 10.228770639980212
+      }
+    }
+  },
+  "1_img": {
+    "layout": {
+      "tokens": 10970,
+      "original": {
+        "blocks": 172,
+        "disconnected_blocks": 150,
+        "extra_components": 268,
+        "tokens_outside_largest_component": 3258,
+        "minor_component_sizes": {
+          "1": 29,
+          "2": 36,
+          "3": 13,
+          "4": 10,
+          "5": 8,
+          "6": 5,
+          "7": 9,
+          "8": 4,
+          "9": 5,
+          "10": 4,
+          "11": 8,
+          "12": 13,
+          "13": 5,
+          "14": 7,
+          "15": 6,
+          "16": 12,
+          "17": 7,
+          "18": 11,
+          "19": 8,
+          "20": 7,
+          "21": 8,
+          "22": 9,
+          "23": 6,
+          "24": 5,
+          "25": 7,
+          "26": 5,
+          "27": 4,
+          "28": 7,
+          "29": 5,
+          "30": 3,
+          "31": 2
+        },
+        "in_block_neighbor_fraction": 0.29174135648424776
+      },
+      "neighbor": {
+        "blocks": 172,
+        "disconnected_blocks": 26,
+        "extra_components": 30,
+        "tokens_outside_largest_component": 162,
+        "minor_component_sizes": {
+          "1": 13,
+          "2": 8,
+          "8": 2,
+          "9": 1,
+          "11": 2,
+          "14": 1,
+          "20": 1,
+          "23": 1,
+          "29": 1
+        },
+        "in_block_neighbor_fraction": 0.6873572106428597
+      },
+      "repaired": {
+        "blocks": 172,
+        "disconnected_blocks": 24,
+        "extra_components": 26,
+        "tokens_outside_largest_component": 156,
+        "minor_component_sizes": {
+          "1": 11,
+          "2": 6,
+          "8": 2,
+          "9": 1,
+          "11": 2,
+          "14": 1,
+          "20": 1,
+          "23": 1,
+          "29": 1
+        },
+        "in_block_neighbor_fraction": 0.68721661804506
+      },
+      "blocks_reseeded": 26,
+      "reseed_events": 30,
+      "repair_swaps": 5,
+      "changed_block_memberships": 10
+    },
+    "metrics": {
+      "sdpa": {
+        "mse": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "mse_fragment_tokens": 0.0,
+        "mse_other_tokens": 0.0,
+        "sampler_s": 10.04845636896789
+      },
+      "original": {
+        "mse": 0.34819549322128296,
+        "rmse": 0.5900809209093978,
+        "relative_rmse": 0.5710359908947175,
+        "mse_fragment_tokens": 0.3731359839439392,
+        "mse_other_tokens": 0.3478216230869293,
+        "sampler_s": 7.845827318029478
+      },
+      "neighbor": {
+        "mse": 0.5082062482833862,
+        "rmse": 0.7128858592252943,
+        "relative_rmse": 0.6898773856137816,
+        "mse_fragment_tokens": 0.6095572710037231,
+        "mse_other_tokens": 0.5066871047019958,
+        "sampler_s": 7.856327939953189
+      },
+      "repaired": {
+        "mse": 0.5115593671798706,
+        "rmse": 0.7152337849821347,
+        "relative_rmse": 0.6921495317950855,
+        "mse_fragment_tokens": 0.6407909989356995,
+        "mse_other_tokens": 0.50962233543396,
+        "sampler_s": 7.867764116963372
+      }
+    }
+  },
+  "4_img": {
+    "layout": {
+      "tokens": 14535,
+      "original": {
+        "blocks": 228,
+        "disconnected_blocks": 192,
+        "extra_components": 349,
+        "tokens_outside_largest_component": 4760,
+        "minor_component_sizes": {
+          "1": 13,
+          "2": 15,
+          "3": 18,
+          "4": 12,
+          "5": 3,
+          "6": 8,
+          "7": 10,
+          "8": 11,
+          "9": 8,
+          "10": 20,
+          "11": 23,
+          "12": 17,
+          "13": 16,
+          "14": 22,
+          "15": 23,
+          "16": 17,
+          "17": 16,
+          "18": 10,
+          "19": 14,
+          "20": 15,
+          "21": 4,
+          "22": 6,
+          "23": 6,
+          "24": 5,
+          "25": 6,
+          "26": 4,
+          "27": 7,
+          "28": 2,
+          "29": 3,
+          "30": 11,
+          "31": 4
+        },
+        "in_block_neighbor_fraction": 0.2903529411764706
+      },
+      "neighbor": {
+        "blocks": 228,
+        "disconnected_blocks": 15,
+        "extra_components": 18,
+        "tokens_outside_largest_component": 61,
+        "minor_component_sizes": {
+          "1": 9,
+          "2": 3,
+          "3": 1,
+          "5": 2,
+          "9": 1,
+          "12": 2
+        },
+        "in_block_neighbor_fraction": 0.666016806722689
+      },
+      "repaired": {
+        "blocks": 228,
+        "disconnected_blocks": 11,
+        "extra_components": 14,
+        "tokens_outside_largest_component": 45,
+        "minor_component_sizes": {
+          "1": 7,
+          "2": 2,
+          "3": 1,
+          "5": 2,
+          "9": 1,
+          "12": 1
+        },
+        "in_block_neighbor_fraction": 0.6654453781512605
+      },
+      "blocks_reseeded": 15,
+      "reseed_events": 18,
+      "repair_swaps": 16,
+      "changed_block_memberships": 32
+    },
+    "metrics": {
+      "sdpa": {
+        "mse": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "mse_fragment_tokens": 0.0,
+        "mse_other_tokens": 0.0,
+        "sampler_s": 14.573130721983034
+      },
+      "original": {
+        "mse": 0.29548031091690063,
+        "rmse": 0.5435810067661495,
+        "relative_rmse": 0.5701834237612994,
+        "mse_fragment_tokens": 0.3689747452735901,
+        "mse_other_tokens": 0.2951706349849701,
+        "sampler_s": 10.982780586986337
+      },
+      "neighbor": {
+        "mse": 0.4352516829967499,
+        "rmse": 0.6597360707106668,
+        "relative_rmse": 0.6920230230532403,
+        "mse_fragment_tokens": 0.48940518498420715,
+        "mse_other_tokens": 0.4350234270095825,
+        "sampler_s": 10.991208669962361
+      },
+      "repaired": {
+        "mse": 0.44044145941734314,
+        "rmse": 0.663657637202604,
+        "relative_rmse": 0.6961365078532018,
+        "mse_fragment_tokens": 0.5953651666641235,
+        "mse_other_tokens": 0.4397885501384735,
+        "sampler_s": 10.988311680033803
+      }
+    }
+  },
+  "10_img": {
+    "layout": {
+      "tokens": 16177,
+      "original": {
+        "blocks": 253,
+        "disconnected_blocks": 221,
+        "extra_components": 445,
+        "tokens_outside_largest_component": 5512,
+        "minor_component_sizes": {
+          "1": 20,
+          "2": 23,
+          "3": 22,
+          "4": 28,
+          "5": 18,
+          "6": 18,
+          "7": 23,
+          "8": 13,
+          "9": 23,
+          "10": 14,
+          "11": 18,
+          "12": 21,
+          "13": 12,
+          "14": 12,
+          "15": 20,
+          "16": 20,
+          "17": 20,
+          "18": 16,
+          "19": 17,
+          "20": 10,
+          "21": 9,
+          "22": 12,
+          "23": 12,
+          "24": 6,
+          "25": 6,
+          "26": 5,
+          "27": 9,
+          "28": 11,
+          "29": 4,
+          "30": 1,
+          "31": 1,
+          "32": 1
+        },
+        "in_block_neighbor_fraction": 0.28207992145870536
+      },
+      "neighbor": {
+        "blocks": 253,
+        "disconnected_blocks": 19,
+        "extra_components": 20,
+        "tokens_outside_largest_component": 157,
+        "minor_component_sizes": {
+          "1": 8,
+          "2": 1,
+          "3": 1,
+          "4": 1,
+          "6": 1,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "11": 1,
+          "14": 1,
+          "24": 1,
+          "30": 1,
+          "31": 1
+        },
+        "in_block_neighbor_fraction": 0.6564956638660245
+      },
+      "repaired": {
+        "blocks": 253,
+        "disconnected_blocks": 11,
+        "extra_components": 11,
+        "tokens_outside_largest_component": 127,
+        "minor_component_sizes": {
+          "1": 4,
+          "7": 1,
+          "8": 1,
+          "9": 1,
+          "14": 1,
+          "24": 1,
+          "30": 1,
+          "31": 1
+        },
+        "in_block_neighbor_fraction": 0.6556419541415593
+      },
+      "blocks_reseeded": 19,
+      "reseed_events": 20,
+      "repair_swaps": 30,
+      "changed_block_memberships": 60
+    },
+    "metrics": {
+      "sdpa": {
+        "mse": 0.0,
+        "rmse": 0.0,
+        "relative_rmse": 0.0,
+        "mse_fragment_tokens": 0.0,
+        "mse_other_tokens": 0.0,
+        "sampler_s": 16.863416816981044
+      },
+      "original": {
+        "mse": 0.3540038764476776,
+        "rmse": 0.5949822488509028,
+        "relative_rmse": 0.6036913478683631,
+        "mse_fragment_tokens": 0.463352769613266,
+        "mse_other_tokens": 0.35293230414390564,
+        "sampler_s": 12.468702751968522
+      },
+      "neighbor": {
+        "mse": 0.47017234563827515,
+        "rmse": 0.6856911444945714,
+        "relative_rmse": 0.6957280020383589,
+        "mse_fragment_tokens": 0.46076110005378723,
+        "mse_other_tokens": 0.47026461362838745,
+        "sampler_s": 12.48559318302432
+      },
+      "repaired": {
+        "mse": 0.45022475719451904,
+        "rmse": 0.6709878964590338,
+        "relative_rmse": 0.6808095340642987,
+        "mse_fragment_tokens": 0.4581209421157837,
+        "mse_other_tokens": 0.4501473903656006,
+        "sampler_s": 12.484409931988921
+      }
+    }
+  }
+}
