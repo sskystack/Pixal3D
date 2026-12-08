@@ -20,17 +20,18 @@ def decode(args):
     decoder.low_vram = True
     decoder.set_resolution(1024)
     args.destination.mkdir(parents=True, exist_ok=True)
-    for mode in ("sdpa", "64_fp16", "128_fp16", "64_log", "128_log"):
+    for mode in args.modes:
         coords, feats = torch.load(args.latents / mode / "shape_hr.pt", map_location="cpu", weights_only=True)
-        if mode == "sdpa":
+        if mode == args.modes[0]:
             reference_coords = coords
         assert torch.equal(reference_coords, coords)
         # Historical decoder arrays can be reused only when the latent is bitwise identical.
-        prior_mode = {"sdpa": "sdpa", "64_fp16": "original"}.get(mode)
+        prior_mode = {"sdpa": "sdpa", "64_fp16": "original", "64_bf16": "bf16"}.get(mode)
         if prior_mode is not None and args.prior_latents is not None and args.prior_meshes is not None:
             old_coords, old_feats = torch.load(args.prior_latents / prior_mode / "shape_hr.pt",
                                                map_location="cpu", weights_only=True)
-            source = args.prior_meshes / ("sdpa.npz" if mode == "sdpa" else "original_blocks.npz")
+            source = args.prior_meshes / {"sdpa": "sdpa.npz", "64_fp16": "original_blocks.npz",
+                                         "64_bf16": "neighbor_blocks.npz"}[mode]
             if torch.equal(feats, old_feats) and torch.equal(coords, old_coords) and source.exists():
                 (args.destination / f"{mode}.npz").symlink_to(source)
                 print("BLOCK_GEOMETRY_REUSED", mode, flush=True)
@@ -52,4 +53,5 @@ if __name__ == "__main__":
         ap.add_argument("--" + name, type=Path, required=True)
     ap.add_argument("--prior-latents", type=Path)
     ap.add_argument("--prior-meshes", type=Path)
+    ap.add_argument("--modes", nargs="+", default=("sdpa", "64_fp16", "128_fp16", "64_log", "128_log"))
     decode(ap.parse_args())

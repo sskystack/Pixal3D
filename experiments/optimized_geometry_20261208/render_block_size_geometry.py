@@ -18,10 +18,10 @@ LABELS = ("SDPA", "64 tokens · FP16 DraftMap", "128 tokens · FP16 DraftMap",
           "64 tokens · FP32 log scores", "128 tokens · FP32 log scores")
 
 
-def render_comparison(source, out):
+def render_comparison(source, out, modes, labels):
     out.mkdir(parents=True, exist_ok=True)
     meshes = []
-    for mode in MODES:
+    for mode in modes:
         with np.load(source / f"{mode}.npz") as row:
             meshes.append(trimesh.Trimesh(vertices=row["vertices"] * [-1, 1, -1],
                                            faces=row["faces"], process=False))
@@ -30,11 +30,11 @@ def render_comparison(source, out):
         engine = rasterizer(temp)
         rows = [[render(mesh, engine, camera(angle), center, extent) for angle in ANGLES]
                 for mesh in meshes]
-    gallery([[item["shape"] for item in row] for row in rows], LABELS, out / "shape-three-view.png")
+    gallery([[item["shape"] for item in row] for row in rows], labels, out / "shape-three-view.png")
     crop = (186, 131, 391, 336)
     detail = [row[1]["shape"].crop(crop).resize((260, 260), Image.Resampling.LANCZOS) for row in rows]
     gallery([detail], ("Head, front leg, and nearby shell · Shape decoder",),
-            out / "head-leg-shell-closeup.png", LABELS)
+            out / "head-leg-shell-closeup.png", labels)
 
     side = camera(115)
     marks = (world(np.array([[48, 31, 51], [34, 18, 58]])) - center) @ side
@@ -51,7 +51,7 @@ def render_comparison(source, out):
         "front_shell": ellipse(head[0] - 102, head[1] - 52, 42, 49),
     }
     metrics = {}
-    for mode, views in zip(MODES[1:], rows[1:]):
+    for mode, views in zip(modes[1:], rows[1:]):
         scores, ious = [], []
         for reference, predicted in zip(rows[0], views):
             mask, visible = reference["visible"], predicted["visible"]
@@ -76,5 +76,8 @@ if __name__ == "__main__":
     ap = ArgumentParser()
     ap.add_argument("meshes", type=Path)
     ap.add_argument("output", type=Path)
+    ap.add_argument("--bf16", action="store_true")
     args = ap.parse_args()
-    render_comparison(args.meshes, args.output)
+    modes = ("sdpa", "64_bf16", "128_bf16") if args.bf16 else MODES
+    labels = ("SDPA", "64 tokens · BF16 DraftMap", "128 tokens · BF16 DraftMap") if args.bf16 else LABELS
+    render_comparison(args.meshes, args.output, modes, labels)

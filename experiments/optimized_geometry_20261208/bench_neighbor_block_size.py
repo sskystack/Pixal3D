@@ -17,11 +17,11 @@ from run_neighbor import build_layout
 
 
 class Audit:
-    def __init__(self, layout, selected, use_log):
+    def __init__(self, layout, selected, score_mode):
         self.layout = layout
         self.size = layout.logical_block
         self.selected = layout.inverse[selected] // self.size
-        self.use_log = use_log
+        self.score_mode = score_mode
         self.route_native = executor._route_sm89_probability
         self.launch_native = executor.native_k64_mixed_attention
         self.executions = []
@@ -36,7 +36,7 @@ class Audit:
         self.physical_counts = layout.slot_valid.reshape(-1, 64).sum(-1).long()
 
     def route(self, score, anchors, anchor_ids, **kwargs):
-        plan = phase_route(score, self.route_native, kwargs) if self.use_log else self.route_native(
+        plan = phase_route(score, self.route_native, kwargs) if self.score_mode != "fp16" else self.route_native(
             score, anchors, anchor_ids, **kwargs)
         slots = torch.arange(plan.block_ids.size(-1), device=score.device)
         counts = plan.fp8_counts + plan.fp16_counts
@@ -45,7 +45,7 @@ class Audit:
         q = self.selected
         diagonal = ((ids[0, 5, q] == q[:, None]) & kept[0, 5, q]).any(-1)
         self.diagonals.append(diagonal)
-        self.zeros.append(((score[0, 5] == 0) if not self.use_log else torch.isneginf(score[0, 5])).sum())
+        self.zeros.append((torch.isneginf(score[0, 5]) if self.score_mode == "log" else (score[0, 5] == 0)).sum())
         head_score = score[0, 5]
         threshold = head_score.gather(1, ids[0, 5]).masked_fill(~kept[0, 5], torch.inf).amin()
         self.cutoff_ties.append((head_score == threshold).sum())
@@ -70,8 +70,8 @@ class Audit:
         stack.enter_context(patch.object(executor, "materialize_ragged_2d_layout", return_value=self.layout))
         stack.enter_context(patch.object(executor, "_route_sm89_probability", self.route))
         stack.enter_context(patch.object(executor, "native_k64_mixed_attention", self.kernel))
-        if self.use_log:
-            stack.enter_context(patch.object(executor, "sm89_h3_draft_probability", ScoreOverride("log").score))
+        if self.score_mode != "fp16":
+            stack.enter_context(patch.object(executor, "sm89_h3_draft_probability", ScoreOverride(self.score_mode).score))
 
     def result(self, expected):
         assert len(self.executions) == expected and len(self.diagonals) == expected
@@ -115,6 +115,7 @@ def run(args):
     args.output.mkdir(parents=True, exist_ok=True)
     results = {}
     layouts, budgets = {}, {}
+    score_modes = ("bf16",) if args.bf16_only else ("fp16", "log")
     for size in (64, 128):
         native = executor.materialize_ragged_2d_layout(noise.coords.device, frames=1, height=1,
                                                      width=len(noise.coords), logical_block=size,
@@ -123,9 +124,9 @@ def run(args):
         budgets[size] = SparseConfig(sparsity_ratio=.5, query_block_size=size)
         assert torch.equal(layouts[size].indices[layouts[size].inverse],
                            torch.arange(len(noise.coords), device=noise.coords.device))
-        for log in (False, True):
-            key = f"{size}_{'log' if log else 'fp16'}"
-            audit = Audit(layouts[size], selected, log)
+        for mode in score_modes:
+            key = f"{size}_{mode}"
+            audit = Audit(layouts[size], selected, mode)
             with ExitStack() as stack:
                 audit.arm(stack)
                 out = anemoi_attention(q, k, v, layout=visual, layer=0, sparse_config=budgets[size],
@@ -137,11 +138,17 @@ def run(args):
     if args.probe_only:
         return
 
-    for size, log in ((0, False), (64, False), (128, False), (64, True), (128, True)):
+    variants = [(0, "sdpa"), *((size, mode) for mode in score_modes for size in (64, 128))]
+    if args.reference_latent is not None:
+        coords, reference = torch.load(args.reference_latent, map_location="cpu", weights_only=True)
+        assert torch.equal(coords, noise.coords.cpu())
+        reference = reference.cuda()
+        variants = variants[1:]
+    for size, mode in variants:
         torch.set_rng_state(rng[0])
         torch.cuda.set_rng_state(rng[1])
-        key = "sdpa" if not size else f"{size}_{'log' if log else 'fp16'}"
-        audit = Audit(layouts[size], selected, log) if size else None
+        key = "sdpa" if not size else f"{size}_{mode}"
+        audit = Audit(layouts[size], selected, mode) if size else None
         for layer, block in enumerate(model.blocks):
             block.self_attn.draft_attention2_options = None if not size else {
                 "backend": "anemoi", "layer": layer, "sparse_config": budgets[size], "quant_config": quant,
@@ -175,4 +182,6 @@ if __name__ == "__main__":
     for name in ("model", "coords", "conditions", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--probe-only", action="store_true")
+    parser.add_argument("--bf16-only", action="store_true")
+    parser.add_argument("--reference-latent", type=Path)
     run(parser.parse_args())
