@@ -113,8 +113,9 @@ class SparseMultiHeadAttention(nn.Module):
                 parts = (q.feats, k.feats, v.feats)
                 if (self.attn_mode == "full" and self.draft_attention2_options is not None
                         and self.draft_attention2_options.get("backend", "anemoi") == "anemoi"
-                        and q.feats.is_cuda and torch.cuda.get_device_capability(q.feats.device) == (8, 0)):
-                    # SM80 packs directly from independently strided Q, K and V.
+                        and q.feats.is_cuda
+                        and torch.cuda.get_device_capability(q.feats.device) in ((8, 0), (8, 9))):
+                    # Pass separate operands. SM89 only copies those that need contiguous layout.
                     separate_qkv = parts
                 else:
                     qkv = qkv.replace(torch.stack(parts, dim=1))
