@@ -1,0 +1,4174 @@
+{
+  "average": [
+    {
+      "stage": "lr",
+      "sparsity_pct": 50,
+      "native": {
+        "retained_dense_mass": 0.7881019181675382,
+        "mass_p05": 0.48595015042357975,
+        "empty_queries": 0.0,
+        "mask_mse": 178.0862026874596,
+        "numeric_mse": 0.06983095183833937,
+        "mixed_mse": 178.15936304281993,
+        "interaction": 0.00332951571483178,
+        "relative_mask_mse": 0.06208284551407756,
+        "relative_numeric_mse": 7.118164675486926e-05,
+        "relative_mixed_mse": 0.06214446896770641,
+        "relative_interaction": -9.558157890259542e-06
+      },
+      "morton": {
+        "retained_dense_mass": 0.8019925819502937,
+        "mass_p05": 0.5078979167673323,
+        "empty_queries": 0.0,
+        "mask_mse": 205.57447021528554,
+        "numeric_mse": 0.3546993919211014,
+        "mixed_mse": 205.6205823194054,
+        "interaction": -0.30858728805654667,
+        "relative_mask_mse": 0.07905291556853669,
+        "relative_numeric_mse": 0.0001803657758607448,
+        "relative_mixed_mse": 0.07912755791012334,
+        "relative_interaction": -0.00010572342938652557
+      },
+      "morton_worse_mask_mse_cases": 11,
+      "morton_lower_retained_mass_cases": 6,
+      "morton_more_empty_cases": 0
+    },
+    {
+      "stage": "lr",
+      "sparsity_pct": 80,
+      "native": {
+        "retained_dense_mass": 0.595571842458513,
+        "mass_p05": 0.16580378202100596,
+        "empty_queries": 0.0,
+        "mask_mse": 274.97924749905394,
+        "numeric_mse": 12.201989549811657,
+        "mixed_mse": 276.2025791085242,
+        "interaction": -10.97865777320257,
+        "relative_mask_mse": 0.12116077104633367,
+        "relative_numeric_mse": 0.004451927484196002,
+        "relative_mixed_mse": 0.12203825574680638,
+        "relative_interaction": -0.0035744427274046263
+      },
+      "morton": {
+        "retained_dense_mass": 0.5938427812523313,
+        "mass_p05": 0.16893977257940504,
+        "empty_queries": 8.257833542302251e-05,
+        "mask_mse": 324.5439255017394,
+        "numeric_mse": 9.696635966572499,
+        "mixed_mse": 324.4151171417536,
+        "interaction": -9.82544428393908,
+        "relative_mask_mse": 0.16952266558979087,
+        "relative_numeric_mse": 0.0037710551943112266,
+        "relative_mixed_mse": 0.16993007581186703,
+        "relative_interaction": -0.00336364495897954
+      },
+      "morton_worse_mask_mse_cases": 12,
+      "morton_lower_retained_mass_cases": 7,
+      "morton_more_empty_cases": 1
+    },
+    {
+      "stage": "hr",
+      "sparsity_pct": 50,
+      "native": {
+        "retained_dense_mass": 0.7986149787902832,
+        "mass_p05": 0.5408405645026101,
+        "empty_queries": 0.0,
+        "mask_mse": 203.4539728967534,
+        "numeric_mse": 0.08502098780685498,
+        "mixed_mse": 203.5435734700231,
+        "interaction": 0.004579678249817418,
+        "relative_mask_mse": 0.07670736281766945,
+        "relative_numeric_mse": 5.191557312404238e-05,
+        "relative_mixed_mse": 0.07675573763680736,
+        "relative_interaction": -3.5407198050333617e-06
+      },
+      "morton": {
+        "retained_dense_mass": 0.816833131843143,
+        "mass_p05": 0.5690319687128067,
+        "empty_queries": 0.0,
+        "mask_mse": 243.6179455423719,
+        "numeric_mse": 0.17355732602916354,
+        "mixed_mse": 243.74033066673712,
+        "interaction": -0.051172120493392606,
+        "relative_mask_mse": 0.0997380148067094,
+        "relative_numeric_mse": 9.706649411185177e-05,
+        "relative_mixed_mse": 0.0998145489785464,
+        "relative_interaction": -2.0532288319936674e-05
+      },
+      "morton_worse_mask_mse_cases": 12,
+      "morton_lower_retained_mass_cases": 0,
+      "morton_more_empty_cases": 0
+    },
+    {
+      "stage": "hr",
+      "sparsity_pct": 80,
+      "native": {
+        "retained_dense_mass": 0.6211510548988978,
+        "mass_p05": 0.1997391473915842,
+        "empty_queries": 0.0,
+        "mask_mse": 322.15169942093036,
+        "numeric_mse": 14.49356711764495,
+        "mixed_mse": 322.614585654117,
+        "interaction": -14.0306807578622,
+        "relative_mask_mse": 0.13211694309834715,
+        "relative_numeric_mse": 0.005663644342323087,
+        "relative_mixed_mse": 0.1327148705599818,
+        "relative_interaction": -0.005065716833503249
+      },
+      "morton": {
+        "retained_dense_mass": 0.6335946785079108,
+        "mass_p05": 0.22284951392147276,
+        "empty_queries": 0.0,
+        "mask_mse": 390.22974998929027,
+        "numeric_mse": 16.88416064164118,
+        "mixed_mse": 390.43143358657164,
+        "interaction": -16.682476934007227,
+        "relative_mask_mse": 0.17753785223156762,
+        "relative_numeric_mse": 0.00684952653216506,
+        "relative_mixed_mse": 0.1780397725686841,
+        "relative_interaction": -0.006347606147697051
+      },
+      "morton_worse_mask_mse_cases": 12,
+      "morton_lower_retained_mass_cases": 6,
+      "morton_more_empty_cases": 0
+    }
+  ],
+  "snapshots": {
+    "lr": [
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6525278687477112,
+        "mass_p05": 0.43136394023895264,
+        "empty_queries": 0.0,
+        "dense_power": 522.5970009509466,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3778631557867687,
+        "numeric_mse": 0.02215672740398639,
+        "mixed_mse": 0.3997623666335425,
+        "interaction": -0.0002575167739297025
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.3848087191581726,
+        "mass_p05": 0.14472165703773499,
+        "empty_queries": 0.0,
+        "dense_power": 522.5970009509466,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.9987535268621641,
+        "numeric_mse": 0.43444706777007247,
+        "mixed_mse": 2.4450639907355325,
+        "interaction": 0.01186339580792537
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6785401701927185,
+        "mass_p05": 0.44459205865859985,
+        "empty_queries": 0.0,
+        "dense_power": 522.5970009509466,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3751675177787497,
+        "numeric_mse": 0.019178314618774266,
+        "mixed_mse": 0.3950264475991966,
+        "interaction": 0.0006806151994254944
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4125908613204956,
+        "mass_p05": 0.1389189213514328,
+        "empty_queries": 0.0,
+        "dense_power": 522.5970009509466,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.9373982453190481,
+        "numeric_mse": 0.4058101634338965,
+        "mixed_mse": 2.3291496463863393,
+        "interaction": -0.014058762294793388
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8462703227996826,
+        "mass_p05": 0.539451003074646,
+        "empty_queries": 0.0,
+        "dense_power": 11.87885881095664,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.18660753170687053,
+        "numeric_mse": 0.0006966678812493844,
+        "mixed_mse": 0.18705643326377033,
+        "interaction": -0.00024776629801905693
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6473905444145203,
+        "mass_p05": 0.18778938055038452,
+        "empty_queries": 0.0,
+        "dense_power": 11.87885881095664,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.0817761361269667,
+        "numeric_mse": 0.004965851572645242,
+        "mixed_mse": 1.0837094963805474,
+        "interaction": -0.0030324913378699625
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8927904367446899,
+        "mass_p05": 0.6365644931793213,
+        "empty_queries": 0.0,
+        "dense_power": 11.87885881095664,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.14216647523964832,
+        "numeric_mse": 0.0006555463673139795,
+        "mixed_mse": 0.14255850078598437,
+        "interaction": -0.00026352081701540433
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6953680515289307,
+        "mass_p05": 0.23987804353237152,
+        "empty_queries": 0.0,
+        "dense_power": 11.87885881095664,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.0338980915745004,
+        "numeric_mse": 0.004838708717907345,
+        "mixed_mse": 1.0349776388894396,
+        "interaction": -0.003759161534879737
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8364227414131165,
+        "mass_p05": 0.4706159830093384,
+        "empty_queries": 0.0,
+        "dense_power": 28.028020360170654,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.05106779762281003,
+        "numeric_mse": 0.0013015755720159358,
+        "mixed_mse": 0.05229306022997396,
+        "interaction": -7.631295453316636e-05
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7019756436347961,
+        "mass_p05": 0.15702134370803833,
+        "empty_queries": 0.0,
+        "dense_power": 28.028020360170654,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.36848745291504553,
+        "numeric_mse": 0.019441642092989774,
+        "mixed_mse": 0.3867903624035213,
+        "interaction": -0.0011387324117546752
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.827398419380188,
+        "mass_p05": 0.46611472964286804,
+        "empty_queries": 0.0,
+        "dense_power": 28.028020360170654,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.4269653185131075,
+        "numeric_mse": 0.002499032487767985,
+        "mixed_mse": 0.4293166611048562,
+        "interaction": -0.0001476899220236139
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6592831015586853,
+        "mass_p05": 0.1531422734260559,
+        "empty_queries": 0.0,
+        "dense_power": 28.028020360170654,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.8399772150100977,
+        "numeric_mse": 0.019532949601127315,
+        "mixed_mse": 1.8570062960867773,
+        "interaction": -0.002503868613174293
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.669505774974823,
+        "mass_p05": 0.43680036067962646,
+        "empty_queries": 0.0,
+        "dense_power": 757.9969927406017,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.42692339411776414,
+        "numeric_mse": 0.030288845522481938,
+        "mixed_mse": 0.45631374783528517,
+        "interaction": -0.0008984920195501921
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.40621665120124817,
+        "mass_p05": 0.14474615454673767,
+        "empty_queries": 0.0,
+        "dense_power": 757.9969927406017,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 2.2412026579927153,
+        "numeric_mse": 0.6438399152105231,
+        "mixed_mse": 2.9124026956136264,
+        "interaction": 0.027360122293016417
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6903806924819946,
+        "mass_p05": 0.45066142082214355,
+        "empty_queries": 0.0,
+        "dense_power": 757.9969927406017,
+        "zero_mass_nonempty_queries": 0.0016365337651222944,
+        "mask_mse": 20.810037031047962,
+        "numeric_mse": 0.030362085702734423,
+        "mixed_mse": 20.84121702714937,
+        "interaction": 0.0008179206513844494
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.43126675486564636,
+        "mass_p05": 0.14217665791511536,
+        "empty_queries": 0.0,
+        "dense_power": 757.9969927406017,
+        "zero_mass_nonempty_queries": 0.0016365337651222944,
+        "mask_mse": 22.502600578837967,
+        "numeric_mse": 1.7702802616240165,
+        "mixed_mse": 22.878576103699775,
+        "interaction": -1.3943047239189592
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.851466953754425,
+        "mass_p05": 0.540192723274231,
+        "empty_queries": 0.0,
+        "dense_power": 15.046914227761091,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.2205946981356576,
+        "numeric_mse": 0.0008904974786431958,
+        "mixed_mse": 0.2209538022880374,
+        "interaction": -0.0005313933428174166
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6633907556533813,
+        "mass_p05": 0.19472523033618927,
+        "empty_queries": 0.0,
+        "dense_power": 15.046914227761091,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.2145991918979229,
+        "numeric_mse": 0.007204760794208202,
+        "mixed_mse": 1.217856582418038,
+        "interaction": -0.003947370288475938
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8916899561882019,
+        "mass_p05": 0.6344724893569946,
+        "empty_queries": 0.0,
+        "dense_power": 15.046914227761091,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.16740302866427548,
+        "numeric_mse": 0.0008930406933509361,
+        "mixed_mse": 0.16793297152449596,
+        "interaction": -0.00036309781332728095
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7075899243354797,
+        "mass_p05": 0.2638603448867798,
+        "empty_queries": 0.0,
+        "dense_power": 15.046914227761091,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.1984030270373032,
+        "numeric_mse": 0.0071226677621330755,
+        "mixed_mse": 1.2019464994110358,
+        "interaction": -0.0035791955586260394
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8420314788818359,
+        "mass_p05": 0.4738242030143738,
+        "empty_queries": 0.0,
+        "dense_power": 51.561570159968966,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.09052976776368647,
+        "numeric_mse": 0.0029293802103853533,
+        "mixed_mse": 0.09330318671953118,
+        "interaction": -0.00015596120189273846
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7142048478126526,
+        "mass_p05": 0.16514864563941956,
+        "empty_queries": 0.0,
+        "dense_power": 51.561570159968966,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.6900782311288254,
+        "numeric_mse": 0.0426824714482436,
+        "mixed_mse": 0.7315345047291532,
+        "interaction": -0.0012261978205486905
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.836118757724762,
+        "mass_p05": 0.4276995360851288,
+        "empty_queries": 0.0,
+        "dense_power": 51.561570159968966,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.0264146424886158,
+        "numeric_mse": 0.005682962558313932,
+        "mixed_mse": 1.0320414206518325,
+        "interaction": -5.618430271392746e-05
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6708276271820068,
+        "mass_p05": 0.1572684943675995,
+        "empty_queries": 0.0,
+        "dense_power": 51.561570159968966,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 4.3038868618823996,
+        "numeric_mse": 0.04319661835511602,
+        "mixed_mse": 4.341300236277637,
+        "interaction": -0.005783245572265521
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6345137357711792,
+        "mass_p05": 0.38529670238494873,
+        "empty_queries": 0.0,
+        "dense_power": 3160.3419750867447,
+        "zero_mass_nonempty_queries": 0.02774314396083355,
+        "mask_mse": 1411.4937459804735,
+        "numeric_mse": 0.6409835806018649,
+        "mixed_mse": 1412.144815207106,
+        "interaction": 0.01008640879614351
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.3627537190914154,
+        "mass_p05": 0.06279800087213516,
+        "empty_queries": 0.0,
+        "dense_power": 3160.3419750867447,
+        "zero_mass_nonempty_queries": 0.045745015144348145,
+        "mask_mse": 2332.974066579448,
+        "numeric_mse": 94.6819644760175,
+        "mixed_mse": 2341.740520688054,
+        "interaction": -85.9155088566942
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6440078020095825,
+        "mass_p05": 0.37554728984832764,
+        "empty_queries": 0.0,
+        "dense_power": 3160.3419750867447,
+        "zero_mass_nonempty_queries": 0.04241999238729477,
+        "mask_mse": 2468.762171304027,
+        "numeric_mse": 5.60372612599287,
+        "mixed_mse": 2468.789286223915,
+        "interaction": -5.576611343827771
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.366637647151947,
+        "mass_p05": 0.0,
+        "empty_queries": 0.0,
+        "dense_power": 3160.3419750867447,
+        "zero_mass_nonempty_queries": 0.06369493156671524,
+        "mask_mse": 3666.237314636689,
+        "numeric_mse": 122.74163429671773,
+        "mixed_mse": 3661.7464503084852,
+        "interaction": -127.2324982537561
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8501015901565552,
+        "mass_p05": 0.5503934621810913,
+        "empty_queries": 0.0,
+        "dense_power": 23.92637917440971,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3403283088067044,
+        "numeric_mse": 0.0012008811549222374,
+        "mixed_mse": 0.34099244876264023,
+        "interaction": -0.0005367412563172236
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6791106462478638,
+        "mass_p05": 0.2266164869070053,
+        "empty_queries": 0.0,
+        "dense_power": 23.92637917440971,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.8662595737071843,
+        "numeric_mse": 0.014184122023988664,
+        "mixed_mse": 1.875327361204412,
+        "interaction": -0.005116334528172331
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.883141815662384,
+        "mass_p05": 0.621029257774353,
+        "empty_queries": 0.0,
+        "dense_power": 23.92637917440971,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.24030750129514905,
+        "numeric_mse": 0.001372863329923897,
+        "mixed_mse": 0.2411960538046403,
+        "interaction": -0.0004843108872196748
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7067884802818298,
+        "mass_p05": 0.2633260488510132,
+        "empty_queries": 0.0,
+        "dense_power": 23.92637917440971,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.820193137275026,
+        "numeric_mse": 0.013867658933309204,
+        "mixed_mse": 1.8287851638904413,
+        "interaction": -0.0052756326388557605
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8584256768226624,
+        "mass_p05": 0.4540894329547882,
+        "empty_queries": 0.0,
+        "dense_power": 153.69805671982976,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.6692394644590997,
+        "numeric_mse": 0.011969121059526525,
+        "mixed_mse": 0.680318055883605,
+        "interaction": -0.0008905298720640406
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7399364709854126,
+        "mass_p05": 0.16931882500648499,
+        "empty_queries": 0.0,
+        "dense_power": 153.69805671982976,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 4.375540491861061,
+        "numeric_mse": 0.1775084258337388,
+        "mixed_mse": 4.539254588739327,
+        "interaction": -0.01379432860183239
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8512820601463318,
+        "mass_p05": 0.4560970664024353,
+        "empty_queries": 0.0,
+        "dense_power": 153.69805671982976,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 4.904310492484026,
+        "numeric_mse": 0.022461521070130906,
+        "mixed_mse": 4.926190082203421,
+        "interaction": -0.0005819292973901492
+      },
+      {
+        "sample": "0_img",
+        "stage": "lr",
+        "tokens": 3208,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.745098039215687,
+            "morton": 9.745098039215685
+          },
+          "min_tokens": 62,
+          "max_tokens": 63,
+          "blocks": 51
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6914421916007996,
+        "mass_p05": 0.1538485586643219,
+        "empty_queries": 0.0,
+        "dense_power": 153.69805671982976,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 21.119961350544852,
+        "numeric_mse": 0.18055259540507357,
+        "mixed_mse": 21.26750596419868,
+        "interaction": -0.033007977821813826
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6570015549659729,
+        "mass_p05": 0.4468696713447571,
+        "empty_queries": 0.0,
+        "dense_power": 523.3715516505827,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3050537430071246,
+        "numeric_mse": 0.026770013135689393,
+        "mixed_mse": 0.33318144747311657,
+        "interaction": 0.001357691326676529
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.3855530917644501,
+        "mass_p05": 0.13609682023525238,
+        "empty_queries": 0.0,
+        "dense_power": 523.3715516505827,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.7733188330180896,
+        "numeric_mse": 0.4068148482465999,
+        "mixed_mse": 2.1861645769299893,
+        "interaction": 0.006030895015375455
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6793179512023926,
+        "mass_p05": 0.45817896723747253,
+        "empty_queries": 0.0,
+        "dense_power": 523.3715516505827,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3537646482780205,
+        "numeric_mse": 0.019018174739845062,
+        "mixed_mse": 0.3740050608131464,
+        "interaction": 0.001222237788725387
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.40970879793167114,
+        "mass_p05": 0.15106083452701569,
+        "empty_queries": 0.0,
+        "dense_power": 523.3715516505827,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.614593328503373,
+        "numeric_mse": 0.3921210921893088,
+        "mixed_mse": 2.0143587765689,
+        "interaction": 0.007644355552490718
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.85750412940979,
+        "mass_p05": 0.5521770119667053,
+        "empty_queries": 0.0,
+        "dense_power": 12.810297263755123,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.21965552779279685,
+        "numeric_mse": 0.0007167407365068603,
+        "mixed_mse": 0.21981789722359593,
+        "interaction": -0.0005543713159193365
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6624290943145752,
+        "mass_p05": 0.19950363039970398,
+        "empty_queries": 0.0,
+        "dense_power": 12.810297263755123,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.17869397884194,
+        "numeric_mse": 0.00468946369846229,
+        "mixed_mse": 1.179275765145257,
+        "interaction": -0.004107677524256086
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8826339244842529,
+        "mass_p05": 0.6128413677215576,
+        "empty_queries": 0.0,
+        "dense_power": 12.810297263755123,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.1798888788055428,
+        "numeric_mse": 0.000797851869080604,
+        "mixed_mse": 0.18036523910978655,
+        "interaction": -0.0003214915657741276
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6835502982139587,
+        "mass_p05": 0.23179718852043152,
+        "empty_queries": 0.0,
+        "dense_power": 12.810297263755123,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.1941734660392633,
+        "numeric_mse": 0.004709254254309377,
+        "mixed_mse": 1.1949998935188335,
+        "interaction": -0.0038828268046195167
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8512632846832275,
+        "mass_p05": 0.4791022539138794,
+        "empty_queries": 0.0,
+        "dense_power": 34.08903092118701,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.08790530410796785,
+        "numeric_mse": 0.0022029634992373225,
+        "mixed_mse": 0.08978845722787322,
+        "interaction": -0.0003198104522357166
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7181354761123657,
+        "mass_p05": 0.17683082818984985,
+        "empty_queries": 0.0,
+        "dense_power": 34.08903092118701,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.7109142796591894,
+        "numeric_mse": 0.02574229017611331,
+        "mixed_mse": 0.7350060099631553,
+        "interaction": -0.001650559496736302
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8356975317001343,
+        "mass_p05": 0.47549718618392944,
+        "empty_queries": 0.0,
+        "dense_power": 34.08903092118701,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.7345051695198673,
+        "numeric_mse": 0.0037660270674975955,
+        "mixed_mse": 0.7379511624205064,
+        "interaction": -0.0003200337296578663
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6635384559631348,
+        "mass_p05": 0.1447744518518448,
+        "empty_queries": 0.0,
+        "dense_power": 34.08903092118701,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 2.9875029617604847,
+        "numeric_mse": 0.026207679296626953,
+        "mixed_mse": 3.010313407954512,
+        "interaction": -0.003397232652709268
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6690760850906372,
+        "mass_p05": 0.4373636245727539,
+        "empty_queries": 0.0,
+        "dense_power": 758.1205611175285,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3657817605337633,
+        "numeric_mse": 0.029659415988694326,
+        "mixed_mse": 0.39301541275032287,
+        "interaction": -0.0024257636748530893
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4059434235095978,
+        "mass_p05": 0.14640705287456512,
+        "empty_queries": 0.0,
+        "dense_power": 758.1205611175285,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.9335415523979358,
+        "numeric_mse": 0.6070014323470179,
+        "mixed_mse": 2.529770341845072,
+        "interaction": -0.010772642751231302
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6899617314338684,
+        "mass_p05": 0.4539923071861267,
+        "empty_queries": 0.0,
+        "dense_power": 758.1205611175285,
+        "zero_mass_nonempty_queries": 0.0014864100376144052,
+        "mask_mse": 20.575517252744362,
+        "numeric_mse": 0.04646559019068424,
+        "mixed_mse": 20.621597844778538,
+        "interaction": -0.0003849806378261081
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4223155081272125,
+        "mass_p05": 0.15193872153759003,
+        "empty_queries": 0.0014864100376144052,
+        "dense_power": 758.1205611175285,
+        "zero_mass_nonempty_queries": 0.005945640150457621,
+        "mask_mse": 80.43089399333545,
+        "numeric_mse": 1.4859628187090925,
+        "mixed_mse": 81.1517709658702,
+        "interaction": -0.7650858056205615
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8656291365623474,
+        "mass_p05": 0.5744765996932983,
+        "empty_queries": 0.0,
+        "dense_power": 16.935658056960744,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.2283397923970577,
+        "numeric_mse": 0.0009333240154690806,
+        "mixed_mse": 0.22883772599065136,
+        "interaction": -0.0004353904368372928
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6844577789306641,
+        "mass_p05": 0.20610164105892181,
+        "empty_queries": 0.0,
+        "dense_power": 16.935658056960744,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.2962353074251902,
+        "numeric_mse": 0.0070062839488328555,
+        "mixed_mse": 1.2990535209733978,
+        "interaction": -0.004188070287575014
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8863661289215088,
+        "mass_p05": 0.6162084341049194,
+        "empty_queries": 0.0,
+        "dense_power": 16.935658056960744,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.21918204185669304,
+        "numeric_mse": 0.0010747886521023891,
+        "mixed_mse": 0.21981498723741105,
+        "interaction": -0.000441843195982381
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6958366632461548,
+        "mass_p05": 0.23411838710308075,
+        "empty_queries": 0.0,
+        "dense_power": 16.935658056960744,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.4199575770887412,
+        "numeric_mse": 0.006991301438824584,
+        "mixed_mse": 1.422084989689775,
+        "interaction": -0.0048638888109331846
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8577877879142761,
+        "mass_p05": 0.48432472348213196,
+        "empty_queries": 0.0,
+        "dense_power": 63.989256072895785,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.17909383624296338,
+        "numeric_mse": 0.005220625781262129,
+        "mixed_mse": 0.18404884156779774,
+        "interaction": -0.0002656203836703367
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7293477654457092,
+        "mass_p05": 0.18015198409557343,
+        "empty_queries": 0.0,
+        "dense_power": 63.989256072895785,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.5068736794020152,
+        "numeric_mse": 0.05693858608274309,
+        "mixed_mse": 1.5603566567576712,
+        "interaction": -0.003455607799402557
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8458532094955444,
+        "mass_p05": 0.47203338146209717,
+        "empty_queries": 0.0,
+        "dense_power": 63.989256072895785,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.4985782028782075,
+        "numeric_mse": 0.008343447306736298,
+        "mixed_mse": 1.5069717092847457,
+        "interaction": 5.005981138804156e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6746127009391785,
+        "mass_p05": 0.1599237322807312,
+        "empty_queries": 0.0,
+        "dense_power": 63.989256072895785,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 6.67797123110655,
+        "numeric_mse": 0.058309851802768625,
+        "mixed_mse": 6.729449701904478,
+        "interaction": -0.006831378392607497
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6325240135192871,
+        "mass_p05": 0.3872392773628235,
+        "empty_queries": 0.0,
+        "dense_power": 3161.1342196585542,
+        "zero_mass_nonempty_queries": 0.034187428653240204,
+        "mask_mse": 1789.1040704625466,
+        "numeric_mse": 0.45886045789275465,
+        "mixed_mse": 1789.6195337100307,
+        "interaction": 0.05660404673449449
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.35859549045562744,
+        "mass_p05": 0.03222906216979027,
+        "empty_queries": 0.0,
+        "dense_power": 3161.1342196585542,
+        "zero_mass_nonempty_queries": 0.04905153065919876,
+        "mask_mse": 2585.654827492124,
+        "numeric_mse": 122.2848849494952,
+        "mixed_mse": 2596.2758258791514,
+        "interaction": -111.66388507037448
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6671739816665649,
+        "mass_p05": 0.42802464962005615,
+        "empty_queries": 0.0,
+        "dense_power": 3161.1342196585542,
+        "zero_mass_nonempty_queries": 0.022296149283647537,
+        "mask_mse": 1174.026439413967,
+        "numeric_mse": 0.5869266251614029,
+        "mixed_mse": 1174.6362827087496,
+        "interaction": 0.02291676877538866
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.38053685426712036,
+        "mass_p05": 0.03935767710208893,
+        "empty_queries": 0.0,
+        "dense_power": 3161.1342196585542,
+        "zero_mass_nonempty_queries": 0.03864666074514389,
+        "mask_mse": 1997.1308332329777,
+        "numeric_mse": 47.15830581170029,
+        "mixed_mse": 1996.948494514966,
+        "interaction": -47.34064418001841
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.882684588432312,
+        "mass_p05": 0.6114842891693115,
+        "empty_queries": 0.0,
+        "dense_power": 29.878595829235238,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.25327168074632567,
+        "numeric_mse": 0.0013346226099438306,
+        "mixed_mse": 0.25405789476613716,
+        "interaction": -0.0005484086249358068
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7256256341934204,
+        "mass_p05": 0.26661592721939087,
+        "empty_queries": 0.0,
+        "dense_power": 29.878595829235238,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.5667020430993086,
+        "numeric_mse": 0.013845351486351624,
+        "mixed_mse": 1.5747485126974108,
+        "interaction": -0.005798881582002694
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8958228230476379,
+        "mass_p05": 0.6376038789749146,
+        "empty_queries": 0.0,
+        "dense_power": 29.878595829235238,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.2880397305311688,
+        "numeric_mse": 0.0016972991584058013,
+        "mixed_mse": 0.2893108590322213,
+        "interaction": -0.0004261704680162277
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7231802940368652,
+        "mass_p05": 0.2658431828022003,
+        "empty_queries": 0.0,
+        "dense_power": 29.878595829235238,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.9457949534903032,
+        "numeric_mse": 0.01416819060295895,
+        "mixed_mse": 1.9529674568891109,
+        "interaction": -0.006995687239571529
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8710978031158447,
+        "mass_p05": 0.49203744530677795,
+        "empty_queries": 0.0,
+        "dense_power": 171.9447358530365,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.9515761680253939,
+        "numeric_mse": 0.018841692545475353,
+        "mixed_mse": 0.9704450750063145,
+        "interaction": 2.721461723262311e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7504174113273621,
+        "mass_p05": 0.18764540553092957,
+        "empty_queries": 0.0,
+        "dense_power": 171.9447358530365,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 7.19458397506384,
+        "numeric_mse": 0.20264995836460079,
+        "mixed_mse": 7.373762419693982,
+        "interaction": -0.02347150926405321
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8576890826225281,
+        "mass_p05": 0.4750039875507355,
+        "empty_queries": 0.0,
+        "dense_power": 171.9447358530365,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 5.6096052250204345,
+        "numeric_mse": 0.029667757612888992,
+        "mixed_mse": 5.639416789132453,
+        "interaction": 0.00014380922056555435
+      },
+      {
+        "sample": "10_img",
+        "stage": "lr",
+        "tokens": 3532,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 20.196428571428573,
+            "morton": 8.892857142857142
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 56
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.6940958499908447,
+        "mass_p05": 0.14968238770961761,
+        "empty_queries": 0.0,
+        "dense_power": 171.9447358530365,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 26.39530514283743,
+        "numeric_mse": 0.20583547776049357,
+        "mixed_mse": 26.561970986878272,
+        "interaction": -0.03916964520703749
+      }
+    ],
+    "hr": [
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6519989371299744,
+        "mass_p05": 0.4807378649711609,
+        "empty_queries": 0.0,
+        "dense_power": 481.57575049569493,
+        "zero_mass_nonempty_queries": 0.0007768310024403036,
+        "mask_mse": 6.303146315960958,
+        "numeric_mse": 0.04244579595142125,
+        "mixed_mse": 6.345956045255311,
+        "interaction": 0.00036393459497996076
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.39054641127586365,
+        "mass_p05": 0.15788182616233826,
+        "empty_queries": 0.0,
+        "dense_power": 481.57575049569493,
+        "zero_mass_nonempty_queries": 0.0015536620048806071,
+        "mask_mse": 13.365585308812987,
+        "numeric_mse": 0.8815751211523353,
+        "mixed_mse": 13.702844152032496,
+        "interaction": -0.5443162699852896
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6828597187995911,
+        "mass_p05": 0.4835933446884155,
+        "empty_queries": 0.0,
+        "dense_power": 481.57575049569493,
+        "zero_mass_nonempty_queries": 0.0011531085474416614,
+        "mask_mse": 9.478537548743168,
+        "numeric_mse": 0.04627329140760419,
+        "mixed_mse": 9.525503253218103,
+        "interaction": 0.0006924157132356916
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4164603054523468,
+        "mass_p05": 0.1574549376964569,
+        "empty_queries": 0.0,
+        "dense_power": 481.57575049569493,
+        "zero_mass_nonempty_queries": 0.0011531085474416614,
+        "mask_mse": 10.187354636731397,
+        "numeric_mse": 0.753717267650965,
+        "mixed_mse": 10.608714753494228,
+        "interaction": -0.3323571433080604
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8929203152656555,
+        "mass_p05": 0.641549289226532,
+        "empty_queries": 0.0,
+        "dense_power": 11.44649062144106,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.06885562735949978,
+        "numeric_mse": 0.00023173585579517643,
+        "mixed_mse": 0.06888339890705084,
+        "interaction": -0.00020396430948982147
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.737705409526825,
+        "mass_p05": 0.2829113006591797,
+        "empty_queries": 0.0,
+        "dense_power": 11.44649062144106,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.41078064340070497,
+        "numeric_mse": 0.003374496347646358,
+        "mixed_mse": 0.41200306161344624,
+        "interaction": -0.002152078107486245
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.9237084984779358,
+        "mass_p05": 0.7248539328575134,
+        "empty_queries": 0.0,
+        "dense_power": 11.44649062144106,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.05478431513784324,
+        "numeric_mse": 0.0002248514954102324,
+        "mixed_mse": 0.05488470885428522,
+        "interaction": -0.00012445777024950284
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7880295515060425,
+        "mass_p05": 0.3816596567630768,
+        "empty_queries": 0.0,
+        "dense_power": 11.44649062144106,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.35709473694272914,
+        "numeric_mse": 0.0033105446646465248,
+        "mixed_mse": 0.35815172852294613,
+        "interaction": -0.002253553070577136
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8437839150428772,
+        "mass_p05": 0.5068145394325256,
+        "empty_queries": 0.0,
+        "dense_power": 27.132714834635372,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.03095748809762335,
+        "numeric_mse": 0.0004331615708764502,
+        "mixed_mse": 0.031337452902461455,
+        "interaction": -5.319677998109614e-05
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7118182182312012,
+        "mass_p05": 0.1931297928094864,
+        "empty_queries": 0.0,
+        "dense_power": 27.132714834635372,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.1270109749384874,
+        "numeric_mse": 0.0169257297906569,
+        "mixed_mse": 0.14355713224264682,
+        "interaction": -0.00037957251795954017
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8499870896339417,
+        "mass_p05": 0.5234506726264954,
+        "empty_queries": 0.0,
+        "dense_power": 27.132714834635372,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.13476865988339684,
+        "numeric_mse": 0.0011280523808611049,
+        "mixed_mse": 0.13586855013621313,
+        "interaction": -2.8162067450155486e-05
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.701111912727356,
+        "mass_p05": 0.19836503267288208,
+        "empty_queries": 0.0,
+        "dense_power": 27.132714834635372,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.7746814429054577,
+        "numeric_mse": 0.01701192959050681,
+        "mixed_mse": 0.7909370835647224,
+        "interaction": -0.0007562890421903615
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6597820520401001,
+        "mass_p05": 0.4851672649383545,
+        "empty_queries": 0.0,
+        "dense_power": 707.7223519907186,
+        "zero_mass_nonempty_queries": 0.0023304929491132498,
+        "mask_mse": 26.688768535027503,
+        "numeric_mse": 0.029269806842221906,
+        "mixed_mse": 26.718121976816995,
+        "interaction": 8.365676618797164e-05
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.39794662594795227,
+        "mass_p05": 0.15171416103839874,
+        "empty_queries": 0.0,
+        "dense_power": 707.7223519907186,
+        "zero_mass_nonempty_queries": 0.0046609858982264996,
+        "mask_mse": 54.885581168621584,
+        "numeric_mse": 1.7105169263959072,
+        "mixed_mse": 55.52580738375549,
+        "interaction": -1.07029068397552
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6852052211761475,
+        "mass_p05": 0.4847062826156616,
+        "empty_queries": 0.0,
+        "dense_power": 707.7223519907186,
+        "zero_mass_nonempty_queries": 0.005808025598526001,
+        "mask_mse": 68.41083857126947,
+        "numeric_mse": 0.0370246640666651,
+        "mixed_mse": 68.44941697326946,
+        "interaction": 0.001553779505129164
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4164932072162628,
+        "mass_p05": 0.14465883374214172,
+        "empty_queries": 0.0,
+        "dense_power": 707.7223519907186,
+        "zero_mass_nonempty_queries": 0.009303765371441841,
+        "mask_mse": 110.63572291001759,
+        "numeric_mse": 4.512821415936768,
+        "mixed_mse": 111.0200575276573,
+        "interaction": -4.128486726252023
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.892913281917572,
+        "mass_p05": 0.6462319493293762,
+        "empty_queries": 0.0,
+        "dense_power": 13.862708199693726,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.07338045222576996,
+        "numeric_mse": 0.00028472336025067165,
+        "mixed_mse": 0.07345958418147665,
+        "interaction": -0.00020559139948291867
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7437816858291626,
+        "mass_p05": 0.29072341322898865,
+        "empty_queries": 0.0,
+        "dense_power": 13.862708199693726,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.4479914252781626,
+        "numeric_mse": 0.004926322589435174,
+        "mixed_mse": 0.4504701898024595,
+        "interaction": -0.0024475580978092462
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.9197608828544617,
+        "mass_p05": 0.7167147397994995,
+        "empty_queries": 0.0,
+        "dense_power": 13.862708199693726,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.06692128931536682,
+        "numeric_mse": 0.0003010649260544811,
+        "mixed_mse": 0.0670814670808427,
+        "interaction": -0.00014088717548582953
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7848041653633118,
+        "mass_p05": 0.37692204117774963,
+        "empty_queries": 0.0,
+        "dense_power": 13.862708199693726,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.42519289435068663,
+        "numeric_mse": 0.004847867086921512,
+        "mixed_mse": 0.42761449148988045,
+        "interaction": -0.0024262699556312347
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8577370047569275,
+        "mass_p05": 0.5118911862373352,
+        "empty_queries": 0.0,
+        "dense_power": 45.42684045547468,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.06422077269117835,
+        "numeric_mse": 0.0008608746536128882,
+        "mixed_mse": 0.06500894495768446,
+        "interaction": -7.270237756196398e-05
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7306057214736938,
+        "mass_p05": 0.21320456266403198,
+        "empty_queries": 0.0,
+        "dense_power": 45.42684045547468,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.27429381206443926,
+        "numeric_mse": 0.03219429982489352,
+        "mixed_mse": 0.30552043367342385,
+        "interaction": -0.0009676782371759814
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8646752834320068,
+        "mass_p05": 0.5360835790634155,
+        "empty_queries": 0.0,
+        "dense_power": 45.42684045547468,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.2861825506002822,
+        "numeric_mse": 0.002265861695830096,
+        "mixed_mse": 0.28828824142178294,
+        "interaction": -0.00016017071795601303
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7216236591339111,
+        "mass_p05": 0.22349248826503754,
+        "empty_queries": 0.0,
+        "dense_power": 45.42684045547468,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.635620182562467,
+        "numeric_mse": 0.032576439401328865,
+        "mixed_mse": 1.665942651015113,
+        "interaction": -0.002253970728144997
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.620651364326477,
+        "mass_p05": 0.45447030663490295,
+        "empty_queries": 0.0,
+        "dense_power": 2910.1929084636313,
+        "zero_mass_nonempty_queries": 0.034034907817840576,
+        "mask_mse": 1673.7063560638223,
+        "numeric_mse": 0.6515313769733241,
+        "mixed_mse": 1674.399098260045,
+        "interaction": 0.04121178069233531
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.3429914116859436,
+        "mass_p05": 0.0,
+        "empty_queries": 0.0,
+        "dense_power": 2910.1929084636313,
+        "zero_mass_nonempty_queries": 0.052666712552309036,
+        "mask_mse": 2579.668656143508,
+        "numeric_mse": 127.13092968573483,
+        "mixed_mse": 2581.175478379077,
+        "interaction": -125.62410621820781
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6452881693840027,
+        "mass_p05": 0.43398863077163696,
+        "empty_queries": 0.0,
+        "dense_power": 2910.1929084636313,
+        "zero_mass_nonempty_queries": 0.040225278586149216,
+        "mask_mse": 2081.622192689088,
+        "numeric_mse": 0.766750018094465,
+        "mixed_mse": 2082.4410330551277,
+        "interaction": 0.05209097646908649
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.36019209027290344,
+        "mass_p05": 0.0,
+        "empty_queries": 0.0,
+        "dense_power": 2910.1929084636313,
+        "zero_mass_nonempty_queries": 0.06430704146623611,
+        "mask_mse": 3301.2630761939236,
+        "numeric_mse": 147.5352168416837,
+        "mixed_mse": 3302.7993613632702,
+        "interaction": -145.9989311104165
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8640351295471191,
+        "mass_p05": 0.5991427898406982,
+        "empty_queries": 0.0,
+        "dense_power": 19.045993694168768,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.0952889150968347,
+        "numeric_mse": 0.00031694847559844176,
+        "mixed_mse": 0.09537424486933524,
+        "interaction": -0.0002316186866915387
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7134309411048889,
+        "mass_p05": 0.26286157965660095,
+        "empty_queries": 0.0,
+        "dense_power": 19.045993694168768,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.575513191846227,
+        "numeric_mse": 0.008610825780739254,
+        "mixed_mse": 0.5812845848523911,
+        "interaction": -0.0028394328335627625
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8832038640975952,
+        "mass_p05": 0.6414979100227356,
+        "empty_queries": 0.0,
+        "dense_power": 19.045993694168768,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.10759946490206476,
+        "numeric_mse": 0.0004483013371279097,
+        "mixed_mse": 0.1078195917203736,
+        "interaction": -0.00022817452353305587
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7318638563156128,
+        "mass_p05": 0.2964612543582916,
+        "empty_queries": 0.0,
+        "dense_power": 19.045993694168768,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.6511104061394322,
+        "numeric_mse": 0.008651531998509715,
+        "mixed_mse": 0.6565657711779261,
+        "interaction": -0.0031961669683549924
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8694807887077332,
+        "mass_p05": 0.5045236349105835,
+        "empty_queries": 0.0,
+        "dense_power": 127.47695325634743,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.47739311338553303,
+        "numeric_mse": 0.003465643637772252,
+        "mixed_mse": 0.4806958472194414,
+        "interaction": -0.00016290961193107074
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7512176632881165,
+        "mass_p05": 0.1994210034608841,
+        "empty_queries": 0.0,
+        "dense_power": 127.47695325634743,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 2.5323588520552662,
+        "numeric_mse": 0.12949996128145255,
+        "mixed_mse": 2.6507945464889744,
+        "interaction": -0.011064267222704888
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8737508058547974,
+        "mass_p05": 0.518756628036499,
+        "empty_queries": 0.0,
+        "dense_power": 127.47695325634743,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.4049955907800824,
+        "numeric_mse": 0.008813979289455456,
+        "mixed_mse": 1.4142675288078046,
+        "interaction": 0.0004579580399314517
+      },
+      {
+        "sample": "0_img",
+        "stage": "hr",
+        "tokens": 13731,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 35.367441860465114,
+            "morton": 10.786046511627907
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 215
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7370592951774597,
+        "mass_p05": 0.19600383937358856,
+        "empty_queries": 0.0,
+        "dense_power": 127.47695325634743,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 8.428128604997605,
+        "numeric_mse": 0.13036344649545453,
+        "mixed_mse": 8.541513655442195,
+        "interaction": -0.016978396978357586
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6576385498046875,
+        "mass_p05": 0.48400580883026123,
+        "empty_queries": 0.0,
+        "dense_power": 481.4089713430639,
+        "zero_mass_nonempty_queries": 0.0009890585206449032,
+        "mask_mse": 7.908413848462679,
+        "numeric_mse": 0.023539115819526894,
+        "mixed_mse": 7.93131167272845,
+        "interaction": -0.0006412882833913972
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.3975730538368225,
+        "mass_p05": 0.16312000155448914,
+        "empty_queries": 0.0,
+        "dense_power": 481.4089713430639,
+        "zero_mass_nonempty_queries": 0.0013187447329983115,
+        "mask_mse": 11.291680914078055,
+        "numeric_mse": 0.525122047602078,
+        "mixed_mse": 11.659560403405525,
+        "interaction": -0.15724255170299273
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6809619665145874,
+        "mass_p05": 0.48704299330711365,
+        "empty_queries": 0.0,
+        "dense_power": 481.4089713430639,
+        "zero_mass_nonempty_queries": 0.0006593723664991558,
+        "mask_mse": 5.646734834317584,
+        "numeric_mse": 0.03321045308199275,
+        "mixed_mse": 5.681081518995737,
+        "interaction": 0.0011362337105527787
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 0,
+        "forward": 0,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4161846935749054,
+        "mass_p05": 0.1569269448518753,
+        "empty_queries": 0.0,
+        "dense_power": 481.4089713430639,
+        "zero_mass_nonempty_queries": 0.0013187447329983115,
+        "mask_mse": 11.562658483859376,
+        "numeric_mse": 0.8048071225939356,
+        "mixed_mse": 11.957851024220297,
+        "interaction": -0.40961457959537684
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8834883570671082,
+        "mass_p05": 0.6203526258468628,
+        "empty_queries": 0.0,
+        "dense_power": 12.532429317840569,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.10748457842125092,
+        "numeric_mse": 0.0002812765149974683,
+        "mixed_mse": 0.10756096187508395,
+        "interaction": -0.00020489305986121662
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7339645028114319,
+        "mass_p05": 0.2695308327674866,
+        "empty_queries": 0.0,
+        "dense_power": 12.532429317840569,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.5203303361504533,
+        "numeric_mse": 0.0031795525889398253,
+        "mixed_mse": 0.5211950083265255,
+        "interaction": -0.0023148803901474673
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.9164484143257141,
+        "mass_p05": 0.7067650556564331,
+        "empty_queries": 0.0,
+        "dense_power": 12.532429317840569,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.062402308950327154,
+        "numeric_mse": 0.0002607556856469314,
+        "mixed_mse": 0.06254164756598674,
+        "interaction": -0.00012141707206156302
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 14,
+        "forward": 0,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7784459590911865,
+        "mass_p05": 0.35919004678726196,
+        "empty_queries": 0.0,
+        "dense_power": 12.532429317840569,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.39105545836786454,
+        "numeric_mse": 0.003122388594108154,
+        "mixed_mse": 0.391846478664713,
+        "interaction": -0.0023313682969511597
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8557356595993042,
+        "mass_p05": 0.5188068151473999,
+        "empty_queries": 0.0,
+        "dense_power": 33.45383694118704,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.041020833743679846,
+        "numeric_mse": 0.0006411429101245243,
+        "mixed_mse": 0.04163617709864156,
+        "interaction": -2.579954791208284e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7327159643173218,
+        "mass_p05": 0.2042471021413803,
+        "empty_queries": 0.0,
+        "dense_power": 33.45383694118704,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.1545865447669802,
+        "numeric_mse": 0.02392166937469491,
+        "mixed_mse": 0.17792958953555052,
+        "interaction": -0.0005786246329460809
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8584545254707336,
+        "mass_p05": 0.527992844581604,
+        "empty_queries": 0.0,
+        "dense_power": 33.45383694118704,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.1808636328811275,
+        "numeric_mse": 0.001653277640733828,
+        "mixed_mse": 0.18242460754747972,
+        "interaction": -9.230305921118965e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 29,
+        "forward": 0,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7161301374435425,
+        "mass_p05": 0.19612336158752441,
+        "empty_queries": 0.0,
+        "dense_power": 33.45383694118704,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.1230994979862214,
+        "numeric_mse": 0.0241454726497786,
+        "mixed_mse": 1.1460255967869897,
+        "interaction": -0.0012193736875733315
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6660956144332886,
+        "mass_p05": 0.4792751967906952,
+        "empty_queries": 0.0,
+        "dense_power": 709.1752911206341,
+        "zero_mass_nonempty_queries": 0.002637489465996623,
+        "mask_mse": 30.58805424208491,
+        "numeric_mse": 0.02486672498280804,
+        "mixed_mse": 30.612144911814145,
+        "interaction": -0.0007760453842598612
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4090997576713562,
+        "mass_p05": 0.1591162532567978,
+        "empty_queries": 0.0,
+        "dense_power": 709.1752911206341,
+        "zero_mass_nonempty_queries": 0.0036265479866415262,
+        "mask_mse": 42.94403784938295,
+        "numeric_mse": 2.007838942097454,
+        "mixed_mse": 43.41548835699532,
+        "interaction": -1.5363884092036588
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6834853291511536,
+        "mass_p05": 0.4840008020401001,
+        "empty_queries": 0.0,
+        "dense_power": 709.1752911206341,
+        "zero_mass_nonempty_queries": 0.009859677404165268,
+        "mask_mse": 122.0951225101499,
+        "numeric_mse": 0.05109940107749165,
+        "mixed_mse": 122.14917621213401,
+        "interaction": 0.0029543694785934215
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 300,
+        "forward": 10,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.4156467020511627,
+        "mass_p05": 0.14327536523342133,
+        "empty_queries": 0.0,
+        "dense_power": 709.1752911206341,
+        "zero_mass_nonempty_queries": 0.015464342199265957,
+        "mask_mse": 191.70202083038592,
+        "numeric_mse": 5.1855617767854625,
+        "mixed_mse": 192.27946586502142,
+        "interaction": -4.60811666647534
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8922586441040039,
+        "mass_p05": 0.6387098431587219,
+        "empty_queries": 0.0,
+        "dense_power": 15.853199525174839,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.11807633495006935,
+        "numeric_mse": 0.0003433636289726116,
+        "mixed_mse": 0.11817606170311877,
+        "interaction": -0.0002436368860386986
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7561764121055603,
+        "mass_p05": 0.29643452167510986,
+        "empty_queries": 0.0,
+        "dense_power": 15.853199525174839,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.5654364036595867,
+        "numeric_mse": 0.004814017737583377,
+        "mixed_mse": 0.567214529283298,
+        "interaction": -0.0030358921608151022
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.9203196167945862,
+        "mass_p05": 0.7201293110847473,
+        "empty_queries": 0.0,
+        "dense_power": 15.853199525174839,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.07374878109196117,
+        "numeric_mse": 0.00034636902452943026,
+        "mixed_mse": 0.07393668319253643,
+        "interaction": -0.00015846691138386194
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 314,
+        "forward": 10,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7899390459060669,
+        "mass_p05": 0.37834838032722473,
+        "empty_queries": 0.0,
+        "dense_power": 15.853199525174839,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.45255410581440186,
+        "numeric_mse": 0.004766837531267097,
+        "mixed_mse": 0.45477025782498665,
+        "interaction": -0.002550685500132624
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8655246496200562,
+        "mass_p05": 0.5293881893157959,
+        "empty_queries": 0.0,
+        "dense_power": 57.587350954073585,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.09854817060070419,
+        "numeric_mse": 0.0012197280361922864,
+        "mixed_mse": 0.09975305791797767,
+        "interaction": -1.4840720891753146e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7474534511566162,
+        "mass_p05": 0.21114754676818848,
+        "empty_queries": 0.0,
+        "dense_power": 57.587350954073585,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.3185703734993376,
+        "numeric_mse": 0.04579242944549316,
+        "mixed_mse": 0.3637835077703882,
+        "interaction": -0.0005792952423763076
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.870074987411499,
+        "mass_p05": 0.5390711426734924,
+        "empty_queries": 0.0,
+        "dense_power": 57.587350954073585,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.37903654224066546,
+        "numeric_mse": 0.003223283166306679,
+        "mixed_mse": 0.3822475808509186,
+        "interaction": -1.2244890193379165e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 329,
+        "forward": 10,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7330071926116943,
+        "mass_p05": 0.21426522731781006,
+        "empty_queries": 0.0,
+        "dense_power": 57.587350954073585,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 2.1946355222127796,
+        "numeric_mse": 0.04617020434119734,
+        "mixed_mse": 2.238876923051805,
+        "interaction": -0.001928803068778489
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6260719895362854,
+        "mass_p05": 0.4533391296863556,
+        "empty_queries": 0.0,
+        "dense_power": 2968.1789968544736,
+        "zero_mass_nonempty_queries": 0.038176629692316055,
+        "mask_mse": 1915.13717259381,
+        "numeric_mse": 0.7466351445116023,
+        "mixed_mse": 1915.9276805506722,
+        "interaction": 0.043873484367858054
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.34490302205085754,
+        "mass_p05": 0.0,
+        "empty_queries": 0.0,
+        "dense_power": 2968.1789968544736,
+        "zero_mass_nonempty_queries": 0.06158434972167015,
+        "mask_mse": 3087.0782270556997,
+        "numeric_mse": 128.20840743641972,
+        "mixed_mse": 3091.705420786417,
+        "interaction": -123.58121272563464
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.6494547724723816,
+        "mass_p05": 0.46094000339508057,
+        "empty_queries": 0.0,
+        "dense_power": 2968.1789968544736,
+        "zero_mass_nonempty_queries": 0.04014444351196289,
+        "mask_mse": 2093.5038501691956,
+        "numeric_mse": 2.160585649721055,
+        "mixed_mse": 2094.6862214199864,
+        "interaction": -0.9782136798753849
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 600,
+        "forward": 20,
+        "layer": 0,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.36380115151405334,
+        "mass_p05": 0.0,
+        "empty_queries": 0.0,
+        "dense_power": 2968.1789968544736,
+        "zero_mass_nonempty_queries": 0.0648709088563919,
+        "mask_mse": 3372.1301658062343,
+        "numeric_mse": 144.70049628459296,
+        "mixed_mse": 3372.0829376685956,
+        "interaction": -144.74772315495093
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8964757323265076,
+        "mass_p05": 0.6551445126533508,
+        "empty_queries": 0.0,
+        "dense_power": 25.583409210855596,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.11044816396767822,
+        "numeric_mse": 0.00036800864437727134,
+        "mixed_mse": 0.11060209805936105,
+        "interaction": -0.00021407454646806099
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7710763216018677,
+        "mass_p05": 0.3233761489391327,
+        "empty_queries": 0.0,
+        "dense_power": 25.583409210855596,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.6096566535467235,
+        "numeric_mse": 0.008949231030632701,
+        "mixed_mse": 0.6150184499175961,
+        "interaction": -0.0035874346434593123
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.9136269092559814,
+        "mass_p05": 0.7079599499702454,
+        "empty_queries": 0.0,
+        "dense_power": 25.583409210855596,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.10125021249572302,
+        "numeric_mse": 0.00047147787472480576,
+        "mixed_mse": 0.10152660504760258,
+        "interaction": -0.00019508533725655144
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 614,
+        "forward": 20,
+        "layer": 14,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.7858315110206604,
+        "mass_p05": 0.3753591477870941,
+        "empty_queries": 0.0,
+        "dense_power": 25.583409210855596,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.5952889589071323,
+        "numeric_mse": 0.009009938803050713,
+        "mixed_mse": 0.6009052548551302,
+        "interaction": -0.0033936428681299435
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.8784776329994202,
+        "mass_p05": 0.5255792140960693,
+        "empty_queries": 0.0,
+        "dense_power": 133.75941976211624,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 0.5539260918533452,
+        "numeric_mse": 0.0036432081539149756,
+        "mixed_mse": 0.5575212133915717,
+        "interaction": -4.808633068628878e-05
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "native",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.767712414264679,
+        "mass_p05": 0.21648460626602173,
+        "empty_queries": 0.0,
+        "dense_power": 133.75941976211624,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 2.9602919254361812,
+        "numeric_mse": 0.13762942241463272,
+        "mixed_mse": 3.0891712789164347,
+        "interaction": -0.008750068723243333
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 50,
+        "retained_dense_mass": 0.881730318069458,
+        "mass_p05": 0.5450276136398315,
+        "empty_queries": 0.0,
+        "dense_power": 133.75941976211624,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 1.5131900916514458,
+        "numeric_mse": 0.009951116558989134,
+        "mixed_mse": 1.5226323563107198,
+        "interaction": -0.00050885239742996
+      },
+      {
+        "sample": "10_img",
+        "stage": "hr",
+        "tokens": 16177,
+        "call": 629,
+        "forward": 20,
+        "layer": 29,
+        "packed_layout": {
+          "mean_block_longest_extent_voxels": {
+            "native": 31.719367588932805,
+            "morton": 9.66798418972332
+          },
+          "min_tokens": 63,
+          "max_tokens": 64,
+          "blocks": 253
+        },
+        "grouping": "morton",
+        "sparsity_pct": 80,
+        "retained_dense_mass": 0.748079776763916,
+        "mass_p05": 0.21278469264507294,
+        "empty_queries": 0.0,
+        "dense_power": 133.75941976211624,
+        "zero_mass_nonempty_queries": 0.0,
+        "mask_mse": 9.626039134886177,
+        "numeric_mse": 0.13829423914071284,
+        "mixed_mse": 9.74426646363427,
+        "interaction": -0.020066910967001684
+      }
+    ]
+  }
+}
