@@ -1,0 +1,103 @@
+{
+  "sample": "0_img",
+  "active_tokens": 13731,
+  "seed": 42,
+  "modes": {
+    "sdpa": {
+      "calibration_steps": [],
+      "latent_mse": 0.0,
+      "latent_rmse": 0.0,
+      "latent_relative_rmse": 0.0,
+      "single_pass_sampler_seconds": 15.760490985005163
+    },
+    "step1": {
+      "calibration_steps": [
+        1
+      ],
+      "latent_mse": 0.04797539860010147,
+      "latent_rmse": 0.219032871049305,
+      "latent_relative_rmse": 0.22556007365301287,
+      "single_pass_sampler_seconds": 11.12512342404807,
+      "calibration_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          1,
+          "negative"
+        ]
+      ],
+      "calibration_attention_calls": 60,
+      "cached_route_calls": 60,
+      "route_sha256": "553aaea760ed47a41a85200b0a9afa2ba914b76d9c592c760d663a928e5c2bec"
+    },
+    "step1_7": {
+      "calibration_steps": [
+        1,
+        7
+      ],
+      "latent_mse": 0.02926592342555523,
+      "latent_rmse": 0.17107285999116056,
+      "latent_relative_rmse": 0.1761708492190272,
+      "single_pass_sampler_seconds": 11.376515849027783,
+      "calibration_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          1,
+          "negative"
+        ],
+        [
+          7,
+          "positive"
+        ],
+        [
+          7,
+          "negative"
+        ]
+      ],
+      "calibration_attention_calls": 120,
+      "cached_route_calls": 60,
+      "route_sha256": "553aaea760ed47a41a85200b0a9afa2ba914b76d9c592c760d663a928e5c2bec"
+    },
+    "step1_5_10": {
+      "calibration_steps": [
+        1,
+        5,
+        10
+      ],
+      "latent_mse": 0.02429119497537613,
+      "latent_rmse": 0.1558563279927258,
+      "latent_relative_rmse": 0.1605008629659695,
+      "single_pass_sampler_seconds": 11.624920920992736,
+      "calibration_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          1,
+          "negative"
+        ],
+        [
+          5,
+          "positive"
+        ],
+        [
+          5,
+          "negative"
+        ],
+        [
+          10,
+          "positive"
+        ]
+      ],
+      "calibration_attention_calls": 150,
+      "cached_route_calls": 60,
+      "route_sha256": "553aaea760ed47a41a85200b0a9afa2ba914b76d9c592c760d663a928e5c2bec"
+    }
+  }
+}
