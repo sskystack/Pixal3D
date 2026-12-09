@@ -1,0 +1,113 @@
+{
+  "sample": "0_img",
+  "tokens": 13731,
+  "reference_rms": 0.9710622429847717,
+  "modes": {
+    "sdpa": {
+      "seconds": [
+        14.14277110999683,
+        14.184339341009036,
+        14.190177175041754,
+        14.19395688798977
+      ],
+      "repeat_max_abs_diff": 0,
+      "median_s": 14.187258258025395,
+      "mse": 0.0,
+      "rmse": 0.0,
+      "relative_rmse": 0.0
+    },
+    "draftmap": {
+      "seconds": [
+        10.587677133036777,
+        10.584935317980126,
+        10.601280546979979,
+        10.600154826999642
+      ],
+      "repeat_max_abs_diff": 0,
+      "median_s": 10.59391598001821,
+      "mse": 0.3414258360862732,
+      "rmse": 0.5843165546912676,
+      "relative_rmse": 0.6017292495023215
+    },
+    "reuse": {
+      "seconds": [
+        11.383490655978676,
+        11.393114058009814,
+        11.404262719035614,
+        11.409558721003123
+      ],
+      "anchor_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          2,
+          "negative"
+        ]
+      ],
+      "anchor_calls": 60,
+      "reuse_calls": 570,
+      "anchor_route_sha256": "53351e0f250d1662ed1628f2f5e9f1c0891e51844d43dc6767f128b91650ff81",
+      "anchor_token_pair_range": [
+        0.49987086894001087,
+        0.5002538775592281
+      ],
+      "anchor_block_pair_range": [
+        0.5000107884407043,
+        0.5000107884407043
+      ],
+      "residual_dtype": null,
+      "audit": {
+        "score_normalized_l1": 1.9850641589592687e-06,
+        "retained_mass_regret": 0.0,
+        "tile_overlap_with_fp32": 0.9999927890508948
+      },
+      "repeat_max_abs_diff": 0,
+      "median_s": 11.398688388522714,
+      "mse": 0.13130420446395874,
+      "rmse": 0.36235922020000916,
+      "relative_rmse": 0.37315756308907555
+    },
+    "reuse_residual": {
+      "seconds": [
+        11.45339178899303,
+        11.463425548980013,
+        11.468920488026924,
+        11.476503251004033
+      ],
+      "anchor_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          2,
+          "negative"
+        ]
+      ],
+      "anchor_calls": 60,
+      "reuse_calls": 570,
+      "anchor_route_sha256": "53351e0f250d1662ed1628f2f5e9f1c0891e51844d43dc6767f128b91650ff81",
+      "anchor_token_pair_range": [
+        0.49987086894001087,
+        0.5002538775592281
+      ],
+      "anchor_block_pair_range": [
+        0.5000107884407043,
+        0.5000107884407043
+      ],
+      "residual_dtype": "torch.bfloat16",
+      "audit": {
+        "score_normalized_l1": 1.9853795963530257e-06,
+        "retained_mass_regret": 0.0,
+        "tile_overlap_with_fp32": 0.9999927890508948
+      },
+      "repeat_max_abs_diff": 0,
+      "median_s": 11.466173018503468,
+      "mse": 0.052796632051467896,
+      "rmse": 0.22977517718732782,
+      "relative_rmse": 0.23662250164424442
+    }
+  }
+}
