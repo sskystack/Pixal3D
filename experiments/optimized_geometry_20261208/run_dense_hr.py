@@ -44,8 +44,15 @@ def _mass_kernel(Q, K, LSE, Valid, Mass, Tiles: tl.constexpr, D: tl.constexpr,
 
 
 def dense_tile_mass(q, k, layout):
+    _, mass = dense_output_and_tile_mass(q, k, k, layout)
+    return mass
+
+
+def dense_output_and_tile_mass(q, k, v, layout):
     query, key = [t.transpose(1, 2) for t in (q, k)]
-    _, lse, *_ = torch.ops.aten._scaled_dot_product_flash_attention.default(query, key, key)
+    output, lse, *_ = torch.ops.aten._scaled_dot_product_flash_attention.default(
+        query, key, v.transpose(1, 2)
+    )
     heads, tiles, dim = query.size(1), len(layout.counts), query.size(-1)
     packed_q, packed_k = [
         t.index_select(2, layout.indices).contiguous() for t in (query, key)
@@ -56,7 +63,7 @@ def dense_tile_mass(q, k, layout):
         packed_q, packed_k, packed_lse, layout.slot_valid, mass,
         tiles, dim, dim**-.5, 128, num_warps=8,
     )
-    return mass
+    return output.transpose(1, 2), mass
 
 
 class DenseRouter:
