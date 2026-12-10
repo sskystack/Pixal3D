@@ -1,0 +1,446 @@
+{
+  "head_1": {
+    "gate_parent_resolution": 256,
+    "parent": [
+      192,
+      126,
+      204
+    ],
+    "child": [
+      384,
+      253,
+      409
+    ],
+    "corner": 0,
+    "pixel": [
+      654,
+      416
+    ],
+    "arms": {
+      "sdpa": {
+        "local_latent_rmse_at_corner": 0.0,
+        "same_child_logit": 52.0625,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.0
+      },
+      "dynamic": {
+        "local_latent_rmse_at_corner": 0.6011828184127808,
+        "same_child_logit": -5.3046875,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      },
+      "fixed": {
+        "local_latent_rmse_at_corner": 0.5846032500267029,
+        "same_child_logit": 48.71875,
+        "final_cells": 1,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 2.537506103515625
+      },
+      "dynamic_res": {
+        "local_latent_rmse_at_corner": 0.3001253306865692,
+        "same_child_logit": 23.9375,
+        "final_cells": 3,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -0.8631591796875
+      },
+      "fixed_res": {
+        "local_latent_rmse_at_corner": 0.1735789030790329,
+        "same_child_logit": 45.5625,
+        "final_cells": 2,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 1.4275360107421875
+      },
+      "dynamic_dense_first": {
+        "local_latent_rmse_at_corner": 0.5876386761665344,
+        "same_child_logit": -2.46875,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      }
+    }
+  },
+  "head_2": {
+    "gate_parent_resolution": 512,
+    "parent": [
+      360,
+      252,
+      399
+    ],
+    "child": [
+      721,
+      504,
+      799
+    ],
+    "corner": 0,
+    "pixel": [
+      630,
+      422
+    ],
+    "arms": {
+      "sdpa": {
+        "local_latent_rmse_at_corner": 0.0,
+        "same_child_logit": 18.703125,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.0
+      },
+      "dynamic": {
+        "local_latent_rmse_at_corner": 0.5152061581611633,
+        "same_child_logit": -41.0,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      },
+      "fixed": {
+        "local_latent_rmse_at_corner": 0.1787927746772766,
+        "same_child_logit": 1.0107421875,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.47698974609375
+      },
+      "dynamic_res": {
+        "local_latent_rmse_at_corner": 0.3310701251029968,
+        "same_child_logit": 26.96875,
+        "final_cells": 1,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -0.7737503051757812
+      },
+      "fixed_res": {
+        "local_latent_rmse_at_corner": 0.11959929764270782,
+        "same_child_logit": 26.28125,
+        "final_cells": 3,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -0.5032882690429688
+      },
+      "dynamic_dense_first": {
+        "local_latent_rmse_at_corner": 0.4497342109680176,
+        "same_child_logit": -42.1875,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      }
+    }
+  },
+  "front_leg_1": {
+    "gate_parent_resolution": 128,
+    "parent": [
+      68,
+      29,
+      111
+    ],
+    "child": [
+      137,
+      59,
+      222
+    ],
+    "corner": 0,
+    "pixel": [
+      636,
+      618
+    ],
+    "arms": {
+      "sdpa": {
+        "local_latent_rmse_at_corner": 0.0,
+        "same_child_logit": 118.9375,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.0
+      },
+      "dynamic": {
+        "local_latent_rmse_at_corner": 0.6781607866287231,
+        "same_child_logit": -63.34375,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      },
+      "fixed": {
+        "local_latent_rmse_at_corner": 0.47963714599609375,
+        "same_child_logit": 162.375,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 1.3004150390625
+      },
+      "dynamic_res": {
+        "local_latent_rmse_at_corner": 0.20485255122184753,
+        "same_child_logit": 111.8125,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.07881736755371094
+      },
+      "fixed_res": {
+        "local_latent_rmse_at_corner": 0.18819129467010498,
+        "same_child_logit": 160.5,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 1.6493263244628906
+      },
+      "dynamic_dense_first": {
+        "local_latent_rmse_at_corner": 0.7156404852867126,
+        "same_child_logit": -75.75,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -47.13627052307129
+      }
+    }
+  },
+  "front_leg_2": {
+    "gate_parent_resolution": 256,
+    "parent": [
+      138,
+      59,
+      223
+    ],
+    "child": [
+      277,
+      119,
+      446
+    ],
+    "corner": 0,
+    "pixel": [
+      639,
+      616
+    ],
+    "arms": {
+      "sdpa": {
+        "local_latent_rmse_at_corner": 0.0,
+        "same_child_logit": 13.46875,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.0
+      },
+      "dynamic": {
+        "local_latent_rmse_at_corner": 0.6781607866287231,
+        "same_child_logit": -6.484375,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      },
+      "fixed": {
+        "local_latent_rmse_at_corner": 0.47963714599609375,
+        "same_child_logit": 3.310546875,
+        "final_cells": 1,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -2.532022476196289
+      },
+      "dynamic_res": {
+        "local_latent_rmse_at_corner": 0.20485255122184753,
+        "same_child_logit": 6.28125,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 2.836688995361328
+      },
+      "fixed_res": {
+        "local_latent_rmse_at_corner": 0.18819129467010498,
+        "same_child_logit": 9.3203125,
+        "final_cells": 2,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 1.3391876220703125
+      },
+      "dynamic_dense_first": {
+        "local_latent_rmse_at_corner": 0.7156404852867126,
+        "same_child_logit": -14.3203125,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -50.267961502075195
+      }
+    }
+  },
+  "shell_1": {
+    "gate_parent_resolution": 128,
+    "parent": [
+      58,
+      86,
+      91
+    ],
+    "child": [
+      116,
+      172,
+      183
+    ],
+    "corner": 0,
+    "pixel": [
+      523,
+      335
+    ],
+    "arms": {
+      "sdpa": {
+        "local_latent_rmse_at_corner": 0.0,
+        "same_child_logit": 124.4375,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.0
+      },
+      "dynamic": {
+        "local_latent_rmse_at_corner": 0.7277833819389343,
+        "same_child_logit": -39.8125,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      },
+      "fixed": {
+        "local_latent_rmse_at_corner": 0.08803605288267136,
+        "same_child_logit": 116.375,
+        "final_cells": 3,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": -0.545013427734375
+      },
+      "dynamic_res": {
+        "local_latent_rmse_at_corner": 0.37715423107147217,
+        "same_child_logit": 46.71875,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": -0.02513885498046875
+      },
+      "fixed_res": {
+        "local_latent_rmse_at_corner": 0.07848137617111206,
+        "same_child_logit": 123.3125,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 0.1754913330078125
+      },
+      "dynamic_dense_first": {
+        "local_latent_rmse_at_corner": 0.3857623040676117,
+        "same_child_logit": 59.09375,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.32482147216796875
+      }
+    }
+  },
+  "shell_2": {
+    "gate_parent_resolution": 256,
+    "parent": [
+      106,
+      170,
+      179
+    ],
+    "child": [
+      212,
+      340,
+      359
+    ],
+    "corner": 0,
+    "pixel": [
+      503,
+      346
+    ],
+    "arms": {
+      "sdpa": {
+        "local_latent_rmse_at_corner": 0.0,
+        "same_child_logit": 39.65625,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": 0.0
+      },
+      "dynamic": {
+        "local_latent_rmse_at_corner": 0.3341050446033478,
+        "same_child_logit": -5.2578125,
+        "final_cells": 0,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      },
+      "fixed": {
+        "local_latent_rmse_at_corner": 0.38215115666389465,
+        "same_child_logit": 51.96875,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": true,
+        "first_hit_original_quad": true,
+        "depth_delta_voxels": -0.1005401611328125
+      },
+      "dynamic_res": {
+        "local_latent_rmse_at_corner": 0.2985565662384033,
+        "same_child_logit": 17.6875,
+        "final_cells": 4,
+        "quad_emitted": true,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 0.068359375
+      },
+      "fixed_res": {
+        "local_latent_rmse_at_corner": 0.11618286371231079,
+        "same_child_logit": 30.28125,
+        "final_cells": 3,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": false,
+        "depth_delta_voxels": 0.5635223388671875
+      },
+      "dynamic_dense_first": {
+        "local_latent_rmse_at_corner": 0.33492806553840637,
+        "same_child_logit": -1.671875,
+        "final_cells": 1,
+        "quad_emitted": false,
+        "original_quad_covers": false,
+        "first_hit_original_quad": null,
+        "depth_delta_voxels": null
+      }
+    }
+  }
+}

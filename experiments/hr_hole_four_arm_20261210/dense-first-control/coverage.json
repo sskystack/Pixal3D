@@ -1,0 +1,44 @@
+{
+  "sdpa": {
+    "reference_pixels": [
+      150148,
+      168978,
+      147117
+    ],
+    "missing_pixels": [
+      0,
+      0,
+      0
+    ],
+    "mean_missing_ratio": 0.0,
+    "six_rays": {
+      "head_1": true,
+      "head_2": true,
+      "front_leg_1": true,
+      "front_leg_2": true,
+      "shell_1": true,
+      "shell_2": true
+    }
+  },
+  "dynamic_dense_first": {
+    "reference_pixels": [
+      150148,
+      168978,
+      147117
+    ],
+    "missing_pixels": [
+      464,
+      1008,
+      596
+    ],
+    "mean_missing_ratio": 0.004368918395036961,
+    "six_rays": {
+      "head_1": false,
+      "head_2": false,
+      "front_leg_1": true,
+      "front_leg_2": true,
+      "shell_1": true,
+      "shell_2": false
+    }
+  }
+}
