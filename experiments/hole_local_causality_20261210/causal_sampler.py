@@ -1,6 +1,7 @@
 """Local same-QKV dense-output repairs with the remaining BF16-routed sampler left live."""
 from pathlib import Path
 from contextlib import ExitStack
+from dataclasses import replace
 from unittest.mock import patch
 import json, math, sys, numpy as np
 import torch
@@ -36,6 +37,8 @@ def main(names):
     xy=coords[:,1:]; centers={'head':torch.tensor([48,31,51]),'shell':torch.tensor([29,43,45])}
     distances={key:(xy-c).abs().amax(1) for key,c in centers.items()}
     def mask(r,which):
+        if which.startswith('q'):
+            return (layout.inverse//64==int(which[1:]))
         m=distances[which]<=r if which in centers else ((distances['head']<=r)|(distances['shell']<=r))
         if which=='far':
             d=torch.minimum(distances['head'],distances['shell'])
@@ -74,29 +77,87 @@ def main(names):
         if name in meta and outpath.exists():continue
         mode,s0,s1,l0,l1,heads,radius,which=parse(name); runner=ScoreOverride('bf16')
         m=mask(radius,which); idx=m.nonzero().flatten(); H=(torch.arange(12,device='cuda') if heads=='all' else torch.tensor([h for h in range(12) if h!=5],device='cuda') if heads=='x5' else torch.tensor([int(z) for z in heads.split('+')],device='cuda'))
-        edits=[]; prefix=s0 if mode=='state' else s0-1
+        edits=[]; swaps=[]; current={}; auditrows=[]
+        blocks_per_token=layout.inverse//64
+        local_blocks=blocks_per_token[idx].unique().tolist()
+        prefix=s0 if mode=='state' else s0-1
         x=noise.replace(prefixes['bf'][prefix].cuda())
         if mode=='state':
             new=x.feats.clone();new[idx]=prefixes['sd'][prefix].cuda()[idx];x=x.replace(new)
         def intervene(qkv,*,operands=None,**kwargs):
-            y=realsparse(qkv,operands=operands,**kwargs);l=kwargs['layer']
-            if mode!='att' or not(s0<=s<=s1 and l0<=l<=l1):return y
+            l=kwargs['layer']
+            if mode in ('swap','audit','num','mask') and s0<=s<=s1 and l0<=l<=l1:
+                current['layer']=l
+                current['qkv']=operands if operands is not None else qkv.feats.unbind(1)
+            else: current.clear()
+            y=realsparse(qkv,operands=operands,**kwargs)
+            if mode not in ('att','num','mask','can') or not(s0<=s<=s1 and l0<=l<=l1):return y
             q,k,v=operands if operands is not None else qkv.feats.unbind(1)
             # Exact dense on this trajectory's local query rows; keys/values span all tokens.
             qq=q.index_select(0,idx).index_select(1,H).transpose(0,1).unsqueeze(0)
             kk=k.index_select(1,H).transpose(0,1).unsqueeze(0); vv=v.index_select(1,H).transpose(0,1).unsqueeze(0)
-            dout=F.scaled_dot_product_attention(qq,kk,vv).squeeze(0).transpose(0,1)
             new=y.feats.clone(); old=new[idx[:,None],H[None,:]]
+            if mode in ('num','mask'):
+                plan=current['plan']
+                opts=plan.block_ids; counts=plan.fp8_counts+plan.fp16_counts
+                rows=opts[0,H[:,None],blocks_per_token[idx][None,:]].long()
+                flag=torch.arange(rows.shape[-1],device=idx.device)<counts[0,H[:,None],blocks_per_token[idx][None,:],None]
+                chosen=torch.zeros((*rows.shape[:-1],counts.shape[-1]+1),device=idx.device,dtype=torch.bool)
+                chosen.scatter_(-1,rows.masked_fill(~flag,counts.shape[-1]),True)
+                keep=chosen[:,:,blocks_per_token]
+                score=(qq.squeeze(0).float()@kk.squeeze(0).float().transpose(-1,-2))*(qq.shape[-1]**-.5)
+                dense=(score.softmax(-1)@vv.squeeze(0).float()).transpose(0,1)
+                active=keep.any(-1,keepdim=True)
+                sparse=((score.masked_fill(~keep,-torch.inf).masked_fill(~active,0.).softmax(-1)*active)@vv.squeeze(0).float()).transpose(0,1)
+                dout=sparse if mode=='num' else old.float()+(dense-sparse)
+            elif mode=='can':
+                # Generate all outputs on an identical query/head batch before selecting patched entries.
+                cf=mask(2,'both' if which!='far' else 'far').nonzero().flatten()
+                Hfull=torch.arange(12,device=cf.device)
+                qi=q.index_select(0,cf).index_select(1,Hfull).transpose(0,1).unsqueeze(0)
+                kt=k.index_select(1,Hfull).transpose(0,1).unsqueeze(0); vt=v.index_select(1,Hfull).transpose(0,1).unsqueeze(0)
+                full=F.scaled_dot_product_attention(qi,kt,vt).squeeze(0).transpose(0,1)
+                pick=torch.searchsorted(cf,idx); assert torch.equal(cf[pick],idx)
+                dout=full[pick[:,None],H[None,:]]
+            else:
+                dout=F.scaled_dot_product_attention(qq,kk,vv).squeeze(0).transpose(0,1)
             new[idx[:,None],H[None,:]]=dout.to(new.dtype)
             edits.append((s,l,(old.float()-dout.float()).square().mean().detach(),dout.float().square().mean().detach()))
             return y.replace(new)
+        def route(scores,anchors,anchor_ids,**kw):
+            plan=runner.route(scores,anchors,anchor_ids,**kw)
+            if not current:return plan
+            if mode in ('mask','num'):
+                current['plan']=plan
+                return plan
+            q,k,v=current['qkv']
+            ids=plan.block_ids.clone()
+            n=plan.fp8_counts.shape[-1]
+            for h in H.tolist():
+                for b in local_blocks:
+                    members=(blocks_per_token==b).nonzero().flatten()
+                    scores_fp=(q[members,h].float() @ k[:,h].float().T) * q.shape[-1]**-.5
+                    dense=scores_fp.softmax(-1); masses=torch.zeros((len(members),n),device=dense.device).scatter_add_(-1,blocks_per_token.expand(len(members),-1),dense)
+                    n8=int(plan.fp8_counts[0,h,b]); n16=int(plan.fp16_counts[0,h,b])
+                    row=ids[0,h,b,:n8+n16]
+                    masks=torch.zeros(n,device=dense.device,dtype=torch.bool);masks[row.long()]=True
+                    record=dict(step=s,layer=current['layer'],head=h,qblock=b,query_tokens=members.tolist(),xyz=coords[members.cpu(),1:].tolist(),self_block_kept=bool(masks[b]),top_self_token_count=int((dense.argmax(-1)==members).sum()),self_mass_min=float(masses[:,b].min()),self_mass_mean=float(masses[:,b].mean()),retained_mass_mean=float(masses[:,masks].sum(-1).mean()),retained_blocks=len(row),self_draft=float(scores[0,h,b,b]))
+                    auditrows.append(record)
+                    if mode=='audit' or bool(masks[b]) or len(row)==0:continue
+                    # Keep the slot's execution precision, replace a minimum-mass retained K.
+                    j=int(masses.mean(0)[row.long()].argmin());remove=int(row[j]);row[j]=b
+                    assert len(row.unique())==len(row)
+                    swaps.append(dict(step=s,layer=current['layer'],head=h,qblock=b,dropped=remove,dropped_mass=float(masses[:,remove].mean()),added_self_mass=float(masses[:,b].mean()),phase='int8' if j<n8 else 'fp16'))
+            return replace(plan,block_ids=ids) if mode=='swap' else plan
         with ExitStack() as st:
-            stackfor(st,runner);st.enter_context(patch.object(attn,'draft_attention2',intervene))
+            stackfor(st,runner)
+            if mode in ('swap','audit','num','mask'):st.enter_context(patch.object(executor,'_route_sm89_probability',route))
+            st.enter_context(patch.object(attn,'draft_attention2',intervene))
             for s in range(prefix+1,13):x=one(x,s)
         feats=x.feats.cpu();torch.save(feats,outpath)
         rr=float((feats-sd).square().mean().sqrt()/sd.square().mean().sqrt())
         edits_compact=[dict(step=s,layer=l,delta_rms=float(e.sqrt()),dense_rms=float(v.sqrt())) for s,l,e,v in edits]
-        meta[name]=dict(mode=mode,steps=[s0,s1] if mode!='state' else [s0],layers=[l0,l1] if mode!='state' else [],heads=H.tolist(),r=radius,sites=which,local_queries=len(idx),n_edits=len(edits),sparse_calls_rerun=runner.calls,relative_rmse=rr,corrections=edits_compact)
+        meta[name]=dict(mode=mode,steps=[s0,s1] if mode!='state' else [s0],layers=[l0,l1] if mode!='state' else [],heads=H.tolist(),r=radius,sites=which,local_queries=len(idx),n_edits=len(edits),sparse_calls_rerun=runner.calls,relative_rmse=rr,corrections=edits_compact,swaps=swaps,route_audit=auditrows)
         print('SAMPLED',name,rr,len(edits),flush=True);dump(meta_path,meta);del x
     del model,noise,cond,neg
     torch.cuda.empty_cache()
