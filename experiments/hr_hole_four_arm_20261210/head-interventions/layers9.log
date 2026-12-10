@@ -1,0 +1,54 @@
+[SPARSE] Conv backend: flex_gemm; Attention backend: sdpa
+[ATTENTION] Using backend: sdpa
+SAMPLED att_9_0_all_2_head 0.5208429098129272 2
+SAMPLED att_9_1-14_all_2_head 0.5219085812568665 28
+SAMPLED att_9_15-29_all_2_head 0.5218464136123657 30
+SAMPLED att_9_1-29_all_2_head 0.5225213766098022 58
+SAMPLED att_9_1_all_2_head 0.5217878818511963 2
+SAMPLED att_9_2_all_2_head 0.5219243764877319 2
+SAMPLED att_9_22_all_2_head 0.5221301913261414 2
+SAMPLED att_9_0-29_all_0_head 0.5208173394203186 60
+SAMPLED att_9_0-29_all_1_head 0.5215096473693848 60
+SAMPLED att_9_0-29_all_2_farhead 0.5221064686775208 60
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^13, 1024, 1024, 27)
+Configs: [{'SPLITK': 1}, {'SPLITK': 2}, {'SPLITK': 4}]
+Config {'SPLITK': 1}: 0.004577326774597168 seconds
+Config {'SPLITK': 2}: 0.0046754121780395504 seconds
+Config {'SPLITK': 4}: 0.0047978639602661135 seconds
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^13, 1024, 1024, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^13, 1024, 4096, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^13, 1024, 4096, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^15, 512, 512, 27)
+Configs: [{'SPLITK': 1}, {'SPLITK': 2}]
+Config {'SPLITK': 1}: 0.0043029308319091795 seconds
+Config {'SPLITK': 2}: 0.004894542694091797 seconds
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^15, 512, 512, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^15, 512, 2048, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^15, 512, 2048, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^17, 256, 256, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^17, 256, 256, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^17, 256, 1024, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^17, 256, 1024, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^19, 128, 128, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^19, 128, 128, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^19, 128, 512, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^19, 128, 512, 27): {'SPLITK': 1}
+Running autotuning for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^21, 64, 64, 27)
+Configs: [{'SPLITK': 1}]
+Best config for sparse_submanifold_conv_fwd_masked_implicit_gemm_splitk with key (2^21, 64, 64, 27): {'SPLITK': 1}
+ARM att_9_0_all_2_head [('head_1', -8.109375, 0, False, None), ('shell_1', 44.90625, 4, True, 0.27692413330078125)]
+ARM att_9_1-14_all_2_head [('head_1', 35.46875, 4, False, 1.0126190185546875), ('shell_1', -49.53125, 0, False, None)]
+ARM att_9_15-29_all_2_head [('head_1', -10.90625, 0, False, -142.9839324951172), ('shell_1', -43.78125, 0, False, None)]
+ARM att_9_1-29_all_2_head [('head_1', 31.984375, 4, True, 0.7972564697265625), ('shell_1', -48.78125, 0, False, -373.80013275146484)]
+ARM att_9_1_all_2_head [('head_1', 31.453125, 4, True, 0.6171417236328125), ('shell_1', 55.1875, 4, True, 0.5224990844726562)]
+ARM att_9_2_all_2_head [('head_1', 10.0859375, 0, False, -142.82823181152344), ('shell_1', -48.15625, 0, False, -373.78234100341797)]
+ARM att_9_22_all_2_head [('head_1', -4.56640625, 0, False, -143.30238342285156), ('shell_1', -40.0625, 0, False, -373.7881393432617)]
+ARM att_9_0-29_all_0_head [('head_1', -9.265625, 0, False, -143.12904357910156), ('shell_1', -51.6875, 0, False, -373.81934356689453)]
+ARM att_9_0-29_all_1_head [('head_1', 30.046875, 4, False, 0.9324798583984375), ('shell_1', -40.6875, 0, False, -373.80675506591797)]
+ARM att_9_0-29_all_2_farhead [('head_1', -1.2314453125, 0, False, -143.09446716308594), ('shell_1', 51.5, 4, True, 0.6418228149414062)]
