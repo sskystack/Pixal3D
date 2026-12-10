@@ -11,8 +11,8 @@ bash server_run.sh causal_sampler.py \
  att_1_0_5_2_both att_1_0_x5_2_both att_1_0_all_2_far att_1_0_all_2_shell att_1_0_all_2_head \
  att_1_0_10_2_shell att_1_0_8_2_head att_1_0_7+8+10_2_shell \
  num_1_0_all_2_shell mask_1_0_all_2_shell can_1_0_all_2_both can_1_0_x5_2_both
+bash server_run.sh neighbor_split.py
 bash server_run.sh check_latents.py
+python3 summarize_neighbors.py
 python3 summarize_causal.py
 python3 validate.py
-# Optional independent decoder extension (not included in the 39 measured arms).
-if [[ ${1:-} == --extra-neighbors ]]; then bash server_run.sh neighbor_split.py; fi
