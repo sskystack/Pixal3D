@@ -1,0 +1,107 @@
+{
+  "sdpa": {
+    "vertices": 4088345,
+    "triangles": 8248470,
+    "gap_fraction_by_view": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_gap_fraction": 0.0,
+    "missed_pixel_count_by_view": [
+      0,
+      0,
+      0
+    ],
+    "reference_interior_pixel_count_by_view": [
+      150148,
+      168978,
+      147117
+    ],
+    "silhouette_iou_by_view": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "side_view_gap_fraction_in_roi": {
+      "head": 0.0,
+      "front_leg": 0.0,
+      "front_shell": 0.0
+    },
+    "side_view_uncovered_pixels_in_roi": {
+      "head": 0,
+      "front_leg": 0,
+      "front_shell": 0
+    }
+  },
+  "with_residual": {
+    "vertices": 4145932,
+    "triangles": 8465194,
+    "gap_fraction_by_view": [
+      5.3280762980525884e-05,
+      5.917930144752571e-05,
+      6.797310983774818e-05
+    ],
+    "mean_gap_fraction": 6.014439142193326e-05,
+    "missed_pixel_count_by_view": [
+      8,
+      10,
+      10
+    ],
+    "reference_interior_pixel_count_by_view": [
+      150148,
+      168978,
+      147117
+    ],
+    "silhouette_iou_by_view": [
+      0.9959343708529377,
+      0.9956960714516859,
+      0.9963327985331194
+    ],
+    "side_view_gap_fraction_in_roi": {
+      "head": 0.0,
+      "front_leg": 0.0,
+      "front_shell": 0.00017482517482517483
+    },
+    "side_view_uncovered_pixels_in_roi": {
+      "head": 0,
+      "front_leg": 0,
+      "front_shell": 1
+    }
+  },
+  "without_residual": {
+    "vertices": 4154039,
+    "triangles": 8693782,
+    "gap_fraction_by_view": [
+      0.0011521964994538722,
+      0.00062138266519902,
+      0.0008972450498582761
+    ],
+    "mean_gap_fraction": 0.0008902747381703894,
+    "missed_pixel_count_by_view": [
+      173,
+      105,
+      132
+    ],
+    "reference_interior_pixel_count_by_view": [
+      150148,
+      168978,
+      147117
+    ],
+    "silhouette_iou_by_view": [
+      0.9895974345552888,
+      0.9907961591457113,
+      0.9922264893044656
+    ],
+    "side_view_gap_fraction_in_roi": {
+      "head": 0.0,
+      "front_leg": 0.0,
+      "front_shell": 0.00017482517482517483
+    },
+    "side_view_uncovered_pixels_in_roi": {
+      "head": 0,
+      "front_leg": 0,
+      "front_shell": 1
+    }
+  }
+}

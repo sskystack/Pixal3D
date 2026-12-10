@@ -1,0 +1,60 @@
+{
+  "sample": "0_img",
+  "active_tokens": 13731,
+  "seed": 42,
+  "modes": {
+    "sdpa": {
+      "calibration_steps": [],
+      "latent_mse": 0.0,
+      "latent_rmse": 0.0,
+      "latent_relative_rmse": 0.0,
+      "single_pass_sampler_seconds": 15.09437689097831,
+      "matches_previous_latent_bitwise": true
+    },
+    "with_residual": {
+      "calibration_steps": [
+        1
+      ],
+      "latent_mse": 0.04797539860010147,
+      "latent_rmse": 0.219032871049305,
+      "latent_relative_rmse": 0.22556007365301287,
+      "single_pass_sampler_seconds": 11.321431858988944,
+      "calibration_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          1,
+          "negative"
+        ]
+      ],
+      "calibration_attention_calls": 60,
+      "cached_route_calls": 60,
+      "route_sha256": "553aaea760ed47a41a85200b0a9afa2ba914b76d9c592c760d663a928e5c2bec",
+      "matches_previous_latent_bitwise": true
+    },
+    "without_residual": {
+      "calibration_steps": [
+        1
+      ],
+      "latent_mse": 0.22653137147426605,
+      "latent_rmse": 0.47595311898785375,
+      "latent_relative_rmse": 0.49013657201304417,
+      "single_pass_sampler_seconds": 10.826905169000383,
+      "calibration_forwards": [
+        [
+          1,
+          "positive"
+        ],
+        [
+          1,
+          "negative"
+        ]
+      ],
+      "calibration_attention_calls": 60,
+      "cached_route_calls": 60,
+      "route_sha256": "553aaea760ed47a41a85200b0a9afa2ba914b76d9c592c760d663a928e5c2bec"
+    }
+  }
+}
