@@ -1,0 +1,4780 @@
+{
+  "targets": {
+    "head_1": {
+      "pixel": [
+        654,
+        416
+      ],
+      "component_pixels": 4,
+      "sdpa_face": 7190994,
+      "sdpa_vertex_indices": [
+        3566000,
+        3566001,
+        3566003
+      ],
+      "sdpa_vertex_positions": [
+        [
+          0.25069916248321533,
+          -0.005677968263626099,
+          0.2994319200515747
+        ],
+        [
+          0.2514778971672058,
+          -0.005320340394973755,
+          0.29934924840927124
+        ],
+        [
+          0.25139981508255005,
+          -0.0051596760749816895,
+          0.3003361225128174
+        ]
+      ],
+      "sdpa_bary": [
+        0.4416940212249756,
+        0.10036017000675201
+      ],
+      "visible": {
+        "sdpa": true,
+        "bf16": false
+      },
+      "depth": {
+        "sdpa": -0.14228208363056183,
+        "bf16": null
+      },
+      "replay_hits": {
+        "sdpa": {
+          "face_id": 7190994,
+          "vertex_indices": [
+            3566000,
+            3566001,
+            3566003
+          ],
+          "vertex_positions": [
+            [
+              0.25069916248321533,
+              -0.005677968263626099,
+              0.2994319200515747
+            ],
+            [
+              0.2514778971672058,
+              -0.005320340394973755,
+              0.29934924840927124
+            ],
+            [
+              0.25139981508255005,
+              -0.0051596760749816895,
+              0.3003361225128174
+            ]
+          ],
+          "depth": -0.1422818899154663
+        },
+        "bf16": null
+      },
+      "anchor": [
+        768,
+        506,
+        818
+      ],
+      "axis": 1,
+      "cells": [
+        [
+          768,
+          506,
+          818
+        ],
+        [
+          769,
+          506,
+          818
+        ],
+        [
+          769,
+          506,
+          819
+        ],
+        [
+          768,
+          506,
+          819
+        ]
+      ]
+    },
+    "head_2": {
+      "pixel": [
+        630,
+        422
+      ],
+      "component_pixels": 3,
+      "sdpa_face": 6647674,
+      "sdpa_vertex_indices": [
+        3297824,
+        3297964,
+        3297825
+      ],
+      "sdpa_vertex_positions": [
+        [
+          0.20437932014465332,
+          -0.00707697868347168,
+          0.2808780074119568
+        ],
+        [
+          0.20460784435272217,
+          -0.007326990365982056,
+          0.28175705671310425
+        ],
+        [
+          0.20477455854415894,
+          -0.006285548210144043,
+          0.28064316511154175
+        ]
+      ],
+      "sdpa_bary": [
+        0.17759235203266144,
+        0.29647257924079895
+      ],
+      "visible": {
+        "sdpa": true,
+        "bf16": false
+      },
+      "depth": {
+        "sdpa": -0.1090974360704422,
+        "bf16": null
+      },
+      "replay_hits": {
+        "sdpa": {
+          "face_id": 6647674,
+          "vertex_indices": [
+            3297824,
+            3297964,
+            3297825
+          ],
+          "vertex_positions": [
+            [
+              0.20437932014465332,
+              -0.00707697868347168,
+              0.2808780074119568
+            ],
+            [
+              0.20460784435272217,
+              -0.007326990365982056,
+              0.28175705671310425
+            ],
+            [
+              0.20477455854415894,
+              -0.006285548210144043,
+              0.28064316511154175
+            ]
+          ],
+          "depth": -0.10909758508205414
+        },
+        "bf16": null
+      },
+      "anchor": [
+        721,
+        504,
+        799
+      ],
+      "axis": 0,
+      "cells": [
+        [
+          721,
+          504,
+          799
+        ],
+        [
+          721,
+          504,
+          800
+        ],
+        [
+          721,
+          505,
+          800
+        ],
+        [
+          721,
+          505,
+          799
+        ]
+      ]
+    },
+    "front_leg_1": {
+      "pixel": [
+        636,
+        618
+      ],
+      "component_pixels": 3,
+      "sdpa_face": 4600827,
+      "sdpa_vertex_indices": [
+        2294633,
+        2294628,
+        2294635
+      ],
+      "sdpa_vertex_positions": [
+        [
+          0.036788344383239746,
+          -0.26920339465141296,
+          0.36947178840637207
+        ],
+        [
+          0.037126362323760986,
+          -0.2688055634498596,
+          0.368294358253479
+        ],
+        [
+          0.03716552257537842,
+          -0.26869648694992065,
+          0.3694823980331421
+        ]
+      ],
+      "sdpa_bary": [
+        0.2854900360107422,
+        0.3563891649246216
+      ],
+      "visible": {
+        "sdpa": true,
+        "bf16": false
+      },
+      "depth": {
+        "sdpa": 0.016200345009565353,
+        "bf16": null
+      },
+      "replay_hits": {
+        "sdpa": {
+          "face_id": 4600827,
+          "vertex_indices": [
+            2294633,
+            2294628,
+            2294635
+          ],
+          "vertex_positions": [
+            [
+              0.036788344383239746,
+              -0.26920339465141296,
+              0.36947178840637207
+            ],
+            [
+              0.037126362323760986,
+              -0.2688055634498596,
+              0.368294358253479
+            ],
+            [
+              0.03716552257537842,
+              -0.26869648694992065,
+              0.3694823980331421
+            ]
+          ],
+          "depth": 0.01620122604072094
+        },
+        "bf16": null
+      },
+      "anchor": [
+        549,
+        236,
+        889
+      ],
+      "axis": 1,
+      "cells": [
+        [
+          549,
+          236,
+          889
+        ],
+        [
+          550,
+          236,
+          889
+        ],
+        [
+          550,
+          236,
+          890
+        ],
+        [
+          549,
+          236,
+          890
+        ]
+      ]
+    },
+    "front_leg_2": {
+      "pixel": [
+        639,
+        616
+      ],
+      "component_pixels": 2,
+      "sdpa_face": 4601249,
+      "sdpa_vertex_indices": [
+        2294841,
+        2294845,
+        2294842
+      ],
+      "sdpa_vertex_positions": [
+        [
+          0.0421452522277832,
+          -0.2667708396911621,
+          0.3717668652534485
+        ],
+        [
+          0.04259765148162842,
+          -0.2665668725967407,
+          0.37238115072250366
+        ],
+        [
+          0.042542457580566406,
+          -0.2664937376976013,
+          0.37147533893585205
+        ]
+      ],
+      "sdpa_bary": [
+        0.064642533659935,
+        0.3817335367202759
+      ],
+      "visible": {
+        "sdpa": true,
+        "bf16": false
+      },
+      "depth": {
+        "sdpa": 0.013074657879769802,
+        "bf16": null
+      },
+      "replay_hits": {
+        "sdpa": {
+          "face_id": 4601249,
+          "vertex_indices": [
+            2294841,
+            2294845,
+            2294842
+          ],
+          "vertex_positions": [
+            [
+              0.0421452522277832,
+              -0.2667708396911621,
+              0.3717668652534485
+            ],
+            [
+              0.04259765148162842,
+              -0.2665668725967407,
+              0.37238115072250366
+            ],
+            [
+              0.042542457580566406,
+              -0.2664937376976013,
+              0.37147533893585205
+            ]
+          ],
+          "depth": 0.013074502348899841
+        },
+        "bf16": null
+      },
+      "anchor": [
+        555,
+        238,
+        892
+      ],
+      "axis": 0,
+      "cells": [
+        [
+          555,
+          238,
+          892
+        ],
+        [
+          555,
+          238,
+          893
+        ],
+        [
+          555,
+          239,
+          893
+        ],
+        [
+          555,
+          239,
+          892
+        ]
+      ]
+    },
+    "shell_1": {
+      "pixel": [
+        523,
+        335
+      ],
+      "component_pixels": 9,
+      "sdpa_face": 3712484,
+      "sdpa_vertex_indices": [
+        1852435,
+        1852437,
+        1852436
+      ],
+      "sdpa_vertex_positions": [
+        [
+          -0.04436898231506348,
+          0.17431950569152832,
+          0.21709221601486206
+        ],
+        [
+          -0.04405131936073303,
+          0.17496860027313232,
+          0.21678656339645386
+        ],
+        [
+          -0.04350239038467407,
+          0.17448115348815918,
+          0.21736812591552734
+        ]
+      ],
+      "sdpa_bary": [
+        0.09449904412031174,
+        0.805365800857544
+      ],
+      "visible": {
+        "sdpa": true,
+        "bf16": false
+      },
+      "depth": {
+        "sdpa": 0.12464689463376999,
+        "bf16": null
+      },
+      "replay_hits": {
+        "sdpa": {
+          "face_id": 3712484,
+          "vertex_indices": [
+            1852435,
+            1852437,
+            1852436
+          ],
+          "vertex_positions": [
+            [
+              -0.04436898231506348,
+              0.17431950569152832,
+              0.21709221601486206
+            ],
+            [
+              -0.04405131936073303,
+              0.17496860027313232,
+              0.21678656339645386
+            ],
+            [
+              -0.04350239038467407,
+              0.17448115348815918,
+              0.21736812591552734
+            ]
+          ],
+          "depth": 0.12464684247970581
+        },
+        "bf16": null
+      },
+      "anchor": [
+        466,
+        690,
+        734
+      ],
+      "axis": 2,
+      "cells": [
+        [
+          466,
+          690,
+          734
+        ],
+        [
+          466,
+          691,
+          734
+        ],
+        [
+          467,
+          691,
+          734
+        ],
+        [
+          467,
+          690,
+          734
+        ]
+      ]
+    },
+    "shell_2": {
+      "pixel": [
+        503,
+        346
+      ],
+      "component_pixels": 9,
+      "sdpa_face": 3146677,
+      "sdpa_vertex_indices": [
+        1569626,
+        1569634,
+        1569629
+      ],
+      "sdpa_vertex_positions": [
+        [
+          -0.08456233143806458,
+          0.1644366979598999,
+          0.20193415880203247
+        ],
+        [
+          -0.0832795798778534,
+          0.16425925493240356,
+          0.20258283615112305
+        ],
+        [
+          -0.08411535620689392,
+          0.16413402557373047,
+          0.20237040519714355
+        ]
+      ],
+      "sdpa_bary": [
+        0.6514509320259094,
+        0.1350565403699875
+      ],
+      "visible": {
+        "sdpa": true,
+        "bf16": false
+      },
+      "depth": {
+        "sdpa": 0.15156765282154083,
+        "bf16": null
+      },
+      "replay_hits": {
+        "sdpa": {
+          "face_id": 3146677,
+          "vertex_indices": [
+            1569626,
+            1569634,
+            1569629
+          ],
+          "vertex_positions": [
+            [
+              -0.08456233143806458,
+              0.1644366979598999,
+              0.20193415880203247
+            ],
+            [
+              -0.0832795798778534,
+              0.16425925493240356,
+              0.20258283615112305
+            ],
+            [
+              -0.08411535620689392,
+              0.16413402557373047,
+              0.20237040519714355
+            ]
+          ],
+          "depth": 0.15156804025173187
+        },
+        "bf16": null
+      },
+      "anchor": [
+        425,
+        680,
+        718
+      ],
+      "axis": 1,
+      "cells": [
+        [
+          425,
+          680,
+          718
+        ],
+        [
+          426,
+          680,
+          718
+        ],
+        [
+          426,
+          680,
+          719
+        ],
+        [
+          425,
+          680,
+          719
+        ]
+      ]
+    }
+  },
+  "modes": {
+    "sdpa": {
+      "head_1": {
+        "final_count": 4,
+        "final_presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "intersected_logit": 13.338617324829102,
+        "quad_emitted": true,
+        "same_quad_covers_pixel": true,
+        "initial_latent_delta_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 182.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 182.03659057617188
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 182.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 182.03659057617188
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 182.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 182.03659057617188
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 182.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 182.03659057617188
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 136.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 136.0647735595703
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 136.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 136.0647735595703
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 136.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 136.0647735595703
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 136.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 136.0647735595703
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 52.03125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 52.02764129638672
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 52.03125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 52.02764129638672
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 52.03125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 52.02764129638672
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 52.03125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 52.02764129638672
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                768,
+                506,
+                818
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 22.6875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 22.68450355529785
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                769,
+                506,
+                818
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 35.375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 35.38734436035156
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                769,
+                506,
+                819
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 28.90625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 28.91313934326172
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                768,
+                506,
+                819
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 29.09375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 29.09432601928711
+            }
+          ]
+        }
+      },
+      "head_2": {
+        "final_count": 4,
+        "final_presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "intersected_logit": 9.752336502075195,
+        "quad_emitted": true,
+        "same_quad_covers_pixel": true,
+        "initial_latent_delta_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                49
+              ],
+              "child": [
+                90,
+                63,
+                99
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 173.25,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 173.19369506835938
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                50
+              ],
+              "child": [
+                90,
+                63,
+                100
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 181.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 181.16098022460938
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                50
+              ],
+              "child": [
+                90,
+                63,
+                100
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 181.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 181.16098022460938
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                49
+              ],
+              "child": [
+                90,
+                63,
+                99
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 173.25,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 173.19369506835938
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                99
+              ],
+              "child": [
+                180,
+                126,
+                199
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 123.6875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 123.70364379882812
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                100
+              ],
+              "child": [
+                180,
+                126,
+                200
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 104.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 104.21600341796875
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                100
+              ],
+              "child": [
+                180,
+                126,
+                200
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 104.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 104.21600341796875
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                99
+              ],
+              "child": [
+                180,
+                126,
+                199
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 123.6875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 123.70364379882812
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                199
+              ],
+              "child": [
+                360,
+                252,
+                399
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 34.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 34.17648696899414
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                200
+              ],
+              "child": [
+                360,
+                252,
+                400
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 41.25,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 41.24401092529297
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                200
+              ],
+              "child": [
+                360,
+                252,
+                400
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 41.25,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 41.24401092529297
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                199
+              ],
+              "child": [
+                360,
+                252,
+                399
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 34.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 34.17648696899414
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                399
+              ],
+              "child": [
+                721,
+                504,
+                799
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 18.734375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 18.729007720947266
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                400
+              ],
+              "child": [
+                721,
+                504,
+                800
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 31.96875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 31.970081329345703
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                400
+              ],
+              "child": [
+                721,
+                505,
+                800
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 13.2109375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 13.210041046142578
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                399
+              ],
+              "child": [
+                721,
+                505,
+                799
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 21.84375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 21.83721923828125
+            }
+          ]
+        }
+      },
+      "front_leg_1": {
+        "final_count": 4,
+        "final_presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "intersected_logit": 4.302032470703125,
+        "quad_emitted": true,
+        "same_quad_covers_pixel": true,
+        "initial_latent_delta_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 187.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 187.05487060546875
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 187.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 187.05487060546875
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 187.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 187.05487060546875
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 187.0,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 187.05487060546875
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 118.9375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 118.93940734863281
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 118.9375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 118.93940734863281
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 118.9375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 118.93940734863281
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 118.9375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 118.93940734863281
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                274,
+                118,
+                444
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 4.84765625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 4.846287250518799
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                275,
+                118,
+                444
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 11.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 11.871484756469727
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                275,
+                118,
+                445
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 9.6796875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 9.677755355834961
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                274,
+                118,
+                445
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 6.453125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 6.453647613525391
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                274,
+                118,
+                444
+              ],
+              "child": [
+                549,
+                236,
+                889
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 5.73828125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 5.7363972663879395
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                275,
+                118,
+                444
+              ],
+              "child": [
+                550,
+                236,
+                889
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 3.16796875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 3.1671624183654785
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                275,
+                118,
+                445
+              ],
+              "child": [
+                550,
+                236,
+                890
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 2.361328125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 2.3619728088378906
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                274,
+                118,
+                445
+              ],
+              "child": [
+                549,
+                236,
+                890
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 6.328125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 6.32664680480957
+            }
+          ]
+        }
+      },
+      "front_leg_2": {
+        "final_count": 4,
+        "final_presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "intersected_logit": 10.25549602508545,
+        "quad_emitted": true,
+        "same_quad_covers_pixel": true,
+        "initial_latent_delta_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 172.5,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 172.50660705566406
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 172.5,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 172.50660705566406
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 172.5,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 172.50660705566406
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 172.5,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 172.50660705566406
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 102.86656951904297
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 102.86656951904297
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 102.86656951904297
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 102.86656951904297
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 13.46875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 13.467138290405273
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 13.46875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 13.467138290405273
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 13.46875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 13.467138290405273
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 13.46875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 13.467138290405273
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                238,
+                892
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 2.474609375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 2.473936080932617
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                238,
+                893
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 4.72265625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 4.722114086151123
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                239,
+                893
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 3.85546875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 3.8547778129577637
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                239,
+                892
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 5.42578125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 5.426912307739258
+            }
+          ]
+        }
+      },
+      "shell_1": {
+        "final_count": 4,
+        "final_presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "intersected_logit": 8.784377098083496,
+        "quad_emitted": true,
+        "same_quad_covers_pixel": true,
+        "initial_latent_delta_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 204.83822631835938
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 204.83822631835938
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 204.83822631835938
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 204.83822631835938
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 124.4375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 124.45225524902344
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 124.4375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 124.45225524902344
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 124.4375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 124.45225524902344
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 124.4375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 124.45225524902344
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 65.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 65.16085052490234
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 65.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 65.16085052490234
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 65.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 65.16085052490234
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 65.1875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 65.16085052490234
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                466,
+                690,
+                734
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 60.5,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 60.48851013183594
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                466,
+                691,
+                734
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 12.9921875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 12.995378494262695
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                467,
+                691,
+                734
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 47.25,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 47.257781982421875
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                467,
+                690,
+                734
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 58.59375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 58.600772857666016
+            }
+          ]
+        }
+      },
+      "shell_2": {
+        "final_count": 4,
+        "final_presence": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "intersected_logit": 9.36146354675293,
+        "quad_emitted": true,
+        "same_quad_covers_pixel": true,
+        "initial_latent_delta_rms": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 230.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 230.13430786132812
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 230.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 230.13430786132812
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 230.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 230.13430786132812
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 230.125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 230.13430786132812
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 128.625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 128.64791870117188
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 128.625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 128.64791870117188
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 128.625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 128.64791870117188
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 128.625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 128.64791870117188
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                212,
+                340,
+                359
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 39.65625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 39.656532287597656
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                213,
+                340,
+                359
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 43.6875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 43.692874908447266
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                213,
+                340,
+                359
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 43.6875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 43.692874908447266
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                212,
+                340,
+                359
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 39.65625,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 39.656532287597656
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                212,
+                340,
+                359
+              ],
+              "child": [
+                425,
+                680,
+                718
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 33.4375,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 33.44363021850586
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                213,
+                340,
+                359
+              ],
+              "child": [
+                426,
+                680,
+                718
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 19.171875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 19.17293930053711
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                213,
+                340,
+                359
+              ],
+              "child": [
+                426,
+                680,
+                719
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 23.671875,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 23.679214477539062
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                212,
+                340,
+                359
+              ],
+              "child": [
+                425,
+                680,
+                719
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 12.453125,
+              "feature_delta_rms": 0.0,
+              "projected_delta": 0.0,
+              "linear_fp32_logit": 12.451153755187988
+            }
+          ]
+        }
+      }
+    },
+    "bf16": {
+      "head_1": {
+        "final_count": 0,
+        "final_presence": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "intersected_logit": null,
+        "quad_emitted": false,
+        "same_quad_covers_pixel": false,
+        "initial_latent_delta_rms": [
+          0.6011828184127808,
+          0.6011828184127808,
+          0.6011828184127808,
+          0.6011828184127808
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 1.8194692134857178,
+              "projected_delta": 22.87686538696289,
+              "linear_fp32_logit": 204.91343688964844
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 1.8194692134857178,
+              "projected_delta": 22.87686538696289,
+              "linear_fp32_logit": 204.91343688964844
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 1.8194692134857178,
+              "projected_delta": 22.87686538696289,
+              "linear_fp32_logit": 204.91343688964844
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                48,
+                31,
+                51
+              ],
+              "child": [
+                96,
+                63,
+                102
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 204.875,
+              "feature_delta_rms": 1.8194692134857178,
+              "projected_delta": 22.87686538696289,
+              "linear_fp32_logit": 204.91343688964844
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 109.9375,
+              "feature_delta_rms": 2.0404369831085205,
+              "projected_delta": -26.09864044189453,
+              "linear_fp32_logit": 109.96614074707031
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 109.9375,
+              "feature_delta_rms": 2.0404369831085205,
+              "projected_delta": -26.09864044189453,
+              "linear_fp32_logit": 109.96614074707031
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 109.9375,
+              "feature_delta_rms": 2.0404369831085205,
+              "projected_delta": -26.09864044189453,
+              "linear_fp32_logit": 109.96614074707031
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                96,
+                63,
+                102
+              ],
+              "child": [
+                192,
+                126,
+                204
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 109.9375,
+              "feature_delta_rms": 2.0404369831085205,
+              "projected_delta": -26.09864044189453,
+              "linear_fp32_logit": 109.96614074707031
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -5.29296875,
+              "feature_delta_rms": 3.110598564147949,
+              "projected_delta": -57.32013702392578,
+              "linear_fp32_logit": -5.292495250701904
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -5.29296875,
+              "feature_delta_rms": 3.110598564147949,
+              "projected_delta": -57.32013702392578,
+              "linear_fp32_logit": -5.292495250701904
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -5.29296875,
+              "feature_delta_rms": 3.110598564147949,
+              "projected_delta": -57.32013702392578,
+              "linear_fp32_logit": -5.292495250701904
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                192,
+                126,
+                204
+              ],
+              "child": [
+                384,
+                253,
+                409
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -5.29296875,
+              "feature_delta_rms": 3.110598564147949,
+              "projected_delta": -57.32013702392578,
+              "linear_fp32_logit": -5.292495250701904
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                768,
+                506,
+                818
+              ],
+              "channel": 0,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                769,
+                506,
+                818
+              ],
+              "channel": 1,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                769,
+                506,
+                819
+              ],
+              "channel": 5,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                384,
+                253,
+                409
+              ],
+              "child": [
+                768,
+                506,
+                819
+              ],
+              "channel": 4,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ]
+        }
+      },
+      "head_2": {
+        "final_count": 0,
+        "final_presence": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "intersected_logit": null,
+        "quad_emitted": false,
+        "same_quad_covers_pixel": false,
+        "initial_latent_delta_rms": [
+          0.5152061581611633,
+          0.3685915768146515,
+          0.3685915768146515,
+          0.5152061581611633
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                49
+              ],
+              "child": [
+                90,
+                63,
+                99
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 136.625,
+              "feature_delta_rms": 1.7610160112380981,
+              "projected_delta": -36.55052947998047,
+              "linear_fp32_logit": 136.64315795898438
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                50
+              ],
+              "child": [
+                90,
+                63,
+                100
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 165.875,
+              "feature_delta_rms": 1.259049892425537,
+              "projected_delta": -15.302311897277832,
+              "linear_fp32_logit": 165.85867309570312
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                50
+              ],
+              "child": [
+                90,
+                63,
+                100
+              ],
+              "channel": 2,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 165.875,
+              "feature_delta_rms": 1.259049892425537,
+              "projected_delta": -15.302311897277832,
+              "linear_fp32_logit": 165.85867309570312
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                45,
+                31,
+                49
+              ],
+              "child": [
+                90,
+                63,
+                99
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 136.625,
+              "feature_delta_rms": 1.7610160112380981,
+              "projected_delta": -36.55052947998047,
+              "linear_fp32_logit": 136.64315795898438
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                99
+              ],
+              "child": [
+                180,
+                126,
+                199
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 44.625,
+              "feature_delta_rms": 2.5233776569366455,
+              "projected_delta": -79.06427001953125,
+              "linear_fp32_logit": 44.63936996459961
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                100
+              ],
+              "child": [
+                180,
+                126,
+                200
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 67.4375,
+              "feature_delta_rms": 1.988304615020752,
+              "projected_delta": -36.791358947753906,
+              "linear_fp32_logit": 67.42463684082031
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                100
+              ],
+              "child": [
+                180,
+                126,
+                200
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 67.4375,
+              "feature_delta_rms": 1.988304615020752,
+              "projected_delta": -36.791358947753906,
+              "linear_fp32_logit": 67.42463684082031
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                90,
+                63,
+                99
+              ],
+              "child": [
+                180,
+                126,
+                199
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 44.625,
+              "feature_delta_rms": 2.5233776569366455,
+              "projected_delta": -79.06427001953125,
+              "linear_fp32_logit": 44.63936996459961
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                199
+              ],
+              "child": [
+                360,
+                252,
+                399
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 5.5546875,
+              "feature_delta_rms": 3.5370609760284424,
+              "projected_delta": -28.623327255249023,
+              "linear_fp32_logit": 5.553161144256592
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                200
+              ],
+              "child": [
+                360,
+                252,
+                400
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 28.15625,
+              "feature_delta_rms": 3.0657856464385986,
+              "projected_delta": -13.092070579528809,
+              "linear_fp32_logit": 28.151939392089844
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                200
+              ],
+              "child": [
+                360,
+                252,
+                400
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 28.15625,
+              "feature_delta_rms": 3.0657856464385986,
+              "projected_delta": -13.092070579528809,
+              "linear_fp32_logit": 28.151939392089844
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                180,
+                126,
+                199
+              ],
+              "child": [
+                360,
+                252,
+                399
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 5.5546875,
+              "feature_delta_rms": 3.5370609760284424,
+              "projected_delta": -28.623327255249023,
+              "linear_fp32_logit": 5.553161144256592
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                399
+              ],
+              "child": [
+                721,
+                504,
+                799
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -41.0,
+              "feature_delta_rms": 4.5088725090026855,
+              "projected_delta": -59.71427536010742,
+              "linear_fp32_logit": -40.985267639160156
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                400
+              ],
+              "child": [
+                721,
+                504,
+                800
+              ],
+              "channel": 1,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -31.953125,
+              "feature_delta_rms": 4.531125545501709,
+              "projected_delta": -63.92225646972656,
+              "linear_fp32_logit": -31.95216941833496
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                400
+              ],
+              "child": [
+                721,
+                505,
+                800
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -15.5703125,
+              "feature_delta_rms": 4.531125545501709,
+              "projected_delta": -28.780418395996094,
+              "linear_fp32_logit": -15.57037353515625
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                360,
+                252,
+                399
+              ],
+              "child": [
+                721,
+                505,
+                799
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -31.484375,
+              "feature_delta_rms": 4.5088725090026855,
+              "projected_delta": -53.32916259765625,
+              "linear_fp32_logit": -31.491943359375
+            }
+          ]
+        }
+      },
+      "front_leg_1": {
+        "final_count": 0,
+        "final_presence": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "intersected_logit": null,
+        "quad_emitted": false,
+        "same_quad_covers_pixel": false,
+        "initial_latent_delta_rms": [
+          0.6781607866287231,
+          0.6781607866287231,
+          0.6781607866287231,
+          0.6781607866287231
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 97.75,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": -89.28955078125,
+              "linear_fp32_logit": 97.76531982421875
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 97.75,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": -89.28955078125,
+              "linear_fp32_logit": 97.76531982421875
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 97.75,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": -89.28955078125,
+              "linear_fp32_logit": 97.76531982421875
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                68,
+                29,
+                111
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 97.75,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": -89.28955078125,
+              "linear_fp32_logit": 97.76531982421875
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -63.375,
+              "feature_delta_rms": 3.3991825580596924,
+              "projected_delta": -182.31353759765625,
+              "linear_fp32_logit": -63.37413024902344
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -63.375,
+              "feature_delta_rms": 3.3991825580596924,
+              "projected_delta": -182.31353759765625,
+              "linear_fp32_logit": -63.37413024902344
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -63.375,
+              "feature_delta_rms": 3.3991825580596924,
+              "projected_delta": -182.31353759765625,
+              "linear_fp32_logit": -63.37413024902344
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                68,
+                29,
+                111
+              ],
+              "child": [
+                137,
+                59,
+                222
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -63.375,
+              "feature_delta_rms": 3.3991825580596924,
+              "projected_delta": -182.31353759765625,
+              "linear_fp32_logit": -63.37413024902344
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                274,
+                118,
+                444
+              ],
+              "channel": 0,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                275,
+                118,
+                444
+              ],
+              "channel": 1,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                275,
+                118,
+                445
+              ],
+              "channel": 5,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                137,
+                59,
+                222
+              ],
+              "child": [
+                274,
+                118,
+                445
+              ],
+              "channel": 4,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                274,
+                118,
+                444
+              ],
+              "child": [
+                549,
+                236,
+                889
+              ],
+              "channel": 5,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                275,
+                118,
+                444
+              ],
+              "child": [
+                550,
+                236,
+                889
+              ],
+              "channel": 4,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                275,
+                118,
+                445
+              ],
+              "child": [
+                550,
+                236,
+                890
+              ],
+              "channel": 0,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                274,
+                118,
+                445
+              ],
+              "child": [
+                549,
+                236,
+                890
+              ],
+              "channel": 1,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ]
+        }
+      },
+      "front_leg_2": {
+        "final_count": 0,
+        "final_presence": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "intersected_logit": null,
+        "quad_emitted": false,
+        "same_quad_covers_pixel": false,
+        "initial_latent_delta_rms": [
+          0.6781607866287231,
+          0.6781607866287231,
+          0.6781607866287231,
+          0.6781607866287231
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 176.625,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": 4.066043376922607,
+              "linear_fp32_logit": 176.57266235351562
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 176.625,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": 4.066043376922607,
+              "linear_fp32_logit": 176.57266235351562
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 176.625,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": 4.066043376922607,
+              "linear_fp32_logit": 176.57266235351562
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                34,
+                14,
+                55
+              ],
+              "child": [
+                69,
+                29,
+                111
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 176.625,
+              "feature_delta_rms": 2.0666279792785645,
+              "projected_delta": 4.066043376922607,
+              "linear_fp32_logit": 176.57266235351562
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 55.21875,
+              "feature_delta_rms": 2.500828742980957,
+              "projected_delta": -47.65629959106445,
+              "linear_fp32_logit": 55.210262298583984
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 55.21875,
+              "feature_delta_rms": 2.500828742980957,
+              "projected_delta": -47.65629959106445,
+              "linear_fp32_logit": 55.210262298583984
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 55.21875,
+              "feature_delta_rms": 2.500828742980957,
+              "projected_delta": -47.65629959106445,
+              "linear_fp32_logit": 55.210262298583984
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                69,
+                29,
+                111
+              ],
+              "child": [
+                138,
+                59,
+                223
+              ],
+              "channel": 6,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 55.21875,
+              "feature_delta_rms": 2.500828742980957,
+              "projected_delta": -47.65629959106445,
+              "linear_fp32_logit": 55.210262298583984
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -6.47265625,
+              "feature_delta_rms": 2.3207623958587646,
+              "projected_delta": -19.939443588256836,
+              "linear_fp32_logit": -6.4723052978515625
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -6.47265625,
+              "feature_delta_rms": 2.3207623958587646,
+              "projected_delta": -19.939443588256836,
+              "linear_fp32_logit": -6.4723052978515625
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -6.47265625,
+              "feature_delta_rms": 2.3207623958587646,
+              "projected_delta": -19.939443588256836,
+              "linear_fp32_logit": -6.4723052978515625
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                138,
+                59,
+                223
+              ],
+              "child": [
+                277,
+                119,
+                446
+              ],
+              "channel": 3,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -6.47265625,
+              "feature_delta_rms": 2.3207623958587646,
+              "projected_delta": -19.939443588256836,
+              "linear_fp32_logit": -6.4723052978515625
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                238,
+                892
+              ],
+              "channel": 1,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                238,
+                893
+              ],
+              "channel": 5,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                239,
+                893
+              ],
+              "channel": 7,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                277,
+                119,
+                446
+              ],
+              "child": [
+                555,
+                239,
+                892
+              ],
+              "channel": 3,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ]
+        }
+      },
+      "shell_1": {
+        "final_count": 0,
+        "final_presence": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "intersected_logit": null,
+        "quad_emitted": false,
+        "same_quad_covers_pixel": false,
+        "initial_latent_delta_rms": [
+          0.7277833819389343,
+          0.7277833819389343,
+          0.7277833819389343,
+          0.7277833819389343
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 114.0625,
+              "feature_delta_rms": 2.06978440284729,
+              "projected_delta": -90.78250122070312,
+              "linear_fp32_logit": 114.05570983886719
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 114.0625,
+              "feature_delta_rms": 2.06978440284729,
+              "projected_delta": -90.78250122070312,
+              "linear_fp32_logit": 114.05570983886719
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 114.0625,
+              "feature_delta_rms": 2.06978440284729,
+              "projected_delta": -90.78250122070312,
+              "linear_fp32_logit": 114.05570983886719
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                29,
+                43,
+                45
+              ],
+              "child": [
+                58,
+                86,
+                91
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 114.0625,
+              "feature_delta_rms": 2.06978440284729,
+              "projected_delta": -90.78250122070312,
+              "linear_fp32_logit": 114.05570983886719
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -39.8125,
+              "feature_delta_rms": 3.311282157897949,
+              "projected_delta": -164.26084899902344,
+              "linear_fp32_logit": -39.80860137939453
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -39.8125,
+              "feature_delta_rms": 3.311282157897949,
+              "projected_delta": -164.26084899902344,
+              "linear_fp32_logit": -39.80860137939453
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -39.8125,
+              "feature_delta_rms": 3.311282157897949,
+              "projected_delta": -164.26084899902344,
+              "linear_fp32_logit": -39.80860137939453
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                58,
+                86,
+                91
+              ],
+              "child": [
+                116,
+                172,
+                183
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -39.8125,
+              "feature_delta_rms": 3.311282157897949,
+              "projected_delta": -164.26084899902344,
+              "linear_fp32_logit": -39.80860137939453
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                116,
+                172,
+                183
+              ],
+              "child": [
+                233,
+                345,
+                367
+              ],
+              "channel": 7,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                466,
+                690,
+                734
+              ],
+              "channel": 0,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                466,
+                691,
+                734
+              ],
+              "channel": 2,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                467,
+                691,
+                734
+              ],
+              "channel": 3,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                233,
+                345,
+                367
+              ],
+              "child": [
+                467,
+                690,
+                734
+              ],
+              "channel": 1,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ]
+        }
+      },
+      "shell_2": {
+        "final_count": 0,
+        "final_presence": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "intersected_logit": null,
+        "quad_emitted": false,
+        "same_quad_covers_pixel": false,
+        "initial_latent_delta_rms": [
+          0.3341050446033478,
+          0.3341050446033478,
+          0.3341050446033478,
+          0.3341050446033478
+        ],
+        "stages": {
+          "64": [
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 212.875,
+              "feature_delta_rms": 1.4917669296264648,
+              "projected_delta": -17.232742309570312,
+              "linear_fp32_logit": 212.90158081054688
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 212.875,
+              "feature_delta_rms": 1.4917669296264648,
+              "projected_delta": -17.232742309570312,
+              "linear_fp32_logit": 212.90158081054688
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 212.875,
+              "feature_delta_rms": 1.4917669296264648,
+              "projected_delta": -17.232742309570312,
+              "linear_fp32_logit": 212.90158081054688
+            },
+            {
+              "resolution": 64,
+              "parent": [
+                26,
+                42,
+                44
+              ],
+              "child": [
+                53,
+                85,
+                89
+              ],
+              "channel": 7,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 212.875,
+              "feature_delta_rms": 1.4917669296264648,
+              "projected_delta": -17.232742309570312,
+              "linear_fp32_logit": 212.90158081054688
+            }
+          ],
+          "128": [
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.25,
+              "feature_delta_rms": 1.4830504655838013,
+              "projected_delta": -26.37112808227539,
+              "linear_fp32_logit": 102.27679443359375
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.25,
+              "feature_delta_rms": 1.4830504655838013,
+              "projected_delta": -26.37112808227539,
+              "linear_fp32_logit": 102.27679443359375
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.25,
+              "feature_delta_rms": 1.4830504655838013,
+              "projected_delta": -26.37112808227539,
+              "linear_fp32_logit": 102.27679443359375
+            },
+            {
+              "resolution": 128,
+              "parent": [
+                53,
+                85,
+                89
+              ],
+              "child": [
+                106,
+                170,
+                179
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 102.25,
+              "feature_delta_rms": 1.4830504655838013,
+              "projected_delta": -26.37112808227539,
+              "linear_fp32_logit": 102.27679443359375
+            }
+          ],
+          "256": [
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                212,
+                340,
+                359
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -5.24609375,
+              "feature_delta_rms": 2.6808948516845703,
+              "projected_delta": -44.90165710449219,
+              "linear_fp32_logit": -5.245125770568848
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                213,
+                340,
+                359
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 1.8046875,
+              "feature_delta_rms": 2.6808948516845703,
+              "projected_delta": -41.88774490356445,
+              "linear_fp32_logit": 1.8051261901855469
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                213,
+                340,
+                359
+              ],
+              "channel": 5,
+              "parent_present": true,
+              "child_present": true,
+              "logit": 1.8046875,
+              "feature_delta_rms": 2.6808948516845703,
+              "projected_delta": -41.88774490356445,
+              "linear_fp32_logit": 1.8051261901855469
+            },
+            {
+              "resolution": 256,
+              "parent": [
+                106,
+                170,
+                179
+              ],
+              "child": [
+                212,
+                340,
+                359
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -5.24609375,
+              "feature_delta_rms": 2.6808948516845703,
+              "projected_delta": -44.90165710449219,
+              "linear_fp32_logit": -5.245125770568848
+            }
+          ],
+          "512": [
+            {
+              "resolution": 512,
+              "parent": [
+                212,
+                340,
+                359
+              ],
+              "child": [
+                425,
+                680,
+                718
+              ],
+              "channel": 1,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                213,
+                340,
+                359
+              ],
+              "child": [
+                426,
+                680,
+                718
+              ],
+              "channel": 0,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -0.0804443359375,
+              "feature_delta_rms": 3.2393410205841064,
+              "projected_delta": -19.25337791442871,
+              "linear_fp32_logit": -0.08043742179870605
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                213,
+                340,
+                359
+              ],
+              "child": [
+                426,
+                680,
+                719
+              ],
+              "channel": 4,
+              "parent_present": true,
+              "child_present": false,
+              "logit": -3.25,
+              "feature_delta_rms": 3.2393410205841064,
+              "projected_delta": -26.9284725189209,
+              "linear_fp32_logit": -3.2492599487304688
+            },
+            {
+              "resolution": 512,
+              "parent": [
+                212,
+                340,
+                359
+              ],
+              "child": [
+                425,
+                680,
+                719
+              ],
+              "channel": 5,
+              "parent_present": false,
+              "child_present": false,
+              "logit": null,
+              "feature_delta_rms": null,
+              "projected_delta": null,
+              "linear_fp32_logit": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}
