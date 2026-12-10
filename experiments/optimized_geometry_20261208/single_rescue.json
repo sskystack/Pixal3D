@@ -1,0 +1,868 @@
+{
+  "control": {
+    "swaps": [],
+    "latent_relative_rmse": 0.5221235752105713,
+    "local_latent_rmse": [
+      {
+        "coord": [
+          48,
+          31,
+          51
+        ],
+        "token": 12105,
+        "rmse": 0.6011828184127808
+      },
+      {
+        "coord": [
+          45,
+          31,
+          49
+        ],
+        "token": 11270,
+        "rmse": 0.5152061581611633
+      },
+      {
+        "coord": [
+          45,
+          31,
+          50
+        ],
+        "token": 11271,
+        "rmse": 0.3685915768146515
+      },
+      {
+        "coord": [
+          34,
+          14,
+          55
+        ],
+        "token": 7996,
+        "rmse": 0.6781607866287231
+      },
+      {
+        "coord": [
+          29,
+          43,
+          45
+        ],
+        "token": 6495,
+        "rmse": 0.7277833819389343
+      },
+      {
+        "coord": [
+          26,
+          42,
+          44
+        ],
+        "token": 5500,
+        "rmse": 0.3341050446033478
+      }
+    ],
+    "decoder": {
+      "head_1": {
+        "hit_depth": null,
+        "sdpa_depth": -0.14228208363056183,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.29296875,
+            -5.29296875,
+            -5.29296875,
+            -5.29296875
+          ]
+        }
+      },
+      "head_2": {
+        "hit_depth": null,
+        "sdpa_depth": -0.1090974360704422,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            -41.0,
+            -31.953125,
+            -15.5703125,
+            -31.484375
+          ]
+        }
+      },
+      "front_leg_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.016200345009565353,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -63.375,
+            -63.375,
+            -63.375,
+            -63.375
+          ]
+        }
+      },
+      "front_leg_2": {
+        "hit_depth": null,
+        "sdpa_depth": 0.013074657879769802,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -6.47265625,
+            -6.47265625,
+            -6.47265625,
+            -6.47265625
+          ]
+        }
+      },
+      "shell_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.12464689463376999,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -39.8125,
+            -39.8125,
+            -39.8125,
+            -39.8125
+          ]
+        }
+      },
+      "shell_2": {
+        "hit_depth": null,
+        "sdpa_depth": 0.15156765282154083,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.24609375,
+            1.8046875,
+            1.8046875,
+            -5.24609375
+          ]
+        }
+      }
+    }
+  },
+  "173": {
+    "swaps": [
+      {
+        "q_block": 173,
+        "removed_k_block": 9,
+        "inserted_k_block": 173,
+        "phase": "INT8/FP8",
+        "kept_blocks": 45
+      }
+    ],
+    "latent_relative_rmse": 0.5219835042953491,
+    "local_latent_rmse": [
+      {
+        "coord": [
+          48,
+          31,
+          51
+        ],
+        "token": 12105,
+        "rmse": 0.6023493409156799
+      },
+      {
+        "coord": [
+          45,
+          31,
+          49
+        ],
+        "token": 11270,
+        "rmse": 0.47708436846733093
+      },
+      {
+        "coord": [
+          45,
+          31,
+          50
+        ],
+        "token": 11271,
+        "rmse": 0.24813313782215118
+      },
+      {
+        "coord": [
+          34,
+          14,
+          55
+        ],
+        "token": 7996,
+        "rmse": 0.678095281124115
+      },
+      {
+        "coord": [
+          29,
+          43,
+          45
+        ],
+        "token": 6495,
+        "rmse": 0.7276288270950317
+      },
+      {
+        "coord": [
+          26,
+          42,
+          44
+        ],
+        "token": 5500,
+        "rmse": 0.33393025398254395
+      }
+    ],
+    "decoder": {
+      "head_1": {
+        "hit_depth": null,
+        "sdpa_depth": -0.14228208363056183,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.10546875,
+            -5.10546875,
+            -5.10546875,
+            -5.10546875
+          ]
+        }
+      },
+      "head_2": {
+        "hit_depth": -0.10781577229499817,
+        "sdpa_depth": -0.1090974360704422,
+        "ray_covered": true,
+        "final_cells": 1,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            -49.46875,
+            -34.8125,
+            24.53125,
+            -20.140625
+          ]
+        }
+      },
+      "front_leg_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.016200345009565353,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -63.40625,
+            -63.40625,
+            -63.40625,
+            -63.40625
+          ]
+        }
+      },
+      "front_leg_2": {
+        "hit_depth": null,
+        "sdpa_depth": 0.013074657879769802,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -6.76171875,
+            -6.76171875,
+            -6.76171875,
+            -6.76171875
+          ]
+        }
+      },
+      "shell_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.12464689463376999,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -39.53125,
+            -39.53125,
+            -39.53125,
+            -39.53125
+          ]
+        }
+      },
+      "shell_2": {
+        "hit_depth": null,
+        "sdpa_depth": 0.15156765282154083,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.2890625,
+            1.7421875,
+            1.7421875,
+            -5.2890625
+          ]
+        }
+      }
+    }
+  },
+  "138": {
+    "swaps": [
+      {
+        "q_block": 138,
+        "removed_k_block": 9,
+        "inserted_k_block": 138,
+        "phase": "INT8/FP8",
+        "kept_blocks": 39
+      }
+    ],
+    "latent_relative_rmse": 0.5218380093574524,
+    "local_latent_rmse": [
+      {
+        "coord": [
+          48,
+          31,
+          51
+        ],
+        "token": 12105,
+        "rmse": 0.601548433303833
+      },
+      {
+        "coord": [
+          45,
+          31,
+          49
+        ],
+        "token": 11270,
+        "rmse": 0.5150051712989807
+      },
+      {
+        "coord": [
+          45,
+          31,
+          50
+        ],
+        "token": 11271,
+        "rmse": 0.36917543411254883
+      },
+      {
+        "coord": [
+          34,
+          14,
+          55
+        ],
+        "token": 7996,
+        "rmse": 0.5251895189285278
+      },
+      {
+        "coord": [
+          29,
+          43,
+          45
+        ],
+        "token": 6495,
+        "rmse": 0.727698802947998
+      },
+      {
+        "coord": [
+          26,
+          42,
+          44
+        ],
+        "token": 5500,
+        "rmse": 0.3331865072250366
+      }
+    ],
+    "decoder": {
+      "head_1": {
+        "hit_depth": null,
+        "sdpa_depth": -0.14228208363056183,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.9765625,
+            -5.9765625,
+            -5.9765625,
+            -5.9765625
+          ]
+        }
+      },
+      "head_2": {
+        "hit_depth": null,
+        "sdpa_depth": -0.1090974360704422,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            -41.0,
+            -31.953125,
+            -15.65625,
+            -31.578125
+          ]
+        }
+      },
+      "front_leg_1": {
+        "hit_depth": 0.01364058256149292,
+        "sdpa_depth": 0.016200345009565353,
+        "ray_covered": true,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -18.859375,
+            -18.859375,
+            -18.859375,
+            -18.859375
+          ]
+        }
+      },
+      "front_leg_2": {
+        "hit_depth": 0.010956552810966969,
+        "sdpa_depth": 0.013074657879769802,
+        "ray_covered": true,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -1.87890625,
+            -1.87890625,
+            -1.87890625,
+            -1.87890625
+          ]
+        }
+      },
+      "shell_1": {
+        "hit_depth": -0.24036110937595367,
+        "sdpa_depth": 0.12464689463376999,
+        "ray_covered": true,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -39.6875,
+            -39.6875,
+            -39.6875,
+            -39.6875
+          ]
+        }
+      },
+      "shell_2": {
+        "hit_depth": null,
+        "sdpa_depth": 0.15156765282154083,
+        "ray_covered": false,
+        "final_cells": 1,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.21484375,
+            1.841796875,
+            1.841796875,
+            -5.21484375
+          ]
+        }
+      }
+    }
+  },
+  "91": {
+    "swaps": [
+      {
+        "q_block": 91,
+        "removed_k_block": 9,
+        "inserted_k_block": 91,
+        "phase": "INT8/FP8",
+        "kept_blocks": 28
+      }
+    ],
+    "latent_relative_rmse": 0.5217992663383484,
+    "local_latent_rmse": [
+      {
+        "coord": [
+          48,
+          31,
+          51
+        ],
+        "token": 12105,
+        "rmse": 0.6025869250297546
+      },
+      {
+        "coord": [
+          45,
+          31,
+          49
+        ],
+        "token": 11270,
+        "rmse": 0.5157800316810608
+      },
+      {
+        "coord": [
+          45,
+          31,
+          50
+        ],
+        "token": 11271,
+        "rmse": 0.3695318400859833
+      },
+      {
+        "coord": [
+          34,
+          14,
+          55
+        ],
+        "token": 7996,
+        "rmse": 0.6770533323287964
+      },
+      {
+        "coord": [
+          29,
+          43,
+          45
+        ],
+        "token": 6495,
+        "rmse": 0.6755467057228088
+      },
+      {
+        "coord": [
+          26,
+          42,
+          44
+        ],
+        "token": 5500,
+        "rmse": 0.17423780262470245
+      }
+    ],
+    "decoder": {
+      "head_1": {
+        "hit_depth": null,
+        "sdpa_depth": -0.14228208363056183,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.8359375,
+            -5.8359375,
+            -5.8359375,
+            -5.8359375
+          ]
+        }
+      },
+      "head_2": {
+        "hit_depth": null,
+        "sdpa_depth": -0.1090974360704422,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            -40.9375,
+            -31.84375,
+            -15.6953125,
+            -31.546875
+          ]
+        }
+      },
+      "front_leg_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.016200345009565353,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -63.375,
+            -63.375,
+            -63.375,
+            -63.375
+          ]
+        }
+      },
+      "front_leg_2": {
+        "hit_depth": null,
+        "sdpa_depth": 0.013074657879769802,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -7.10546875,
+            -7.10546875,
+            -7.10546875,
+            -7.10546875
+          ]
+        }
+      },
+      "shell_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.12464689463376999,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -33.25,
+            -33.25,
+            -33.25,
+            -33.25
+          ]
+        }
+      },
+      "shell_2": {
+        "hit_depth": 0.1501564085483551,
+        "sdpa_depth": 0.15156765282154083,
+        "ray_covered": true,
+        "final_cells": 2,
+        "intersected_logit": -13.342660903930664,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            40.25,
+            51.0,
+            -48.75,
+            -60.71875
+          ]
+        }
+      }
+    }
+  },
+  "173,138,91": {
+    "swaps": [
+      {
+        "q_block": 173,
+        "removed_k_block": 9,
+        "inserted_k_block": 173,
+        "phase": "INT8/FP8",
+        "kept_blocks": 45
+      },
+      {
+        "q_block": 138,
+        "removed_k_block": 9,
+        "inserted_k_block": 138,
+        "phase": "INT8/FP8",
+        "kept_blocks": 39
+      },
+      {
+        "q_block": 91,
+        "removed_k_block": 9,
+        "inserted_k_block": 91,
+        "phase": "INT8/FP8",
+        "kept_blocks": 28
+      }
+    ],
+    "latent_relative_rmse": 0.5213809013366699,
+    "local_latent_rmse": [
+      {
+        "coord": [
+          48,
+          31,
+          51
+        ],
+        "token": 12105,
+        "rmse": 0.6029748320579529
+      },
+      {
+        "coord": [
+          45,
+          31,
+          49
+        ],
+        "token": 11270,
+        "rmse": 0.47704124450683594
+      },
+      {
+        "coord": [
+          45,
+          31,
+          50
+        ],
+        "token": 11271,
+        "rmse": 0.2482481598854065
+      },
+      {
+        "coord": [
+          34,
+          14,
+          55
+        ],
+        "token": 7996,
+        "rmse": 0.5253021121025085
+      },
+      {
+        "coord": [
+          29,
+          43,
+          45
+        ],
+        "token": 6495,
+        "rmse": 0.6741348505020142
+      },
+      {
+        "coord": [
+          26,
+          42,
+          44
+        ],
+        "token": 5500,
+        "rmse": 0.17527689039707184
+      }
+    ],
+    "decoder": {
+      "head_1": {
+        "hit_depth": null,
+        "sdpa_depth": -0.14228208363056183,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -5.36328125,
+            -5.36328125,
+            -5.36328125,
+            -5.36328125
+          ]
+        }
+      },
+      "head_2": {
+        "hit_depth": -0.10782018303871155,
+        "sdpa_depth": -0.1090974360704422,
+        "ray_covered": true,
+        "final_cells": 1,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            -49.75,
+            -34.8125,
+            25.171875,
+            -19.921875
+          ]
+        }
+      },
+      "front_leg_1": {
+        "hit_depth": 0.013642252422869205,
+        "sdpa_depth": 0.016200345009565353,
+        "ray_covered": true,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 128,
+          "logits": [
+            -18.90625,
+            -18.90625,
+            -18.90625,
+            -18.90625
+          ]
+        }
+      },
+      "front_leg_2": {
+        "hit_depth": 0.010970194824039936,
+        "sdpa_depth": 0.013074657879769802,
+        "ray_covered": true,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -1.7255859375,
+            -1.7255859375,
+            -1.7255859375,
+            -1.7255859375
+          ]
+        }
+      },
+      "shell_1": {
+        "hit_depth": null,
+        "sdpa_depth": 0.12464689463376999,
+        "ray_covered": false,
+        "final_cells": 0,
+        "intersected_logit": null,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 256,
+          "logits": [
+            -33.1875,
+            -33.1875,
+            -33.1875,
+            -33.1875
+          ]
+        }
+      },
+      "shell_2": {
+        "hit_depth": 0.15016058087348938,
+        "sdpa_depth": 0.15156765282154083,
+        "ray_covered": true,
+        "final_cells": 2,
+        "intersected_logit": -13.341570854187012,
+        "sdpa_quad_covers_pixel": false,
+        "first_failed_gate": {
+          "resolution": 512,
+          "logits": [
+            40.46875,
+            51.28125,
+            -48.65625,
+            -60.59375
+          ]
+        }
+      }
+    }
+  }
+}
