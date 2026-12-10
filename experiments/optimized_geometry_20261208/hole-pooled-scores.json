@@ -1,0 +1,170 @@
+[
+  {
+    "step": 11,
+    "block": 173,
+    "maxpool_weight": 0.2,
+    "fp32_mix": 1.259134238300244e-28,
+    "bf16_mix": 1.262177448353619e-28,
+    "pooled_raw_log_rank": 12014,
+    "rounded_log_rank": 12583,
+    "fp32_mix_rank": 12583,
+    "bf16_global_rank": 12594,
+    "log10_pooled_score": -27.899927979148572,
+    "mean": {
+      "raw_logit": 665.71533203125,
+      "bf16_logit": 664.0,
+      "row_max": 728.0,
+      "fp32_probability": 1.5739177376899942e-28,
+      "log10_probability": -27.803017966140516,
+      "global_log_rank": 12287
+    },
+    "max": {
+      "raw_logit": 5845.3134765625,
+      "bf16_logit": 5856.0,
+      "row_max": 6176.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -138.97423420904056,
+      "global_log_rank": 5968
+    }
+  },
+  {
+    "step": 11,
+    "block": 138,
+    "maxpool_weight": 0.2,
+    "fp32_mix": 3.3986830981157746e-18,
+    "bf16_mix": 3.40168431617327e-18,
+    "pooled_raw_log_rank": 4915,
+    "rounded_log_rank": 4829,
+    "fp32_mix_rank": 4812,
+    "bf16_global_rank": 4959,
+    "log10_pooled_score": -17.468689339818255,
+    "mean": {
+      "raw_logit": 767.11572265625,
+      "bf16_logit": 768.0,
+      "row_max": 808.0,
+      "fp32_probability": 4.2483537175483534e-18,
+      "log10_probability": -17.3717793268102,
+      "global_log_rank": 4503
+    },
+    "max": {
+      "raw_logit": 6015.40771484375,
+      "bf16_logit": 6016.0,
+      "row_max": 6336.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -138.97423420904056,
+      "global_log_rank": 5765
+    }
+  },
+  {
+    "step": 11,
+    "block": 91,
+    "maxpool_weight": 0.2,
+    "fp32_mix": 3.502593648917813e-27,
+    "bf16_mix": 3.5088533064230605e-27,
+    "pooled_raw_log_rank": 11062,
+    "rounded_log_rank": 11331,
+    "fp32_mix_rank": 11333,
+    "bf16_global_rank": 11361,
+    "log10_pooled_score": -26.45561028196476,
+    "mean": {
+      "raw_logit": 715.4570922851562,
+      "bf16_logit": 716.0,
+      "row_max": 776.0,
+      "fp32_probability": 4.378241964850769e-27,
+      "log10_probability": -26.358700268956703,
+      "global_log_rank": 11029
+    },
+    "max": {
+      "raw_logit": 6040.64599609375,
+      "bf16_logit": 6048.0,
+      "row_max": 6528.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -208.46135131356087,
+      "global_log_rank": 16323
+    }
+  },
+  {
+    "step": 12,
+    "block": 173,
+    "maxpool_weight": 0.2,
+    "fp32_mix": 0.0,
+    "bf16_mix": 0.0,
+    "pooled_raw_log_rank": 18777,
+    "rounded_log_rank": 18382,
+    "fp32_mix_rank": 40293,
+    "bf16_global_rank": 39713,
+    "log10_pooled_score": -52.68936911270755,
+    "mean": {
+      "raw_logit": 766.6378173828125,
+      "bf16_logit": 768.0,
+      "row_max": 888.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -52.5924590996995,
+      "global_log_rank": 17519
+    },
+    "max": {
+      "raw_logit": 5875.16796875,
+      "bf16_logit": 5888.0,
+      "row_max": 6112.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -97.2819639463284,
+      "global_log_rank": 2996
+    }
+  },
+  {
+    "step": 12,
+    "block": 138,
+    "maxpool_weight": 0.2,
+    "fp32_mix": 1.624104920152463e-42,
+    "bf16_mix": 0.0,
+    "pooled_raw_log_rank": 9970,
+    "rounded_log_rank": 10075,
+    "fp32_mix_rank": 10332,
+    "bf16_global_rank": 33630,
+    "log10_pooled_score": -41.789180275736626,
+    "mean": {
+      "raw_logit": 929.3939819335938,
+      "bf16_logit": 928.0,
+      "row_max": 1024.0,
+      "fp32_probability": 2.03048147480666e-42,
+      "log10_probability": -41.69227026272857,
+      "global_log_rank": 9461
+    },
+    "max": {
+      "raw_logit": 5731.919921875,
+      "bf16_logit": 5728.0,
+      "row_max": 6112.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -166.76908105084868,
+      "global_log_rank": 10756
+    }
+  },
+  {
+    "step": 12,
+    "block": 91,
+    "maxpool_weight": 0.2,
+    "fp32_mix": 0.0,
+    "bf16_mix": 0.0,
+    "pooled_raw_log_rank": 12870,
+    "rounded_log_rank": 12788,
+    "fp32_mix_rank": 27145,
+    "bf16_global_rank": 25591,
+    "log10_pooled_score": -45.26353627758283,
+    "mean": {
+      "raw_logit": 902.7569580078125,
+      "bf16_logit": 904.0,
+      "row_max": 1008.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -45.166626264574774,
+      "global_log_rank": 11896
+    },
+    "max": {
+      "raw_logit": 5690.2119140625,
+      "bf16_logit": 5696.0,
+      "row_max": 6240.0,
+      "fp32_probability": 0.0,
+      "log10_probability": -236.25619815536896,
+      "global_log_rank": 22068
+    }
+  }
+]
