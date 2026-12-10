@@ -1,0 +1,19 @@
+{
+  "sample": "0_img",
+  "active_tokens": 13731,
+  "latent_mse": 0.1312655657529831,
+  "latent_rmse": 0.36230590079790737,
+  "latent_relative_rmse": 0.3731026547631809,
+  "draftmap_route_calls": 630,
+  "dense_calibration_calls": 60,
+  "calibration_forwards": [
+    [
+      1,
+      "positive"
+    ],
+    [
+      1,
+      "negative"
+    ]
+  ]
+}
