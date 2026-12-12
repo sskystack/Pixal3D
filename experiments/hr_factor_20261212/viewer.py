@@ -102,6 +102,7 @@ sub.onchange=()=>{if(group<0)group=0;reset();load()};q('#reset').onclick=reset;l
 
 def build(root):
     j=json.loads((root/'summary.json').read_text())
+    j['order']=[s for s in j['order'] if {'sdpa','bg','tg'}<=set(j['samples'][s]['geo'])]
     def uri(path):
         return 'data:image/png;base64,'+base64.b64encode(path.read_bytes()).decode()
     pics={}
