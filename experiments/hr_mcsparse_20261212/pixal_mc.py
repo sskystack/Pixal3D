@@ -29,7 +29,7 @@ class Policy:
 
 
 POLICIES = {
-    'mc15':Policy(), 'mc50':Policy(.50), 'mc25':Policy(.25),
+    'mc15':Policy(), 'mc50':Policy(.50), 'mc25':Policy(.25), 'mc42':Policy(.42),
     'nores15':Policy(residual=False), 'nosort15':Policy(pca=False),
     'refresh6':Policy(anchors=(1,6)), 'refresh10':Policy(anchors=(1,10)),
     'refresh3x':Policy(anchors=(1,6,10)),
