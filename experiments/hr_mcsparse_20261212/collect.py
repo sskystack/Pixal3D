@@ -76,6 +76,12 @@ def generate(root, partial):
     oldpair=read(root/'legacy-pair.json')
     assert oldpair['point_to_point']['cd_mean_unsquared']==old['cd_mean_unsquared']
     out=dict(order=SAMPLES,gallery=gallery(root),legacy=oldpair,methods={},images={},probe={},timing={})
+    if (root/'cd-invariance.json').exists():
+        invariant=read(root/'cd-invariance.json')
+        assert invariant['means']['prediction']==out['gallery']['means']['ours']['cd100k']
+        assert invariant['legacy']['prediction']==old['cd_mean_unsquared']
+        assert invariant['means']['unchanged']==invariant['legacy']['unchanged']==0
+        out['invariance']=invariant
     rows=[]
     complete=set(MODES)
     for s in SAMPLES:

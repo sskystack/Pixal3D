@@ -44,6 +44,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <div class="bars" id="bars"></div><p id="cdnote" class="note"></p></div>
 <div class="panel"><h2>作者展示网格与论文表 2</h2><p>公开展示页有四个案例，每种稀疏方法分别与对应 Dense 网格比较。论文使用 HY3D-Internal，公开材料未说明这四个案例能否代表整套测试集。</p><div class="scroll" id="authortable"></div>
 <p class="note">点到三角面 × 1000 是额外检验的一种口径。部分数字接近论文，Sol-Attn 差距仍大。论文没有给出可验证的 CD 缩放、是否平方、采样数及归一化方式。</p></div>
+<div class="panel" hidden id="control"><h2>只打乱三角面顺序，几何完全相同</h2><p>顶点和每个三角面都没变。打乱面在数组里的顺序后，同一个随机数会落到另一片区域。下面三列都用 Dense 网格和它自身比较，最后一列才替换成稀疏预测。</p><div class="scroll" id="nulls"></div><p class="note">两份网格各取 10 万点。除换种子一列用 42 与 43，其他列都用 42。这组结果用于判断采样间距的影响，不能作为下界或固定扣减量。</p></div>
 <div class="panel"><h2>回查历史导出</h2><p id="legacy"></p><p class="note">两份历史文件为 12 月 8 日 SDPA 及 12 月 9 日邻域 BF16 最终 GLB。与上面的 Pixal3D 原始灰模属于不同导出阶段。相同网格异种子是采样对照，不从候选结果中直接扣除。</p></div>
 </section>
 <section hidden id="study"><h2>固定四份输入，逐项改变 HR 自注意力</h2>
@@ -125,8 +126,13 @@ function distance(){
  get('#cdnote').textContent=(desc[key]||'表面按面积采样，按两方向最近点距离平均。同面异种子使用 42 和 43，预测与参考均使用 42。')+'　数值为 4 个样本等权均值，条长按当前最大值归一。显示倍数只改变标注。'
 }
 for(let k of ['source','def','units'])get('#'+k).onchange=distance;distance();
-table('#authortable',['方法','本地 CD','点到面 × 1000','论文 CD','本地 F1@1%','点到面 F1@0.001'],
- Object.entries(D.gallery.paper_table2).map(([k,v])=>{let a=D.gallery.means[k];return [name[k],f(a.cd100k),f(a.triangle*1000,3),f(v,3),pct(a.f1_local,3),pct(a.f1_tri_001,2)]}),['MC-Sparse']);
+table('#authortable',['方法','本地 CD','点到面 × 1000','论文 CD','本地 F1@1%','点到点 F1@0.001','点到面 F1@0.001'],
+ Object.entries(D.gallery.paper_table2).map(([k,v])=>{let a=D.gallery.means[k];return [name[k],f(a.cd100k),f(a.triangle*1000,3),f(v,3),pct(a.f1_local,3),pct(a.f1_point_001,2),pct(a.f1_tri_001,2)]}),['MC-Sparse']);
+if(D.invariance){
+ get('#control').hidden=false;
+ table('#nulls',['数据来源','原面序','仅打乱面序','仅换种子','稀疏预测对 Dense'],
+ [['公开四例 · MC-Sparse',D.invariance.means],['历史一例 · 邻域 Draft',D.invariance.legacy]].map(([key,r])=>[key,f(r.unchanged),f(r.permuted_faces),f(r.independent_samples),f(r.prediction)]))
+}
 get('#legacy').textContent='原脚本 CD 为 '+f(D.legacy.point_to_point.cd_mean_unsquared,9)+'，同一 SDPA 网格换种子后为 '+f(D.legacy.same_reference_independent_seed.cd_mean_unsquared)+'。原网格对改用点到三角面为 '+f(D.legacy.point_to_triangles.cd_mean_unsquared)+'。';
 table('#quality',['配置','主输出的注意力对占比','漏底率','深度偏差 > 4 格¹','原 CD','点到面','latent MSE'],
  Object.entries(D.methods).map(([k,v])=>[name[k],pct(v.main_pairs,2),pct(v.rate),pct(v.bad_depth,2),f(v.cd100k),f(v.triangle),f(v.mse,5)]),[name.mc15]);

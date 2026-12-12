@@ -136,7 +136,10 @@ def install(model, sampler, module, policy, n, backend='ada'):
     ctrl = Controller(policy, backend, n)
     with ExitStack() as stack:
         if backend=='ada':
-            import ada
+            if __package__:
+                from . import ada
+            else:
+                import ada
             ada.install(stack,ctrl.ctx)
         elif backend=='hopper':
             assert torch.cuda.get_device_capability()[0]==9
