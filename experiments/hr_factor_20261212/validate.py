@@ -17,6 +17,14 @@ for s,d in report['samples'].items():
         assert m in d['flow'] and m in d['geo'],(s,m)
     f=d['flow']
     assert f['e_sdpa']['mse']==0
+    if s=='4_img':
+        default_layout=f['native']
+        fixed=f['nmin']
+        assert default_layout['empty']==15 and fixed['k']==default_layout['k']
+        assert len(fixed['floor']['added'])==len(fixed['floor']['removed'])==15
+        assert 'nmin' in d['geo']
+        assert len({tuple(item[:3]) for item in fixed['floor']['added']})==15
+        assert sorted(row[1] for row in fixed['floor']['added'])==sorted(row[1] for row in fixed['floor']['removed'])
     assert quotas[s]['total']['zeros']==0
     assert f['full']['mean_token_fraction']==1. and f['full']['missed_self']==0
     assert f['self']['missed_self']==0
@@ -25,6 +33,14 @@ for s,d in report['samples'].items():
     for m,a in f.items():
         if m.startswith('e_'): continue
         assert np.isfinite(a['mse'])
+        stats=np.load(root/s/f'{m}-stats.npz')['counts']
+        assert stats.shape==(630,8)
+        assert not stats[:,0].any() and not stats[:,7].any()
+        assert int(stats[:,1].sum())==a['empty']
+        if m=='nmin':
+            original=np.load(root/s/'native-stats.npz')['counts']
+            assert np.array_equal(stats[:570],original[:570])
+            assert original[570,1]==15 and stats[570,1]==0
         if m in (*CORE,'log','self','native','safe','tsafe','replay','lg','ntt','flog','tbf'):
             assert a['k']==f['bg']['k']
             assert abs(a['mean_token_fraction']-.5)<.001
