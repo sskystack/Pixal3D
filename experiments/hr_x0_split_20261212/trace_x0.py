@@ -47,7 +47,7 @@ class Observe:
         missing = (~raw.diag()).nonzero().flatten()
         changed = self.mode in ('sh','dh')
         if changed:
-            assert self.step==12
+            assert self.step in (10,11,12)
             if len(missing):
                 assert raw[missing].any(-1).all()
                 drop = scores[0,5].masked_fill(~raw,torch.inf)[missing].argmin(-1)

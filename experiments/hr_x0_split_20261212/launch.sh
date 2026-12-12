@@ -29,6 +29,8 @@ test -n "$gpu" || exit 75
 git -C "$repo" rev-parse HEAD
 git -C "$here" rev-parse HEAD
 nvidia-smi -i "$gpu" --query-gpu=index,memory.free,utilization.gpu --format=csv
-"$rt/pixal3d-run" env PYTHONPATH="$paths" python -u "$here/trace_x0.py" "$out"
+script=trace_x0.py
+if [[ ${1:-main} == tail ]]; then script=tail_replay.py; fi
+"$rt/pixal3d-run" env PYTHONPATH="$paths" python -u "$here/$script" "$out"
 nvidia-smi -i "$gpu" --query-gpu=index,memory.free,utilization.gpu --format=csv
 echo GPU_DONE
