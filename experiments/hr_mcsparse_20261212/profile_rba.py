@@ -13,7 +13,7 @@ import sys
 
 
 def group(name):
-    if name in ('_gather','_reuse','_reuse_split','_selected_attention','_sparse_nhd','_attention','_fused'):
+    if name in ('_gather','_reuse','mc8x_128','_reuse_split','_selected_attention','_sparse_nhd','_attention','_fused'):
         return 'selected'
     for needle,k in [('flash_fwd_kernel','dense_flash'), ('_token_probs','token_probabilities'),
                      ('direct_copy_kernel','copies'), ('scatter_gather_elementwise','gather_scatter'),
@@ -33,7 +33,7 @@ def run(root, script, filename, row):
     minimum = 2*full + 2*top*h*d*2 + index
     m = [dict(match='^_gather$',bytes=minimum,flops=4*n*h*d*top,
               note='Lower bound. Q/O once, at least top distinct K/V and one index read per group.'),
-         dict(match='^(_reuse|_fused|_sparse_nhd|_selected_attention)$',
+         dict(match='^(_reuse|mc8x_128|_fused|_sparse_nhd|_selected_attention)$',
               bytes=minimum+full+n*h*8,flops=4*n*h*d*top+n*h*d,
               note='Additionally load int64 permutation and BF16 correction.'),
          dict(match='flash_fwd_kernel',bytes=4*full,flops=4*n*h*d*n),

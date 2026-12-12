@@ -55,7 +55,7 @@ def main():
     p.add_argument('root',type=Path)
     p.add_argument('samples',nargs='+')
     p.add_argument('--modes',nargs='+',choices=sorted(POLICIES),default=['mc15'])
-    p.add_argument('--backend',choices=['ada','hopper'],default='ada')
+    p.add_argument('--backend',choices=['ada','hopper','sm8x'],default='ada')
     p.add_argument('--decode',action='store_true')
     p.add_argument('--only-flow',action='store_true')
     a=p.parse_args()
