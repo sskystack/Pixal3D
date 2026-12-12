@@ -8,6 +8,8 @@ import detail
 
 NAMES = {
     'bg':'DraftAttention2 | BF16 pooled scores | 50%',
+    'pool15':'Mean Q | 15% | residual',
+    'poolnr15':'Mean Q | 15% | no residual',
     'warm15':'Draft 15% | full step 1 and layer 0',
     'warm50':'Draft 50% | full step 1 and layer 0',
     'tg':'Full token mass per block | frozen quotas | 50%',
@@ -24,6 +26,7 @@ NAMES = {
 }
 SHORT = {'sdpa':'SDPA','bg':'Draft 50%','tg':'True mass 50%', 'mc15':'MC 15%', 'mc25':'MC 25%',
          'warm15':'Draft 15% warm','warm50':'Draft 50% warm',
+         'pool15':'Mean Q + residual','poolnr15':'Mean Q only',
          'mc42':'MC 42%', 'mc50':'MC 50%', 'nores15':'MC no residual','nosort15':'MC no grouping',
          'refresh6':'MC steps 1, 6','refresh10':'MC steps 1, 10','refresh3x':'MC steps 1, 6, 10',
          'noL0':'MC all layers'}

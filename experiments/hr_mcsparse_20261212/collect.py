@@ -8,7 +8,7 @@ from statistics import mean
 SAMPLES=['0_img','1_img','4_img','10_img']
 CASES=['1','2','3','5']
 SELF='same_mesh_seed43'
-MODES=['bg','mc15','tg','nores15','nosort15','noL0','mc42','refresh10','warm50','warm15']
+MODES=['bg','mc15','tg','nores15','nosort15','noL0','mc42','refresh10','warm50','warm15','pool15','poolnr15']
 PAPER={'ours':.177,'pisa':.976,'solattn':1.901}
 
 
@@ -81,7 +81,7 @@ def generate(root, partial):
         work=root/s
         views={}
         center=extent=None
-        for key in ['main','ablation','budget','warm']:
+        for key in ['main','ablation','budget','warm','score']:
             f=root/'show'/f'{s}-{key}.json'
             if not f.exists() and partial:
                 continue
@@ -95,7 +95,7 @@ def generate(root, partial):
                 views[m]=v
         metrics={}
         ref=None
-        for folder in ['refs','pixal','metrics-ctrl','metrics-warm']:
+        for folder in ['refs','pixal','metrics-ctrl','metrics-warm','metrics-score']:
             fp=root/folder/(s+'.json')
             if not fp.exists() and partial:
                 continue
@@ -135,6 +135,9 @@ def generate(root, partial):
                 empty=v.get('empty'),rate=g['rate'],missing=g['total'],restored=g['base_recovered'],
                 still_missing=g['still_missing'],elsewhere=g['elsewhere'],bad_depth=g['bad_depth'],
                 worst_cluster=max(g['max_connected']),**metrics[m])
+            if m in ('pool15','poolnr15'):
+                r.update(v['calibration'])
+                assert read(work/'pool15.json')['masks_sha256']==read(work/'poolnr15.json')['masks_sha256']
             assert r['still_missing']+r['elsewhere']==r['missing']
             rows.append(r)
         if (work/'probe.json').exists():

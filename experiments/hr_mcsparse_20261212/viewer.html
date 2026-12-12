@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pixal3D · MC-Sparse 灰模与距离复核</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162e3a;--muted:#556975;--line:#d9e1e4;--bg:#f2f5f7;--teal:#096a64;--pale:#e3f3ef;--ochre:#9e4a14;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);background:#f7f9f9;font-variant-numeric:tabular-nums}
+body{max-width:1440px;margin:auto;padding:24px 3vw 46px}header{display:flex;align-items:end;gap:18px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:17px}
+small{display:block;font:600 11px/1.6 ui-monospace,monospace;letter-spacing:.13em;color:var(--teal)}
+h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.025em;line-height:1.3;margin:4px 0 0}h2{font-size:20px;line-height:1.45;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 6px}p{margin:7px 0;color:var(--muted);max-width:89em}b,strong{color:var(--ink)}a{color:var(--teal);text-underline-offset:3px}
+nav,.row,.split,.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row{gap:16px;margin:16px 0}.split{justify-content:space-between}
+button,select{color:inherit;font:inherit;font-size:14px;cursor:pointer;background:white;border:1px solid #c4d1d5;border-radius:7px;padding:7px 12px;min-height:37px}
+button:hover,select:hover{border-color:var(--teal)}button[aria-pressed=true],button.active{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid #c88530;outline-offset:2px}
+label{font-size:14px;color:var(--muted);display:inline-flex;gap:8px;align-items:center}label select{color:var(--ink);max-width:min(70vw,280px)}
+section{margin:20px 0}section[hidden]{display:none}.lead{font-size:16px;margin:4px 0 18px;max-width:76em}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}article,.panel{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}.panel{padding:19px 20px;margin:16px 0}
+article .head{padding:14px 15px 12px}article .head h3{margin:0}article .head div{color:var(--muted);font-size:12px;margin-top:3px}
+canvas{display:block;width:100%;aspect-ratio:1;background:var(--bg);cursor:zoom-in;touch-action:pan-y}canvas.moved{cursor:grab;touch-action:none}
+dl{display:grid;grid-template-columns:auto auto;gap:5px 9px;align-items:center;margin:0;padding:11px 15px 14px}dt{font-size:13px;color:var(--muted)}dd{text-align:right;margin:0;font:600 14px/1.5 ui-monospace,SFMono-Regular,monospace}dd.first{color:var(--teal)}
+.note{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.75}#explain{font-size:14px;padding:11px 14px;background:var(--pale);border-left:3px solid var(--teal);margin-top:15px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #e1e7e9;font-size:14px}th{font-weight:550;background:#f1f5f6;color:var(--muted)}td:first-child,th:first-child{text-align:left}tr.em td{background:#e7f5f2;color:#00594f;font-weight:600}tr:last-child td{border-bottom:0}
+.scale{font-size:13px;color:var(--muted);max-width:780px}.bars{display:grid;grid-template-columns:minmax(135px,200px) 1fr auto;gap:12px;align-items:center;margin:17px 0}.bar{height:13px;background:#edf1f2;border-radius:3px}.bar i{display:block;border-radius:3px;height:100%;background:#7896a7;transition:width .16s ease}.bar i.main{background:var(--teal)}.bar i.base{background:#b18a5b}
+.val{text-align:right;font:550 14px/1.4 ui-monospace,monospace}.mini{color:var(--muted);font-size:12px}.right{margin-left:auto}.title{font-size:18px;font-weight:650}.muted{color:var(--muted)}.sep{border-top:1px solid var(--line);padding-top:13px}.fixed{font-weight:600;color:var(--teal)}
+footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:15px;line-height:2}
+@media(max-width:850px){body{padding:16px 14px}header{gap:12px}.grid{grid-template-columns:1fr}.row{gap:9px}.right{margin-left:0}article{max-width:550px;width:100%;margin:auto}.panel{padding:13px}button,select{padding:6px 10px}.bars{grid-template-columns:minmax(88px,130px) 1fr auto;gap:7px;font-size:13px}.val{font-size:12px}.lead{font-size:14px}nav{gap:5px}nav button{font-size:13px}th,td{padding:9px}}
+</style>
+<header><div><small>PIXAL3D &nbsp; / &nbsp; HR SELF-ATTENTION &nbsp; / &nbsp; 2026.12.12</small><h1>MC-Sparse 灰模与几何误差</h1></div>
+<nav id="nav"><button data-tab="view" aria-pressed="true">灰模对照</button><button data-tab="cd" aria-pressed="false">CD 复算</button><button data-tab="study" aria-pressed="false">消融与耗时</button></nav></header>
+<section id="view">
+<div class="split"><div class="buttons" id="samples"></div><div class="buttons" id="angles"></div></div>
+<div class="row"><label>中列<select id="left"></select></label><label>右列<select id="right"></select></label><div class="buttons right"><button id="swap">交换两列</button><button id="reset">还原缩放</button></div></div>
+<div class="grid" id="cards"></div>
+<div class="note">点击任一灰模同步放大，拖动平移，再次点击还原。三列来自相同 HR 输入与相机，Shape Decoder 直接输出，未补洞、未贴材质。漏底率只统计 SDPA 内部离背景超过 5 像素的射线，无法排除遮挡或背面的缺面。</div>
+<div id="explain"></div>
+</section>
+<section hidden id="cd"><h2>相同网格，采样越密，最近点距离越小</h2><p class="lead">原脚本用表面点到另一组采样点的欧氏距离，两方向平均，不平方。即使模型没变，换一批点也会产生非零的距离。下面可以固定网格，只切换采样数或距离定义。</p>
+<div class="panel"><div class="row" style="margin-top:0"><label>来源<select id="source"><option value="gallery">作者展示网格 · 4 例</option><option value="pixal">Pixal3D 灰模 · 4 例</option></select></label>
+<label>距离<select id="def"><option value="cd10k">点到点 · 1 万</option><option value="cd100k" selected>点到点 · 10 万（当前）</option><option value="cd400k">点到点 · 40 万</option><option value="triangle">点到三角面 · 10 万</option><option value="cd_squared">点到点平方 · 10 万</option><option value="cd_sum">双向求和 · 10 万</option></select></label>
+<label>显示<select id="units"><option value="1">原值</option><option value="1000">× 1000</option></select></label></div>
+<div class="bars" id="bars"></div><p id="cdnote" class="note"></p></div>
+<div class="panel"><h2>作者展示网格与论文表 2</h2><p>公开展示页有四个案例，每种稀疏方法分别与对应 Dense 网格比较。论文使用 HY3D-Internal，公开材料未说明这四个案例能否代表整套测试集。</p><div class="scroll" id="authortable"></div>
+<p class="note">点到三角面 × 1000 是额外检验的一种口径。部分数字接近论文，Sol-Attn 差距仍大。论文没有给出可验证的 CD 缩放、是否平方、采样数及归一化方式。</p></div>
+<div class="panel"><h2>回查历史导出</h2><p id="legacy"></p><p class="note">两份历史文件为 12 月 8 日 SDPA 及 12 月 9 日邻域 BF16 最终 GLB。与上面的 Pixal3D 原始灰模属于不同导出阶段。相同网格异种子是采样对照，不从候选结果中直接扣除。</p></div>
+</section>
+<section hidden id="study"><h2>固定四份输入，逐项改变 HR 自注意力</h2>
+<p class="lead">各例用同一 seed 42 的噪声、相同稀疏坐标与图像条件，12 步 Euler 采样。下表按样本等权，漏底率再对三个相机等权。列名中的密度指稀疏调用的目标值。</p>
+<div class="panel"><div class="scroll" id="quality"></div><p class="note">主输出对数占比包含全注意力预热、首层与 128 对齐，不含校准时另算的注意力分数和稀疏残差。真值块打分对照使用完整 token 计算，供诊断。点到面来自每个表面 10 万点到另一份网格三角面的双向平均。</p></div>
+<div class="panel" id="impact" hidden><h2>复用后，缓存的残差有多大帮助</h2><p id="probenote"></p><div id="probe" class="scroll"></div></div>
+<div class="panel" id="latency" hidden><h2>共享 4090 的 HR 去噪实测</h2><div class="scroll" id="timing"></div><p class="note">Pixal3D 配置与作者的 Hopper 平台不同。单卡共享负载会波动。每种预热一次，轮换顺序计时 3 次，排除模型加载和解码。每次重建跨步缓存。这里只测 HR。</p></div>
+</section>
+<footer>证据可在本地离线查看，外部资料需联网。&nbsp; <a href="https://arxiv.org/pdf/2610.06801#page=9">论文表 2</a>　<a href="https://arxiv.org/pdf/2610.06801#page=15">附录表 9</a>　<a href="https://github.com/dodododddo/mcsparse/tree/880f4859faf3621e70ec736546d9839420b76ab4">官方代码</a>　<a href="https://github.com/dodododddo/mcsparse-project-page/tree/8369e375fd94dd76901fb96fc6496d244dc6a17c/assets/meshes">公开网格</a></footer>
+<script>
+const D=/*DATA*/, PNG=/*IMAGES*/;
+const get=s=>document.querySelector(s), make=(t,v)=>{let e=document.createElement(t);e.textContent=v;return e};
+const f=(v,n=6)=>Number.isFinite(v)?v.toFixed(n):'—', pct=(v,n=4)=>Number.isFinite(v)?f(100*v,n)+'%':'—';
+const name={sdpa:'SDPA',bg:'DraftAttention2 · 50%',mc15:'MC-Sparse · 15%',mc42:'MC-Sparse · 42%',tg:'真值块打分 · 50%',nores15:'MC · 无残差',nosort15:'MC · 无查询分组',noL0:'MC · 不保护首层',refresh10:'MC · 第 10 步再校准',warm15:'Draft · 15% 同预热',warm50:'Draft · 50% 同预热',pool15:'MC · 先池化 Q',poolnr15:'MC · 池化 Q 无残差',same_mesh_seed43:'同面异种子',ours:'MC-Sparse',pisa:'PISA',solattn:'Sol-Attn'};
+const info={sdpa:'全部层使用完整注意力',bg:'邻域 64 块，BF16 池化打分',mc15:'首步校准，后续复用并加残差',mc42:'全程主输出对数约为一半',tg:'每行配额固定，按完整 token 权重选块',nores15:'保留缓存索引，去掉残差',nosort15:'按输入行序分组，取消 PDDP',noL0:'第 2 至 12 步所有层稀疏',refresh10:'锚点为第 1、10 步',warm15:'首步与首层全注意力',warm50:'首步与首层全注意力',pool15:'先取 Q 均值，保留残差',poolnr15:'先取 Q 均值，取消残差'};
+const specimens={'0_img':'龟壳','1_img':'塔楼','4_img':'人物','10_img':'盔甲'},angles=[25,115,215];
+let s='1_img',angle=0,zoom=1,cx=.5,cy=.5; const left=get('#left'),right=get('#right');
+for(let select of [left,right])for(let m of Object.keys(D.methods))select.add(new Option(name[m],m));
+left.value='bg';right.value='mc15';
+function buttons(parent,items,chosen,fn){
+ const root=get(parent);
+ for(const [key,title] of items){
+  let b=make('button',title); b.setAttribute('aria-pressed',String(key===chosen));
+  b.onclick=()=>{for(let t of root.children)t.setAttribute('aria-pressed',String(t===b));fn(key)};
+  root.appendChild(b)
+ }
+}
+for(let b of document.querySelectorAll('#nav button')) b.onclick=()=>{
+ for(let t of document.querySelectorAll('section'))t.hidden=t.id!==b.dataset.tab;
+ for(let t of b.parentNode.children)t.setAttribute('aria-pressed',String(t===b));
+};
+buttons('#samples',D.order.map(k=>[k,specimens[k]+'  '+k.split('_')[0]]),s,k=>{s=k;zoom=1;render()});
+buttons('#angles',angles.map((a,i)=>[i,a+'°']),angle,i=>{angle=i;zoom=1;render()});
+function bound(v){return Math.max(.5/zoom,Math.min(1-.5/zoom,v))}
+function paint(){
+ for(let c of document.querySelectorAll('canvas')){
+  if(!c.photo.naturalWidth)continue;
+  const w=420/zoom,x=420*(angle+bound(cx))-w/2,y=420*bound(cy)-w/2;
+  c.getContext('2d').drawImage(c.photo,x,y,w,w,0,0,840,840);c.classList.toggle('moved',zoom>1)
+ }
+}
+function render(){
+ const cards=get('#cards');cards.replaceChildren();
+ for(let m of ['sdpa',left.value,right.value]){
+  const r=D.images[s].views[m],v=D.images[s].metrics[m];
+  let article=make('article',''),head=make('div','');head.className='head';head.append(make('h3',name[m]),make('div',info[m]));
+  const c=make('canvas',''); c.width=c.height=840;c.setAttribute('role','img');c.setAttribute('aria-label',specimens[s]+' '+name[m]+' '+angles[angle]+'度');
+  c.photo=new Image();c.photo.onload=paint;c.photo.src=PNG[s][m];let down=null;
+  c.onpointerdown=e=>{down=[e.clientX,e.clientY,cx,cy];c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!down||zoom===1)return;cx=bound(down[2]-(e.clientX-down[0])/(c.clientWidth*zoom));cy=bound(down[3]-(e.clientY-down[1])/(c.clientHeight*zoom));paint()};
+  c.onpointerup=e=>{if(!down)return;if(Math.hypot(e.clientX-down[0],e.clientY-down[1])<5){
+   const b=c.getBoundingClientRect();zoom=zoom>1?1:3;cx=bound((e.clientX-b.left)/b.width);cy=bound((e.clientY-b.top)/b.height);paint()}down=null};
+  c.onpointercancel=()=>down=null;
+  let dl=make('dl','');
+  for(let [key,val] of [['当前视角漏底率',pct(r.rates[angle])],['三视角平均漏底率',pct(r.rate)],['10 万点 CD',v?f(v.cd100k):'参考'],['点到三角面',v?f(v.triangle):'参考']]){
+    let dd=make('dd',val);if(!dl.children.length)dd.className='first';dl.append(make('dt',key),dd)}
+  article.append(head,c,dl);cards.append(article)
+ }
+ const a=D.images[s].views[left.value], b=D.images[s].views[right.value];
+ get('#explain').textContent=specimens[s]+' · 同一组 3 个视角内，'+name[left.value]+' 露出背景的射线共 '+a.total.toLocaleString()+' 条，'+name[right.value]+' 共 '+b.total.toLocaleString()+' 条。当前视角最大连续缺口分别为 '+a.max_connected[angle].toLocaleString()+' 和 '+b.max_connected[angle].toLocaleString()+' 像素。';
+}
+left.onchange=right.onchange=render;get('#swap').onclick=()=>{let v=left.value;left.value=right.value;right.value=v;render()};
+get('#reset').onclick=()=>{zoom=1;cx=cy=.5;paint()};render();
+function table(target,cols,rows,high=[]){
+ let t=make('table',''),tr=make('tr','');for(let c of cols)tr.append(make('th',c));t.createTHead().append(tr);
+ let body=t.createTBody();for(let r of rows){let tr=make('tr','');if(high.includes(r[0]))tr.className='em';for(let c of r)tr.append(make('td',c));body.append(tr)}get(target).replaceChildren(t)
+}
+function distance(){
+ let gallery=get('#source').value==='gallery', key=get('#def').value, mul=Number(get('#units').value);
+ let v=gallery?D.gallery.means:{same_mesh_seed43:D.sdpa_seed_control,bg:D.methods.bg,mc15:D.methods.mc15,tg:D.methods.tg};
+ let bars=get('#bars');bars.replaceChildren();
+ let max=Math.max(...Object.values(v).map(z=>z[key]));
+ for(let [m,r] of Object.entries(v)){
+  let bar=make('div',''),ink=make('i',''),n=make('div',f(r[key]*mul,key==='cd_squared'?9:6));
+  n.className='val';bar.className='bar';ink.className=(m==='ours'||m==='mc15')?'main':m==='same_mesh_seed43'?'base':'';
+  ink.style.width=100*r[key]/max+'%';bar.append(ink);bars.append(make('div',name[m]),bar,n);
+ }
+ const desc={triangle:'从每份网格采 10 万个点，直接求到另一网格三角面的最近距离。保留源面采样，避免目标点云间距的影响。',cd_squared:'两方向分别对欧氏距离平方求均值，再取平均。单位变成坐标单位的平方。',cd_sum:'两个方向的平均距离相加，恰好是原脚本的两倍。'};
+ get('#cdnote').textContent=(desc[key]||'表面按面积采样，按两方向最近点距离平均。同面异种子使用 42 和 43，预测与参考均使用 42。')+'　数值为 4 个样本等权均值，条长按当前最大值归一。显示倍数只改变标注。'
+}
+for(let k of ['source','def','units'])get('#'+k).onchange=distance;distance();
+table('#authortable',['方法','本地 CD','点到面 × 1000','论文 CD','本地 F1@1%','点到面 F1@0.001'],
+ Object.entries(D.gallery.paper_table2).map(([k,v])=>{let a=D.gallery.means[k];return [name[k],f(a.cd100k),f(a.triangle*1000,3),f(v,3),pct(a.f1_local,3),pct(a.f1_tri_001,2)]}),['MC-Sparse']);
+get('#legacy').textContent='原脚本 CD 为 '+f(D.legacy.point_to_point.cd_mean_unsquared,9)+'，同一 SDPA 网格换种子后为 '+f(D.legacy.same_reference_independent_seed.cd_mean_unsquared)+'。原网格对改用点到三角面为 '+f(D.legacy.point_to_triangles.cd_mean_unsquared)+'。';
+table('#quality',['配置','主输出对数占比','漏底率','深度偏差 > 4 格¹','原 CD','点到面','latent MSE'],
+ Object.entries(D.methods).map(([k,v])=>[name[k],pct(v.main_pairs,2),pct(v.rate),pct(v.bad_depth,2),f(v.cd100k),f(v.triangle),f(v.mse,5)]),[name.mc15]);
+get('#quality').parentElement.append(make('p','¹ 包含所有漏底射线。对两边均命中的射线，若首个表面的深度差超过 4/1024，也记入此列。'));
+if(D.probe_means){
+ get('#impact').hidden=false;const z=D.probe_means;
+ get('#probenote').textContent='每例固定 48 个查询位置，正分支第 2 至 30 层各 12 个头。以当前输入的 FP32 全注意力为局部参考。第 2 至 12 步，稀疏输出的相对误差均值从 '+pct(z.reuse.err_sparse,2)+' 降至 '+pct(z.reuse.err_corrected,2)+'。第 1 步直接输出全注意力。';
+ table('#probe',['去噪步','保留权重','稀疏相对误差','加残差后','实际输出误差'],z.by_step.map((r,i)=>[i+1,pct(r.kept_mass,2),pct(r.err_sparse,2),pct(r.err_corrected,2),pct(r.err_forward,2)]))
+}
+if(D.timing['0_img']){
+ get('#latency').hidden=false;const z=D.timing['0_img'];
+ table('#timing',['龟壳 · 13,731 tokens','第 1 轮','第 2 轮','第 3 轮','中位数','峰值显存'],
+  z.modes.map(m=>[name[m],...z.rows.filter(r=>!r.warmup&&r.mode===m).map(r=>f(r.hr_s,2)+' s'),f(z.medians[m].hr_s,2)+' s',f(z.medians[m].peak_bytes/1e9,2)+' GB']),[name.mc15])
+}
+</script></html>
