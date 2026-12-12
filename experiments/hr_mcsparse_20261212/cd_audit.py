@@ -119,7 +119,8 @@ def run_case(args, s):
                 scipy=scipy.__version__, trimesh=trimesh.__version__, methods={})
     if args.gallery:
         data.update(project_page_commit=GALLERY)
-    for method in ['same_mesh_seed43'] + list(files)[1:]:
+    checks = [] if args.skip_self else ['same_mesh_seed43']
+    for method in checks + list(files)[1:]:
         same = method=='same_mesh_seed43'
         pred = ref if same else load(files[method])
         pw = rw if same else area_weights(pred)
@@ -157,6 +158,16 @@ if __name__ == '__main__':
     p.add_argument('--samples', nargs='+')
     p.add_argument('--counts', nargs='+', type=int, default=[10000, 100000, 400000])
     p.add_argument('--modes', nargs='+', default=['bg', 'mc15'])
+    p.add_argument('--jobs', type=int, default=1)
+    p.add_argument('--skip-self', action='store_true', help='Skip previously measured Dense resampling control')
     a = p.parse_args()
-    for case in a.samples or (CASES if a.gallery else ['0_img','1_img','4_img','10_img']):
-        run_case(a, case)
+    cases=a.samples or (CASES if a.gallery else ['0_img','1_img','4_img','10_img'])
+    if a.jobs==1:
+        for case in cases:
+            run_case(a, case)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        with ProcessPoolExecutor(max_workers=min(a.jobs,len(cases))) as pool:
+            futures=[pool.submit(run_case,a,s) for s in cases]
+            for f in futures:
+                f.result()
