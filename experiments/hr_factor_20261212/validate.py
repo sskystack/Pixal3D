@@ -13,7 +13,7 @@ assert report['order']==['0_img','1_img','4_img','10_img']
 evidence={}
 for s,d in report['samples'].items():
     assert set(CORE).issubset(d['geo'])
-    for m in (*CORE,'full','self','log','e_bg','e_bu','e_tg','e_tu'):
+    for m in (*CORE,'full','self','log','e_bg','e_bu','e_tg','e_tu','native','ntt','flog','tbf'):
         assert m in d['flow'] and m in d['geo'],(s,m)
     f=d['flow']
     assert f['e_sdpa']['mse']==0
@@ -25,10 +25,10 @@ for s,d in report['samples'].items():
     for m,a in f.items():
         if m.startswith('e_'): continue
         assert np.isfinite(a['mse'])
-        if m in (*CORE,'log','self','native','safe','tsafe','replay','lg'):
+        if m in (*CORE,'log','self','native','safe','tsafe','replay','lg','ntt','flog','tbf'):
             assert a['k']==f['bg']['k']
             assert abs(a['mean_token_fraction']-.5)<.001
-        if m in ('bg','tg','tu','tt','tt75','tsafe'):
+        if m in ('bg','tg','tu','tt','tt75','tsafe','ntt','tbf'):
             assert [k for k,e in a['checks']]==[0,300,330,420,450,600]
             errors += [e for k,e in a['checks']]
         if m=='replay': assert a['mse']==f['bg']['mse']

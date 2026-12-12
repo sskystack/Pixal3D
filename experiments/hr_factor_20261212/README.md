@@ -14,6 +14,7 @@ The production score in this experiment is the project's BF16 mean/max pooled dr
 - log uses the pooled BF16 logits with a log-domain probability mixture and global ranking. lg uses these scores with frozen row counts.
 - self reserves every diagonal pair before the global pooled selection. safe inserts the diagonal before selecting within the frozen quotas. tsafe uses the latter rule on mass.
 - native changes only the neighborhood layout to the wrapper's original one-dimensional order. full runs every pair through the FP16 execution path. bg75 and tt75 keep 75% of pairs.
+- ntt uses original-order blocks with global token mass ranking. flog recomputes pooled logits in FP32 and ranks log probabilities, leaving the same descriptors. tbf rounds final token-mass scores to BF16 before selecting blocks under the frozen budgets.
 - e_bg, e_bu, e_tg and e_tu take the states after nine updates of the corresponding trajectory and continue with three full SDPA updates. e_sdpa verifies all 12 updates against the saved SDPA reference.
 
 Token mass is computed on all valid queries and keys with the model's Q/K. The Triton kernel obtains the log-sum-exp of logits within each key block. Softmax over those block log-sums recovers the sum of token probabilities in each block. We then average over valid queries of each query block. On six calls per mass trajectory we check three query blocks in all heads against a direct full FP32 computation. The procedure is an expensive diagnostic with quadratic QK work. It optimizes retained probability mass, with no guarantee of minimizing output error or surface distortion.
@@ -33,6 +34,7 @@ bash "$X/launch.sh" "$D" 0_img --modes bg bu tg tu tt self log replay
 bash "$X/launch.sh" "$D" 1_img 4_img 10_img --modes bg bu tg tu tt self log full
 bash "$X/launch.sh" "$D" 0_img --modes full native safe lg tt75 bg75 tsafe
 bash "$X/launch.sh" "$D" "${S[@]}" --modes e_bg e_bu e_tg e_tu e_sdpa
+bash "$X/launch.sh" "$D" "${S[@]}" --modes native ntt flog tbf
 cpu_eval() {
   CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
     /data/zhouchongtian/pixal3d-4090/pixal3d-run env \
@@ -41,7 +43,8 @@ cpu_eval() {
 cpu_eval "$X/quota.py" "$D"
 cpu_eval "$X/visuals.py" "$D" "${S[@]}"
 cpu_eval "$X/visuals.py" "$D" "${S[@]}" --modes sdpa bg self log tt --save policies
-cpu_eval "$X/visuals.py" "$D" "${S[@]}" --modes sdpa bg tg tt full --save full
+cpu_eval "$X/visuals.py" "$D" "${S[@]}" --modes sdpa bg tg tt full --save kernel
+cpu_eval "$X/visuals.py" "$D" "${S[@]}" --modes sdpa bg native ntt flog tbf tg --save adapter
 cpu_eval "$X/visuals.py" "$D" "${S[@]}" --modes sdpa bg e_bg e_bu e_tg e_tu --save early
 cpu_eval "$X/visuals.py" "$D" 0_img --modes sdpa bg native safe lg tsafe bg75 tt75 --save extra
 cpu_eval "$X/detail.py" "$D" "${S[@]}"

@@ -103,6 +103,8 @@ if __name__=='__main__':
     p.add_argument('--save',default='factor')
     args=p.parse_args()
     assert args.modes[:2]==['sdpa','bg']
+    if args.save in LABELS or args.save in args.modes:
+        p.error('Choose a gallery name distinct from the single-method image stems')
     with tempfile.TemporaryDirectory() as tmp:
         engine=render.rasterizer(tmp)
         for s in args.samples:
