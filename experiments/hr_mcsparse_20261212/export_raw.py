@@ -39,16 +39,18 @@ def export(path, dst, expected):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("root", type=Path, help="Directory with pixal/<sample>.json metrics")
+    p.add_argument("root", type=Path, help="Directory with pixal and refs metrics")
     p.add_argument("--flat", type=Path, help="Optional copy of mc15.npz files named <sample>.npz")
     p.add_argument("--mode", default="mc15")
+    p.add_argument("--records", help="Override the directory of metric files")
     p.add_argument("--samples", nargs="+", default=["0_img", "1_img", "4_img", "10_img"])
     args = p.parse_args()
     dest = args.root / "meshes"
     dest.mkdir(exist_ok=True)
     rows = {}
     for sample in args.samples:
-        rec = json.loads((args.root / "pixal" / f"{sample}.json").read_text())
+        folder = args.records or ("refs" if args.mode in ("bg", "tg", "sdpa") else "pixal")
+        rec = json.loads((args.root / folder / f"{sample}.json").read_text())
         src = args.flat / f"{sample}.npz" if args.flat else args.root / sample / f"{args.mode}.npz"
         rows[sample] = export(src, dest / f"{sample}-{args.mode}.glb", rec["files"][args.mode]["sha256"])
         print(sample, rows[sample]["faces"], rows[sample]["sha256"], flush=True)
