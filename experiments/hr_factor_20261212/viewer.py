@@ -36,6 +36,7 @@ summary{cursor:pointer;font-weight:600}.detail{width:100%;margin-top:12px;border
 <script>
 const data=DATA, pics=PICS, crops=CROPS;
 const modes={
+ ntt:['原始序列换打分','原行序 · 逐 token 权重求和 · 全局排序'],tbf:['真值转 BF16','真值分数转 BF16 · 原行配额'],flog:['池化后 FP32','FP32 计算池化 logits · 对数域全局排序'],
  sdpa:['SDPA','全量参考'],bg:['原配置','BF16 池化 · 头内全局排序'],bu:['只改配额','BF16 池化 · 行间均分'],
  tg:['原配额换打分','逐 token 注意力权重求和 · 原行配额'],tu:['均分配额换打分','逐 token 注意力权重求和 · 行间均分'],tt:['全局排序换打分','逐 token 注意力权重求和 · 头内全局排序'],
  self:['优先保自块','BF16 池化 · 自块优先再全局排序'],log:['对数域打分','BF16 池化 logits · 对数域排序'],full:['所有块都保留','原稀疏算子 · FP16 全算'],
@@ -49,7 +50,10 @@ const presets=[
 ['固定全局路由','bg','tt','两组都在头内全局排序，打分改变后逐行配额随之改变。'],
 ['保自块与换打分','self','tg','自块保留可减少部分碎面。注意缺口中命中的表面是否处于正确深度。'],
 ['全保留检查','bg','full','保留全部块以排查排列、逆置换和 FP16 执行路径。'],
-['隔离前九步','e_bg','e_tg','只在前九步改变打分，末三步均用全量 SDPA。']];
+['隔离前九步','e_bg','e_tg','只在前九步改变打分，末三步均用全量 SDPA。'],
+['原始序列分块','native','ntt','使用移植接口的默认序列分块，保持全局排序，比较打分方式。'],
+['打分精度','bg','flog','保持原始池化描述符，改用 FP32 计算 logits 和对数域排序。'],
+['真值分数转 BF16','tg','tbf','两组都使用原行配额，检查真值块分数转成 BF16 后是否丧失效果。']];
 const q=s=>document.querySelector(s), sub=q('#subject'),grid=q('main');
 let view=2, group=0, zoom=1, cx=.5,cy=.5;
 const text=(tag,v)=>{let el=document.createElement(tag);el.textContent=v;return el};

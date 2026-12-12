@@ -17,7 +17,8 @@ from mass import true_mass
 
 PREV=Path('/tmp/zhouchongtian-hr-x0-split-1212')
 MODES=('bg','bu','tg','tu','tt','log','self','full','replay','tg_live','lg','lu','native',
-       'safe','tsafe','tt75','bg75','self75','e_bg','e_tg','e_bu','e_tu','e_tt','e_self','e_sdpa')
+       'safe','tsafe','tt75','bg75','self75','e_bg','e_tg','e_bu','e_tu','e_tt','e_self','e_sdpa',
+       'ntt','tbf','flog')
 
 def dump(path,data):
     tmp=path.with_suffix('.part')
@@ -64,6 +65,8 @@ class Factor:
         return self.native(qkv,operands=operands,**kw)
     def score(self,q,k,qmax,kmax,*,maxpool_weight):
         m,x=score_variants(q,k,qmax,kmax,maxpool_weight)
+        if self.mode=='flog':
+            return probabilities(m,x,maxpool_weight,log=True)
         if self.mode in ('log','lg','lu'):
             return probabilities(m.bfloat16().float(),x.bfloat16().float(),maxpool_weight,log=True)
         return bf16_probabilities(m,x,maxpool_weight)
@@ -97,7 +100,7 @@ class Factor:
         uniform=(torch.arange(b,device=scores.device)<k%b).long()+k//b
         uniform=uniform.expand(scores.shape[:-1])
         audit=self.mode=='bg' and self.layer in (0,1,8,15,23,26,28,29)
-        token=self.mode in ('tg','tu','tt','tg_live','tsafe','tt75')
+        token=self.mode in ('tg','tu','tt','tg_live','tsafe','tt75','ntt','tbf')
         if token or audit:
             check=(self.calls==0 or (self.step in (6,8,12) and self.layer==0))
             t,err=true_mass(*self.qkv[:2],self.layout,check)
@@ -106,8 +109,10 @@ class Factor:
             if audit:
                 self.audit(scores,t,uniform,k)
         ranking=t if token else scores
+        if self.mode=='tbf':
+            ranking=t.bfloat16().float()
         requested=None
-        if self.mode in ('tg','replay','lg','safe','tsafe'):
+        if self.mode in ('tg','replay','lg','safe','tsafe','tbf'):
             requested=self.saved[self.calls]
         elif self.mode in ('tu','bu','lu'):
             requested=uniform
@@ -203,14 +208,14 @@ def sample(model,sc,base,sample_id,modes):
         if is_tail and (mode=='sdpa' or (work/f'{mode}-after9.pt').exists()):
             dense_tail(model,sc,x,c,n,work,mode,ref)
             continue
-        layout=native if mode=='native' else neighbor
+        layout=native if mode in ('native','ntt') else neighbor
         start=time.monotonic()
         sampler=getattr(samplers,sc['name'])(**sc['args'])
         for i,block in enumerate(model.blocks):
             block.self_attn.draft_attention2_options=dict(backend='anemoi',layer=i,
                   sparse_config=SparseConfig(sparsity_ratio=0. if mode=='full' else (.25 if mode.endswith('75') else .5)),
                   quant_config=QuantConfig(int8_ratio=.75,fp16_ratio=.25))
-        saved=torch.load(work/'quota.pt',map_location='cuda',weights_only=True) if mode in ('tg','lg','replay','safe','tsafe') else None
+        saved=torch.load(work/'quota.pt',map_location='cuda',weights_only=True) if mode in ('tg','lg','replay','safe','tsafe','tbf') else None
         a=Factor(layout,mode,saved)
         orig=sampler.sample_once
         def take(model,state,*args,**kw):
