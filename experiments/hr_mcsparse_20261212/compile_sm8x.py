@@ -22,8 +22,8 @@ from sm8x import _reuse
 def compile_one(sm,bq,warps,stages):
     sig = dict(Q='*bf16',K='*bf16',V='*bf16',Perm='*i64',Ind='*i32',R='*bf16',Y='*bf16',
                n='i32',top='i32',scale='fp32')
-    constants = dict(SQ=1536,SK=1536,SV=4608,SRH=13731*128,SRN=128,
-                     H=12,D=128,BQ=bq,BK=64,HEAD_MAJOR=True)
+    constants = dict(SQ=1536,SK=1536,SV=4608,SRH=-1,SRN=128,
+                     H=12,D=128,BQ=bq,BK=64,HEAD_MAJOR=True,ORDERED=(bq==128))
     attrs = AttrsDescriptor.from_hints({i:16 for i in (0,1,2,3,4,5,6,8)})
     source = ASTSource(_reuse,signature=sig,constants=constants,attrs=attrs)
     c = triton.compile(source,target=GPUTarget('cuda',sm,32),

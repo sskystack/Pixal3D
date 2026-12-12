@@ -18,11 +18,27 @@ else:
 
 
 @triton.jit
+def _ordered_sum(p, BQ: tl.constexpr):
+    # A 64x64 tile with 4 warps in Triton 3.2 places four warps along
+    # the key dimension. Each lane reduces 0,1,32,33 in that order, then
+    # both cross-lane and cross-warp reductions use XOR offsets 2 and 1.
+    even, odd = tl.split(tl.reshape(p, (BQ, 32, 2)))
+    a, c = tl.split(tl.permute(tl.reshape(even, (BQ, 2, 16)), (0, 2, 1)))
+    b, d = tl.split(tl.permute(tl.reshape(odd, (BQ, 2, 16)), (0, 2, 1)))
+    lanes = ((a + b) + c) + d
+    x, y = tl.split(tl.reshape(lanes, (BQ, 4, 2, 2)))
+    sums = tl.sum(x, 2) + tl.sum(y, 2)
+    u, v = tl.split(tl.reshape(sums, (BQ, 2, 2)))
+    return tl.sum(u, 1) + tl.sum(v, 1)
+
+
+@triton.jit
 def _reuse(Q, K, V, Perm, Ind, R, Y, n, top, scale,
            SQ: tl.constexpr, SK: tl.constexpr, SV: tl.constexpr,
            SRH: tl.constexpr, SRN: tl.constexpr,
            H: tl.constexpr, D: tl.constexpr,
-           BQ: tl.constexpr, BK: tl.constexpr, HEAD_MAJOR: tl.constexpr):
+           BQ: tl.constexpr, BK: tl.constexpr, HEAD_MAJOR: tl.constexpr,
+           ORDERED: tl.constexpr):
     if HEAD_MAJOR:
         h = tl.program_id(1)
         group = tl.program_id(0)
@@ -47,20 +63,24 @@ def _reuse(Q, K, V, Perm, Ind, R, Y, n, top, scale,
         m1 = tl.maximum(m,tl.max(logits,1))
         p = tl.exp2(logits - m1[:,None])
         alpha = tl.exp2(m-m1)
-        norm = norm * alpha + tl.sum(p,1)
+        if ORDERED:
+            norm = norm * alpha + _ordered_sum(p, BQ)
+        else:
+            norm = norm * alpha + tl.sum(p,1)
         v = tl.load(V + idx[:, None] * SV + (h*D + col)[None, :])
         acc = tl.dot(p.to(tl.bfloat16), v, acc * alpha[:,None])
         m = m1
     # The unfused path stores a BF16 attention result before adding the residual.
     sparse = (acc / norm[:,None]).to(tl.bfloat16)
-    delta = tl.load(R + h*SRH + row[:,None]*SRN + col[None,:],
+    rhead = n*D if SRH == -1 else SRH
+    delta = tl.load(R + h*rhead + row[:,None]*SRN + col[None,:],
                     mask=row[:,None] < n, other=0.)
     y = sparse.to(tl.float32) + delta.to(tl.float32)
     dst = orig[:,None] * (H*D) + (h*D + col)[None,:]
     tl.store(Y + dst, y.to(tl.bfloat16), mask=row[:,None] < n)
 
 
-def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major):
+def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major, ordered):
     cache = ctx._gc(layer)
     if cache.mode=='full_calibrate':
         return portable_forward(ctx, layer, q, k, v)
@@ -89,17 +109,17 @@ def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major):
     out = torch.empty(q.shape,device=q.device,dtype=q.dtype)
     grid = (triton.cdiv(n,bq),h) if head_major else (h,triton.cdiv(n,bq))
     _reuse[grid](q,k,v,perm,idx,delta,out,n,idx.size(-1),1.0/math.sqrt(d),
-                 SQ=q.stride(0),SK=k.stride(0),SV=v.stride(0),SRH=delta.stride(1),
+                 SQ=q.stride(0),SK=k.stride(0),SV=v.stride(0),SRH=-1 if delta.stride(1)==n*d else delta.stride(1),
                  SRN=delta.stride(2),H=h,D=d,BQ=bq,BK=64,HEAD_MAJOR=head_major,
-                 num_warps=warps,num_stages=stages)
+                 ORDERED=ordered,num_warps=warps,num_stages=stages)
     ctx._record_density(layer,'reuse',cache)
     return out
 
 
-def make_runner(*, bq=64, warps=4, stages=2, head_major=True):
+def make_runner(*, bq=64, warps=4, stages=2, head_major=True, ordered=False):
     cap = torch.cuda.get_device_capability()
     if cap not in ((8,0),(8,9)):
         raise ValueError(f'Unvalidated device {cap}')
     if bq not in (32,64,128) or warps not in (2,4,8) or stages not in (1,2,3,4):
         raise ValueError('Unsupported launch options')
-    return partial(_forward,bq=bq,warps=warps,stages=stages,head_major=head_major)
+    return partial(_forward,bq=bq,warps=warps,stages=stages,head_major=head_major,ordered=ordered)
