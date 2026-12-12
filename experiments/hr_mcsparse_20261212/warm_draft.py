@@ -1,8 +1,8 @@
 """Match MC's dense first step and first block in neighbor BF16 DraftAttention2.
 
-Separate control for the warm-up schedule. No residual, cached route, new
-ranking or fallback. Keep the original sparse FP16 arithmetic. Count actual
-token pairs and empty rows for the ragged 64-token block layout.
+The warm, step and layer series are dynamic without residuals. The cache
+series freezes the original routes and adds the BF16 dense-minus-sparse
+difference from step 1. Retained tiles always use the same FP16 kernel.
 """
 import argparse
 from contextlib import ExitStack
@@ -37,6 +37,13 @@ def run(model, sc, base, s, modes):
         frac=int(m[-2:])/100
         step=calls=full=0
         stats=[]
+        cached=m.startswith('cache')
+        anchor=m.startswith(('step','warm','cache'))
+        first_layer=m.startswith(('layer','warm'))
+        plans,corrections={},{}
+        key=None
+        def score(*a,**kw):
+            return None if cached and step>1 else scorer.score(*a,**kw)
         def take(*args,**kwargs):
             nonlocal step
             step+=1
@@ -44,18 +51,36 @@ def run(model, sc, base, s, modes):
             assert calls==30*(2*min(step,9)+max(0,step-9))
             return y
         def enter(qkv,*,operands=None,**kw):
-            nonlocal calls,full
+            nonlocal calls,full,key
             assert calls%30==kw['layer']
+            branch=calls//30-2*min(step-1,9)-max(0,step-10)
+            assert branch in (0,1) and (step<=9 or branch==0)
+            key=(branch,kw['layer'])
             calls+=1
-            if step==1 or kw['layer']==0:
+            if (step==1 and anchor) or (kw['layer']==0 and first_layer):
                 full+=1
                 q,k,v=operands if operands is not None else qkv.feats.unbind(1)
                 out=torch.nn.functional.scaled_dot_product_attention(
                     *[t.transpose(0,1).unsqueeze(0) for t in (q,k,v)])
-                return qkv.replace(out.squeeze(0).transpose(0,1).contiguous())
-            return draft(qkv,operands=operands,**kw)
+                dense=out.squeeze(0).transpose(0,1).contiguous()
+                if cached:
+                    assert key not in corrections and step==1
+                    sparse=draft(qkv,operands=operands,**kw)
+                    assert dense.dtype==sparse.feats.dtype==torch.bfloat16
+                    corrections[key]=dense-sparse.feats
+                return qkv.replace(dense)
+            sparse=draft(qkv,operands=operands,**kw)
+            if cached:
+                return sparse.replace(sparse.feats+corrections[key])
+            return sparse
         def route(*a,**kw):
-            plan=scorer.route(*a,**kw)
+            if cached and step>1:
+                plan=plans[key]
+            else:
+                plan=scorer.route(*a,**kw)
+                if cached:
+                    assert key not in plans
+                    plans[key]=plan
             mask,count=unpack(plan)
             pairs=(mask[0]*sizes[None,:,None]*sizes[None,None,:]).sum()
             stats.append(torch.stack([pairs,(count==0).sum(),count.sum(),
@@ -66,7 +91,7 @@ def run(model, sc, base, s, modes):
                 stack.enter_context(patch.object(block.self_attn,'draft_attention2_options',
                     dict(layer=i,backend='anemoi',sparse_config=SparseConfig(sparsity_ratio=1-frac),
                          quant_config=QuantConfig(int8_ratio=.75,fp16_ratio=.25))))
-            stack.enter_context(patch.object(executor,'sm89_h3_draft_probability',scorer.score))
+            stack.enter_context(patch.object(executor,'sm89_h3_draft_probability',score))
             stack.enter_context(patch.object(executor,'_route_sm89_probability',route))
             counts=stack.enter_context(full_precision_tiles(layout))
             stack.enter_context(patch.object(attention,'draft_attention2',enter))
@@ -77,16 +102,25 @@ def run(model, sc, base, s, modes):
             res=sampler.sample(model,x,cond=c,neg_cond=neg,verbose=False,**sc['params'])
             torch.cuda.synchronize()
             sec=time.perf_counter()-start
-        assert (step,calls,full,scorer.calls)==(12,630,79,551)
-        assert counts==[551,551] and len(stats)==551
-        total,z,blocks,bad=torch.stack(stats).sum(0).tolist()
+        nfull=60*int(anchor)+21*int(first_layer)-2*int(anchor and first_layer)
+        nsparse=630-nfull
+        ncal=60 if cached else 0
+        nexec=nsparse+ncal
+        assert (step,calls,full,scorer.calls)==(12,630,nfull,60 if cached else nsparse)
+        assert counts==[nexec,nexec] and len(stats)==nexec
+        assert len(plans)==len(corrections)==ncal
+        allstats=torch.stack(stats)
+        total,z,blocks,bad=allstats[ncal:].sum(0).tolist()
+        extra=allstats[:ncal,0].sum().item()/(n*n*12*630)
+        assert not allstats[:ncal,3].sum().item()
         assert bad==0
         h=res.samples.feats.float().cpu()
         assert torch.isfinite(h).all() and torch.equal(res.samples.coords.cpu(),coords)
-        frac_actual=total/(n*n*12*551)
+        frac_actual=total/(n*n*12*nsparse)
         info=dict(mode=m,sample=s,n=n,calls=calls,full=full,fp16_calls=counts[0],empty=z,
-                  sparse_rows=551*12*len(sizes),selected_blocks=blocks,selected_fraction=frac_actual,
-                  attention_pair_ratio=(79+551*frac_actual)/630,flow_s=sec,
+                  sparse_rows=nsparse*12*len(sizes),selected_blocks=blocks,selected_fraction=frac_actual,
+                  attention_pair_ratio=(full+nsparse*frac_actual)/630,flow_s=sec,score_calls=scorer.calls,
+                  calibration_pair_ratio=extra,calibrations=ncal,residual_entries=len(corrections),
                   mse=float((h-ref).square().mean()),rel_rmse=float((h-ref).norm()/ref.norm()))
         torch.save((coords,h),work/f'{m}.pt')
         dump(work/f'{m}.json',info)
@@ -98,7 +132,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path)
     p.add_argument('samples',nargs='+')
-    p.add_argument('--modes',nargs='+',choices=['warm15','warm50'],default=['warm50','warm15'])
+    p.add_argument('--modes',nargs='+',choices=['warm15','warm50','step50','layer50','cache15','cache50'],default=['warm50','warm15'])
     p.add_argument('--decode',action='store_true')
     a=p.parse_args()
     torch.set_float32_matmul_precision('highest')

@@ -48,17 +48,17 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 </section>
 <section hidden id="study"><h2>固定四份输入，逐项改变 HR 自注意力</h2>
 <p class="lead">各例用同一 seed 42 的噪声、相同稀疏坐标与图像条件，12 步 Euler 采样。下表按样本等权，漏底率再对三个相机等权。列名中的密度指稀疏调用的目标值。</p>
-<div class="panel"><div class="scroll" id="quality"></div><p class="note">主输出对数占比包含全注意力预热、首层与 128 对齐，不含校准时另算的注意力分数和稀疏残差。真值块打分对照使用完整 token 计算，供诊断。点到面来自每个表面 10 万点到另一份网格三角面的双向平均。</p></div>
+<div class="panel"><div class="scroll" id="quality"></div><p class="note">主输出的注意力对占比包含全注意力预热、首层与 128 对齐，不含校准时另算的注意力分数和稀疏残差。真值块打分对照使用完整 token 计算，供诊断。点到面来自每个表面 10 万点到另一份网格三角面的双向平均。</p></div>
 <div class="panel" id="impact" hidden><h2>复用后，缓存的残差有多大帮助</h2><p id="probenote"></p><div id="probe" class="scroll"></div></div>
-<div class="panel" id="latency" hidden><h2>共享 4090 的 HR 去噪实测</h2><div class="scroll" id="timing"></div><p class="note">Pixal3D 配置与作者的 Hopper 平台不同。单卡共享负载会波动。每种预热一次，轮换顺序计时 3 次，排除模型加载和解码。每次重建跨步缓存。这里只测 HR。</p></div>
+<div class="panel" id="latency" hidden><h2>共享 4090 的 HR 去噪实测</h2><div class="scroll" id="timing"></div><p class="note">Pixal3D 配置与作者的 Hopper 平台不同。单卡共享负载会波动。每种预热一次，轮换顺序计时，取各自中位数，排除模型加载和解码。每次重建跨步缓存。这里只测 HR。</p></div>
 </section>
 <footer>证据可在本地离线查看，外部资料需联网。&nbsp; <a href="https://arxiv.org/pdf/2610.06801#page=9">论文表 2</a>　<a href="https://arxiv.org/pdf/2610.06801#page=15">附录表 9</a>　<a href="https://github.com/dodododddo/mcsparse/tree/880f4859faf3621e70ec736546d9839420b76ab4">官方代码</a>　<a href="https://github.com/dodododddo/mcsparse-project-page/tree/8369e375fd94dd76901fb96fc6496d244dc6a17c/assets/meshes">公开网格</a></footer>
 <script>
 const D=/*DATA*/, PNG=/*IMAGES*/;
 const get=s=>document.querySelector(s), make=(t,v)=>{let e=document.createElement(t);e.textContent=v;return e};
 const f=(v,n=6)=>Number.isFinite(v)?v.toFixed(n):'—', pct=(v,n=4)=>Number.isFinite(v)?f(100*v,n)+'%':'—';
-const name={sdpa:'SDPA',bg:'DraftAttention2 · 50%',mc15:'MC-Sparse · 15%',mc42:'MC-Sparse · 42%',tg:'真值块打分 · 50%',nores15:'MC · 无残差',nosort15:'MC · 无查询分组',noL0:'MC · 不保护首层',refresh10:'MC · 第 10 步再校准',warm15:'Draft · 15% 同预热',warm50:'Draft · 50% 同预热',pool15:'MC · 先池化 Q',poolnr15:'MC · 池化 Q 无残差',same_mesh_seed43:'同面异种子',ours:'MC-Sparse',pisa:'PISA',solattn:'Sol-Attn'};
-const info={sdpa:'全部层使用完整注意力',bg:'邻域 64 块，BF16 池化打分',mc15:'首步校准，后续复用并加残差',mc42:'全程主输出对数约为一半',tg:'每行配额固定，按完整 token 权重选块',nores15:'保留缓存索引，去掉残差',nosort15:'按输入行序分组，取消 PDDP',noL0:'第 2 至 12 步所有层稀疏',refresh10:'锚点为第 1、10 步',warm15:'首步与首层全注意力',warm50:'首步与首层全注意力',pool15:'先取 Q 均值，保留残差',poolnr15:'先取 Q 均值，取消残差'};
+const name={step50:'Draft · 仅首步',layer50:'Draft · 仅首层',cache15:'Draft · 15% 冻结补偿',cache50:'Draft · 50% 冻结补偿',sdpa:'SDPA',bg:'DraftAttention2 · 50%',mc15:'MC-Sparse · 15%',mc42:'MC-Sparse · 42%',tg:'真值块打分 · 50%',nores15:'MC · 无残差',nosort15:'MC · 无查询分组',noL0:'MC · 不保护首层',refresh10:'MC · 第 10 步再校准',warm15:'Draft · 15% 同预热',warm50:'Draft · 50% 同预热',pool15:'MC · 先池化 Q',poolnr15:'MC · 池化 Q 无残差',same_mesh_seed43:'同面异种子',ours:'MC-Sparse',pisa:'PISA',solattn:'Sol-Attn'};
+const info={step50:'首步全注意力，后续动态 50%',layer50:'首层全注意力，其余动态 50%',cache15:'第 1 步冻结路由，后续加残差',cache50:'第 1 步冻结路由，后续加残差',sdpa:'全部层使用完整注意力',bg:'邻域分块，每块 64 个 token，BF16 打分',mc15:'首步校准，后续复用并加残差',mc42:'主输出的注意力对约占一半',tg:'每行配额固定，按完整 token 权重选块',nores15:'保留缓存索引，去掉残差',nosort15:'按输入行序分组，取消 PDDP',noL0:'第 2 至 12 步所有层稀疏',refresh10:'锚点为第 1、10 步',warm15:'首步与首层全注意力',warm50:'首步与首层全注意力',pool15:'先取 Q 均值，保留残差',poolnr15:'先取 Q 均值，取消残差'};
 const specimens={'0_img':'龟壳','1_img':'塔楼','4_img':'人物','10_img':'盔甲'},angles=[25,115,215];
 let s='1_img',angle=0,zoom=1,cx=.5,cy=.5; const left=get('#left'),right=get('#right');
 for(let select of [left,right])for(let m of Object.keys(D.methods))select.add(new Option(name[m],m));
@@ -128,7 +128,7 @@ for(let k of ['source','def','units'])get('#'+k).onchange=distance;distance();
 table('#authortable',['方法','本地 CD','点到面 × 1000','论文 CD','本地 F1@1%','点到面 F1@0.001'],
  Object.entries(D.gallery.paper_table2).map(([k,v])=>{let a=D.gallery.means[k];return [name[k],f(a.cd100k),f(a.triangle*1000,3),f(v,3),pct(a.f1_local,3),pct(a.f1_tri_001,2)]}),['MC-Sparse']);
 get('#legacy').textContent='原脚本 CD 为 '+f(D.legacy.point_to_point.cd_mean_unsquared,9)+'，同一 SDPA 网格换种子后为 '+f(D.legacy.same_reference_independent_seed.cd_mean_unsquared)+'。原网格对改用点到三角面为 '+f(D.legacy.point_to_triangles.cd_mean_unsquared)+'。';
-table('#quality',['配置','主输出对数占比','漏底率','深度偏差 > 4 格¹','原 CD','点到面','latent MSE'],
+table('#quality',['配置','主输出的注意力对占比','漏底率','深度偏差 > 4 格¹','原 CD','点到面','latent MSE'],
  Object.entries(D.methods).map(([k,v])=>[name[k],pct(v.main_pairs,2),pct(v.rate),pct(v.bad_depth,2),f(v.cd100k),f(v.triangle),f(v.mse,5)]),[name.mc15]);
 get('#quality').parentElement.append(make('p','¹ 包含所有漏底射线。对两边均命中的射线，若首个表面的深度差超过 4/1024，也记入此列。'));
 if(D.probe_means){
@@ -138,7 +138,7 @@ if(D.probe_means){
 }
 if(D.timing['0_img']){
  get('#latency').hidden=false;const z=D.timing['0_img'];
- table('#timing',['龟壳 · 13,731 tokens','第 1 轮','第 2 轮','第 3 轮','中位数','峰值显存'],
+ table('#timing',['龟壳 · 13,731 tokens',...Array.from({length:z.rounds},(_,i)=>'第 '+(i+1)+' 轮'),'中位数','峰值显存'],
   z.modes.map(m=>[name[m],...z.rows.filter(r=>!r.warmup&&r.mode===m).map(r=>f(r.hr_s,2)+' s'),f(z.medians[m].hr_s,2)+' s',f(z.medians[m].peak_bytes/1e9,2)+' GB']),[name.mc15])
 }
 </script></html>
