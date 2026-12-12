@@ -41,10 +41,28 @@ def to_bhld(t):
     return t.transpose(0,1).unsqueeze(0).contiguous()
 
 
+def portable_forward(ctx, layer, q, k, v):
+    out = ctx.forward(layer, to_bhld(q), to_bhld(k), to_bhld(v))
+    return out.squeeze(0).transpose(0, 1).contiguous()
+
+
+def runner_for(backend, options=None):
+    if backend == 'sm8x':
+        if __package__:
+            from .sm8x import make_runner
+        else:
+            from sm8x import make_runner
+        return make_runner(**(options or {}))
+    if options or backend not in ('ada', 'hopper'):
+        raise ValueError((backend, options))
+    return portable_forward
+
+
 class Controller:
-    def __init__(self, policy, backend, n):
+    def __init__(self, policy, backend, n, options=None):
         self.policy = policy
         self.backend = backend
+        self.runner = runner_for(backend, options)
         self.ctx = mc.TokenSparseContext(policy.config())
         self.n = n
         self.step = self.step_calls = self.calls = 0
@@ -66,7 +84,7 @@ class Controller:
             mode = 'full'
             # This block never participates in calibration, including on anchors.
             out = torch.nn.functional.scaled_dot_product_attention(
-                  *[a.transpose(0,1).unsqueeze(0) for a in (q,k,v)])
+                  *[a.transpose(0,1).unsqueeze(0) for a in (q,k,v)]).squeeze(0).transpose(0,1).contiguous()
         else:
             with self.ctx.cache_context(slot):
                 cache = self.ctx._gc(layer)
@@ -75,7 +93,7 @@ class Controller:
                 if mode=='reuse':
                     assert cache.has_cache and cache.has_residual == self.policy.residual
                     self.counts['corrected']+=int(cache.has_residual)
-                out = self.ctx.forward(layer, to_bhld(q), to_bhld(k), to_bhld(v))
+                out = self.runner(self.ctx, layer, q, k, v)
                 if mode=='full_calibrate':
                     gi=cache._cached_indices
                     assert gi.shape==(1,q.size(1),(self.n+127)//128,self.top)
@@ -87,7 +105,8 @@ class Controller:
         self.step_calls+=1
         self.calls+=1
         self.counts[mode]+=1
-        return qkv.replace(out.squeeze(0).transpose(0,1).contiguous())
+        assert out.shape == q.shape and out.dtype == q.dtype and out.is_contiguous()
+        return qkv.replace(out)
 
     def begin(self):
         self.step+=1
@@ -131,11 +150,11 @@ class Controller:
 
 
 @contextmanager
-def install(model, sampler, module, policy, n, backend='ada'):
+def install(model, sampler, module, policy, n, backend='ada', options=None):
     assert len(model.blocks)==30
-    ctrl = Controller(policy, backend, n)
+    ctrl = Controller(policy, backend, n, options)
     with ExitStack() as stack:
-        if backend=='ada':
+        if backend in ('ada','sm8x'):
             if __package__:
                 from . import ada
             else:
