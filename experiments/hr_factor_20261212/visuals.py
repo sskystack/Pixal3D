@@ -16,7 +16,9 @@ LABELS={'sdpa':'SDPA reference','bg':'Pooled BF16 | original global ranking',
         'full':'All blocks, FP16 kernel','lg':'Log score | original budgets','lu':'Log score | uniform budgets',
         'tg_live':'Token mass | current pooled budgets','native':'Original order | pooled BF16',
         'safe':'Same-row diagonal protection','early':'Steps 10-12 SDPA',
-        'top':'Spatial order | pooled BF16'}
+        'tsafe':'Token mass | protect diagonal at fixed quotas',
+        'tt75':'Token mass | global | 75% kept','bg75':'Pooled BF16 | global | 75% kept',
+        'self75':'Pooled BF16 | diagonal | 75% kept'}
 HOLES=Path('/data/zhouchongtian/pixal-three-diagonal-1210/holes.json')
 FOCUS=Path('/tmp/zhouchongtian-hr-x0-split-1212/results/focus.json')
 

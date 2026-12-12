@@ -16,7 +16,8 @@ from bench_fp32_draftmap import (ScoreOverride,phase_route,probabilities,score_v
 from mass import true_mass
 
 PREV=Path('/tmp/zhouchongtian-hr-x0-split-1212')
-MODES=('bg','bu','tg','tu','tt','log','self','full','replay','tg_live','lg','lu','native')
+MODES=('bg','bu','tg','tu','tt','log','self','full','replay','tg_live','lg','lu','native',
+       'safe','tsafe','tt75','bg75','self75','e_bg','e_tg','e_bu','e_tu','e_tt','e_self','e_sdpa')
 
 def dump(path,data):
     tmp=path.with_suffix('.part')
@@ -96,7 +97,7 @@ class Factor:
         uniform=(torch.arange(b,device=scores.device)<k%b).long()+k//b
         uniform=uniform.expand(scores.shape[:-1])
         audit=self.mode=='bg' and self.layer in (0,1,8,15,23,26,28,29)
-        token=self.mode in ('tg','tu','tt','tg_live')
+        token=self.mode in ('tg','tu','tt','tg_live','tsafe','tt75')
         if token or audit:
             check=(self.calls==0 or (self.step in (6,8,12) and self.layer==0))
             t,err=true_mass(*self.qkv[:2],self.layout,check)
@@ -106,16 +107,20 @@ class Factor:
                 self.audit(scores,t,uniform,k)
         ranking=t if token else scores
         requested=None
-        if self.mode in ('tg','replay','lg'):
+        if self.mode in ('tg','replay','lg','safe','tsafe'):
             requested=self.saved[self.calls]
         elif self.mode in ('tu','bu','lu'):
             requested=uniform
         elif self.mode=='tg_live':
             requested=flat(scores,k).sum(-1)
         if requested is not None:
-            selected=order_mask(ranking,requested)
+            choosing=ranking
+            if self.mode in ('safe','tsafe'):
+                choosing=ranking.clone()
+                choosing.diagonal(dim1=-2,dim2=-1).fill_(2.)
+            selected=order_mask(choosing,requested)
             ranking=ranking.masked_fill(~selected,-torch.inf)
-        elif self.mode=='self':
+        elif self.mode in ('self','self75'):
             ranking=scores.clone()
             ranking.diagonal(dim1=-2,dim2=-1).fill_(2.)
         plan=phase_route(ranking,self.scorer.router,kw)
@@ -126,7 +131,7 @@ class Factor:
         elif audit:
             mismatch=mismatch+(used!=flat(scores,k)).sum()
         diag=used.diagonal(dim1=-2,dim2=-1)
-        if self.mode=='self':
+        if self.mode in ('self','self75','safe','tsafe'):
             mismatch=mismatch+(~diag).sum()
         alive=used[0].long()
         pairs=(alive*self.counts[None,None,:]*self.counts[None,:,None]).sum()
@@ -142,6 +147,38 @@ class Factor:
             stack.enter_context(patch.object(obj,key,fn))
         self.counter=stack.enter_context(full_precision_tiles(self.layout))
 
+def dense_tail(model,sc,x,c,n,work,mode,ref):
+    # Recreate exactly the sampler's time/guidance kwargs. Resume *after* step 9.
+    from types import SimpleNamespace
+    sampler=getattr(samplers,sc['name'])(**sc['args'])
+    for block in model.blocks:
+        block.self_attn.draft_attention2_options=None
+    params=[]
+    def collect(model,state,*args,**kw):
+        params.append((args,kw))
+        return SimpleNamespace(pred_x_prev=state,pred_x_0=state)
+    with patch.object(sampler,'sample_once',collect):
+        sampler.sample(model,x,cond=c,neg_cond=n,verbose=False,**sc['params'])
+    assert len(params)==12
+    if mode=='sdpa':
+        state=x
+        start=0
+    else:
+        coords,state9=torch.load(work/f'{mode}-after9.pt',map_location='cpu',weights_only=True)
+        assert torch.equal(coords,x.coords.cpu())
+        state=x.replace(state9.cuda())
+        start=9
+    for args,kw in params[start:]:
+        state=sampler.sample_once(model,state,*args,**kw).pred_x_prev
+    h=state.feats.float().cpu()
+    assert torch.isfinite(h).all()
+    if mode=='sdpa':
+        assert torch.equal(h,ref)
+    torch.save((x.coords.cpu(),h),work/f'e_{mode}.pt')
+    data=dict(mode='e_'+mode,start=start,mse=float((h-ref).square().mean()))
+    print('TAIL',work.name,data,flush=True)
+    dump(work/f'e_{mode}.json',data)
+
 def sample(model,sc,base,sample_id,modes):
     work=base/sample_id
     work.mkdir(exist_ok=True,parents=True)
@@ -154,17 +191,22 @@ def sample(model,sc,base,sample_id,modes):
     neighbor,_=build_layout(x.coords,native)
     layout=neighbor
     print('CASE',sample_id,len(coords),len(layout.counts),layout.counts.min().item(),flush=True)
-    for mode in modes:
-        if (work/f'{mode}.json').exists():
+    for requested in modes:
+        if (work/f'{requested}.json').exists():
+            continue
+        is_tail=requested.startswith('e_')
+        mode=requested[2:] if is_tail else requested
+        if is_tail and (mode=='sdpa' or (work/f'{mode}-after9.pt').exists()):
+            dense_tail(model,sc,x,c,n,work,mode,ref)
             continue
         layout=native if mode=='native' else neighbor
         start=time.monotonic()
         sampler=getattr(samplers,sc['name'])(**sc['args'])
         for i,block in enumerate(model.blocks):
             block.self_attn.draft_attention2_options=dict(backend='anemoi',layer=i,
-                  sparse_config=SparseConfig(sparsity_ratio=0. if mode=='full' else .5),
+                  sparse_config=SparseConfig(sparsity_ratio=0. if mode=='full' else (.25 if mode.endswith('75') else .5)),
                   quant_config=QuantConfig(int8_ratio=.75,fp16_ratio=.25))
-        saved=torch.load(work/'quota.pt',map_location='cuda',weights_only=True) if mode in ('tg','lg','replay') else None
+        saved=torch.load(work/'quota.pt',map_location='cuda',weights_only=True) if mode in ('tg','lg','replay','safe','tsafe') else None
         a=Factor(layout,mode,saved)
         orig=sampler.sample_once
         def take(model,state,*args,**kw):
@@ -184,6 +226,10 @@ def sample(model,sc,base,sample_id,modes):
         assert torch.isfinite(h).all()
         stats=torch.stack(a.stats).cpu().numpy()
         assert not stats[:,0].any() and not stats[:,-1].any(),stats.max(0)
+        if is_tail:
+            assert torch.equal(h,torch.load(work/f'{mode}.pt',map_location='cpu',weights_only=True)[1])
+            dense_tail(model,sc,x,c,n,work,mode,ref)
+            continue
         if mode=='bg':
             if sample_id=='0_img':
                 assert torch.equal(h,torch.load(PREV/'ss-final.pt',weights_only=True,map_location='cpu'))
@@ -214,7 +260,7 @@ def decode(cfg,base,samples,modes):
         work=base/s
         for m in ['sdpa',*modes]:
             dest=work/f'{m}.npz'
-            if dest.exists() or m=='replay': continue
+            if dest.exists() or m in ('replay','e_sdpa'): continue
             co,h=torch.load(work/f'{m}.pt',map_location='cpu',weights_only=True)
             mesh=dec(SparseTensor(coords=co.cuda(),feats=h.cuda()*std+mean))[0]
             v,f=mesh.vertices.float().cpu().numpy(),mesh.faces.int().cpu().numpy()
