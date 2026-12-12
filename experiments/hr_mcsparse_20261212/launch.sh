@@ -13,25 +13,10 @@ upstream=${MCSPARSE_ROOT:-$here/../../upstream}
 test -f "$upstream/mcsparse/kernels/flash_mcsa/token_sparse.py"
 program=${MC_PROGRAM:-run_hr.py}
 paths="$upstream:$here/../hr_factor_20261212:$here/../hr_x0_split_20261212:$here/../hr_score_20261212:$repo:$repo/experiments/stage_speed_20261208:$repo/experiments/optimized_geometry_20261208:$here/../optimized_geometry_20261208:$rt/runtime/hr-multi-sm89-1204/anemoi-cu128:$rt/nas/extensions/MoGe"
-function select_device() {
-  local line
-  line=$(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits |
-          awk -F, -v blocked="${EXCLUDE_GPU:--1}" '$1+0!=blocked && $2+0>=18000 && $3+0<65 {print $3+0,$1+0}' | sort -n | head -1)
-  [[ -n "$line" ]] || return 1
-  export CUDA_VISIBLE_DEVICES="${line##* }"
-  sleep 2
-  nvidia-smi -i "$CUDA_VISIBLE_DEVICES" --query-gpu=memory.free,utilization.gpu --format=csv,noheader,nounits |
-       awk -F, '{exit !($1+0>=18000 && $2+0<75)}'
-}
-gpu=""
-for ((i=0; i<65; i++)); do
-  if select_device; then gpu="$CUDA_VISIBLE_DEVICES"; break; fi
-  sleep 5
-done
-test -n "$gpu" || exit 75
+# Wait outside this script if it returns EX_TEMPFAIL (75). Never use a
+# shared device, even if it has enough free memory for an inference pass.
 git -C "$repo" rev-parse HEAD
 git -C "$here" rev-parse HEAD
-nvidia-smi -i "$gpu" --query-gpu=index,memory.free,utilization.gpu --format=csv
-"$rt/pixal3d-run" env PYTHONPATH="$paths" python -u "$here/$program" "$out" "$@"
-nvidia-smi -i "$gpu" --query-gpu=index,memory.free,utilization.gpu --format=csv
+python3 "$here/idle_gpu.py" --model 4090 --exclude "${EXCLUDE_GPU:--1}" -- \
+    "$rt/pixal3d-run" env PYTHONPATH="$paths" python -u "$here/$program" "$out" "$@"
 echo GPU_DONE
