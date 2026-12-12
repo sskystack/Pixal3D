@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>环视 · Pixal3D HR 灰模</title>
+<style>
+*{box-sizing:border-box}body{--line:#d4dfdf;--dark:#14343f;--text:#4b606b;--green:#12675f;max-width:1510px;margin:auto;background:#f7f9f9;color:var(--dark);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums;padding:28px 3vw}
+h1,h2,p{margin:0}h1{font-size:clamp(22px,2vw,31px);line-height:1.45}h2{font-size:16px}
+small{display:block;font:600 11px/1.6 ui-monospace,monospace;color:var(--green);letter-spacing:.15em}
+p{color:var(--text)}.bar,.actions,nav,.angle{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.bar{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+button,select,a{font:inherit;background:white;color:inherit;text-decoration:none;padding:6px 14px;cursor:pointer;border:1px solid #b8cbcc;border-radius:8px}
+button:hover,select:hover,a:hover{border-color:var(--green)}button[aria-pressed=true],a[aria-current=page]{color:var(--green);background:#e2f4f0;border-color:var(--green)}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #099990}
+.angle{flex-wrap:nowrap;flex:1;min-width:min(95%,350px);padding-right:16px}
+input{flex:1;min-width:72px;accent-color:var(--green);cursor:pointer}output{font-size:19px;font-weight:600;width:3.3em;text-align:center}
+#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+article{background:white;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+article>div:first-child{display:flex;align-items:center;min-height:58px;padding:10px 15px;gap:8px}
+article select{width:100%;font-weight:550}article .id{color:var(--green);font-size:13px;font-weight:bold}
+.shot{position:relative;aspect-ratio:1;overflow:hidden;cursor:crosshair;touch-action:pan-y;background:rgb(243,246,249)}
+.stack{position:absolute;inset:0}img,canvas{position:absolute;display:block;width:100%;height:100%;user-select:none;pointer-events:none}
+canvas{image-rendering:pixelated}
+.stats{padding:11px 15px;display:flex;gap:12px;justify-content:space-between;color:var(--text);font-size:13px}
+.stats b{display:block;font-size:18px;color:var(--dark)}
+#note{color:var(--green);font-weight:550;margin:12px 0 3px}
+footer{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:950px){body{padding:14px}#cards{gap:8px}.stats{flex-wrap:wrap}.stats b{font-size:16px}.actions,.angle{font-size:13px}button,select,a{padding:6px 9px}article>div:first-child{padding:6px;min-height:52px}}
+@media(max-width:740px){#cards{grid-template-columns:1fr;max-width:510px;margin:14px auto}.controls{position:sticky;top:0;z-index:3;background:#f7f9f9f7;padding:7px 0;border-bottom:1px solid var(--line)}header{margin-bottom:0}nav{gap:6px}article>div:first-child{padding:8px 12px}}
+</style>
+<header class="bar"><div><small>PIXAL3D &nbsp; / &nbsp; HR 1024 &nbsp; / &nbsp; 36 VIEWS</small><h1 id="title"></h1></div><nav></nav></header>
+<div class="bar controls">
+ <div class="angle"><button id="prev" aria-label="上一视角">←</button><input type="range" min="0" max="35" step="1" aria-label="方位角"><button id="next" aria-label="下一视角">→</button><output></output></div>
+ <div class="actions"><button id="peak">原 Draft 漏底最多的视角</button><button id="hi" aria-pressed="false">标出漏底</button><button id="zoom" aria-pressed="false">放大 2.5 倍</button></div>
+</div>
+<div id="cards"></div>
+<p id="note"></p>
+<p>拖动滑块或按左右键，每次旋转 10°。点击灰模会同步放大同一位置，再点还原。红色表示参考灰模内部的射线在当前结果中穿到了背景，每个显示像素对应 2 × 2 条射线。</p>
+<footer><p>固定俯仰 13°，所有方法使用同一相机与尺度。灰模来自未补洞的 Shape Decoder，保留原始三角面。漏底率只统计距 SDPA 背景超过 5 像素的内部射线。该值不反映所有拓扑问题，遮挡可能掩盖缺面。</p></footer>
+<script>
+const D=/*DATA*/;
+const $=x=>document.querySelector(x), items=Object.keys(D.methods), slider=$('input');
+const fmt=x=>(x*100).toFixed(4)+'%', base=D.methods.bg, peak=base.reduce((best,v,i)=>v.rate>base[best].rate?i:best,0);
+const title=D.samples[D.sample]+' · 未补洞灰模环视';
+$('#title').textContent=title;document.title=title+' | Pixal3D';
+for(let [id,label] of Object.entries(D.samples)){
+ let b=document.createElement('a');b.href=id+'.html';b.textContent=label;if(id===D.sample)b.setAttribute('aria-current','page');$('nav').append(b)
+}
+const cards=[], sets=['sdpa','bg','mc15'];
+let index=peak, hi=false, zoom=false, seq=0, cx=.5, cy=.5;
+function position(){
+ for(let {stack} of cards){
+  const x=Math.min(.8,Math.max(.2,cx)),y=Math.min(.8,Math.max(.2,cy));
+  stack.style.transformOrigin='50% 50%';
+  stack.style.transform=zoom?'scale(2.5) translate('+((.5-x)*100)+'%,'+((.5-y)*100)+'%)':'none'
+ }
+ $('#zoom').setAttribute('aria-pressed',String(zoom))
+}
+for(let col=0;col<sets.length;col++){
+ let row=document.createElement('article');
+ row.innerHTML='<div><span class="id">0'+(col+1)+'</span></div><div class="shot"><div class="stack"><img draggable="false"><canvas width="420" height="420" hidden></canvas></div></div><div class="stats"></div>';
+ if(!col){let h=document.createElement('h2');h.textContent='SDPA · 参考灰模';row.firstElementChild.append(h)}
+ else{
+  let list=document.createElement('select');list.setAttribute('aria-label',col===1?'中列方法':'右列方法');
+  for(const key of items.slice(1))list.add(new Option(D.labels[key],key));
+  list.value=sets[col];list.onchange=()=>{sets[col]=list.value;show()};row.firstElementChild.append(list)
+ }
+ let pane=row.querySelector('.shot');
+ pane.onclick=e=>{let box=pane.getBoundingClientRect();cx=(e.clientX-box.left)/box.width;cy=(e.clientY-box.top)/box.height;zoom=!zoom;position()};
+ cards.push({img:row.querySelector('img'),stack:row.querySelector('.stack'),canvas:row.querySelector('canvas'),stats:row.querySelector('.stats')});
+ $('#cards').append(row)
+}
+function show(){
+ let request=++seq;
+ slider.value=index;$('output').textContent=D.angles[index]+'°';slider.setAttribute('aria-valuetext',D.angles[index]+' 度');
+ $('#hi').setAttribute('aria-pressed',String(hi));
+ cards.forEach(({img,canvas,stats},i)=>{
+  let key=sets[i],rows=D.methods[key],r=rows[index],rate=rows.reduce((q,x)=>q+x.rate,0)/rows.length;
+  img.src=r.src;img.alt=D.labels[key]+'，方位角 '+r.az+'°';
+  canvas.style.visibility='hidden';
+  if(hi && r.mask && r.missing){
+   let mask=new Image();
+   mask.onload=()=>{
+    if(request!==seq)return;
+    let c=canvas.getContext('2d',{willReadFrequently:true});
+    c.drawImage(mask,0,0);let pixels=c.getImageData(0,0,420,420),a=pixels.data;
+    for(let n=0;n<a.length;n+=4){a[n+3]=a[n]?234:0;a[n]=236;a[n+1]=40;a[n+2]=44}
+    c.putImageData(pixels,0,0);canvas.hidden=false;canvas.style.visibility='visible'
+   };mask.src=r.mask
+  }
+  stats.innerHTML=[['当前漏底率',fmt(r.rate)],['漏底射线',r.missing.toLocaleString()],['36 视角均值',fmt(rate)]].map(([k,v])=>'<div>'+k+'<b>'+v+'</b></div>').join('')
+ });
+ const n=base.filter((r,j)=>D.methods.mc15[j].rate<r.rate).length;
+ $('#note').textContent='以原 Draft 50% 为对照，MC-Sparse 15% 在 '+n+' / 36 个方位角的漏底率更低。';
+ position()
+}
+function step(dir){index=(index+dir+36)%36;show()}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+slider.oninput=()=>{index=Number(slider.value);show()};
+$('#peak').onclick=()=>{index=peak;zoom=false;show()};
+$('#hi').onclick=()=>{hi=!hi;show()};
+$('#zoom').onclick=()=>{cx=.5;cy=.5;zoom=!zoom;position()};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('select,input'))return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+ if(e.key==='Escape'){zoom=false;position()}
+});
+show()
+</script></html>
