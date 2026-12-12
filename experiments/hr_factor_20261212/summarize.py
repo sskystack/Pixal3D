@@ -9,7 +9,7 @@ CORE=('bg','bu','tg','tu','tt')
 def aggregate(folder):
     folder=Path(folder)
     summary={}
-    for p in sorted(folder.glob('*_img')):
+    for p in sorted(folder.glob('*_img'),key=lambda d:int(d.name.split('_')[0])):
         s=p.name
         if not (p/'audit.npz').is_file(): continue
         audit=np.load(p/'audit.npz')
@@ -36,6 +36,7 @@ def aggregate(folder):
             assert a['k']==k
         geo={}
         for f in sorted((folder/'show').glob(f'{s}-*.json')):
+            if f.stem.endswith('-detail'): continue
             g=json.loads(f.read_text())
             for k,item in g['methods'].items():
                 if k in geo: assert geo[k]==item

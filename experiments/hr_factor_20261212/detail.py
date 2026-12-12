@@ -76,4 +76,6 @@ if __name__=='__main__':
         for s in samples:
             if not (root/'show'/f'{s}-detail.json').exists():
                 one(root,s,engine)
+            if len(samples)>1:
+                board(root,[s])
     board(root,samples)
