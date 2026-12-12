@@ -1,0 +1,33 @@
+{
+  "angle": 215,
+  "area": 64,
+  "cx": 520.5,
+  "cy": 327.5,
+  "width": 82.0,
+  "arms": {
+    "sdpa": {
+      "near": 64,
+      "open": 0
+    },
+    "bg": {
+      "near": 0,
+      "open": 64
+    },
+    "bu": {
+      "near": 0,
+      "open": 28
+    },
+    "self": {
+      "near": 0,
+      "open": 24
+    },
+    "tg": {
+      "near": 64,
+      "open": 0
+    },
+    "tt": {
+      "near": 64,
+      "open": 0
+    }
+  }
+}
