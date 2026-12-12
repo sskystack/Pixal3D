@@ -85,20 +85,52 @@ def _reuse(Q, K, V, Perm, Ind, R, Y, n, top, scale,
     tl.store(Y + dst, y.to(tl.bfloat16), mask=row[:,None] < n)
 
 
-def _score(qp, kh, lp, tile):
+@triton.jit
+def _token_probs_loop(Q, K, LSE, Out, n, scale,
+                      SKH: tl.constexpr, SKN: tl.constexpr, D: tl.constexpr,
+                      BQ: tl.constexpr, BK: tl.constexpr, SPLITS: tl.constexpr):
+    # One CTA holds a whole query group while walking over a partition of K.
+    # No score depends on another K tile. Preserve the upstream reduction over Q.
+    group, part, h = tl.program_id(0), tl.program_id(1), tl.program_id(2)
+    m = tl.cdiv(n,BQ)
+    qid = group*BQ + tl.arange(0,BQ)
+    d = tl.arange(0,D)
+    q = tl.load(Q+(h*n+qid)[:,None]*D+d[None,:],mask=qid[:,None]<n,other=0.)
+    lse = tl.load(LSE+h*n+qid,mask=qid<n,other=1.e12)
+    count = tl.minimum(BQ,n-group*BQ)
+    tiles = tl.cdiv(n,BK)
+    # Adjacent CTAs stage the same K tile for neighboring PDDP groups.
+    for t in range(part,tiles,SPLITS):
+        kid = t*BK + tl.arange(0,BK)
+        k = tl.load(K+h*(n*D if SKH == -1 else SKH)+kid[:,None]*SKN+d[None,:],mask=kid[:,None]<n,other=0.)
+        score = tl.dot(q,tl.trans(k))*scale
+        p = tl.where(qid[:,None]<n,tl.exp(score-lse[:,None]),0.)
+        probs = tl.sum(p,axis=0)/count
+        tl.store(Out+(h*m+group)*n+kid,probs,mask=kid<n)
+
+
+def _score(qp, kh, lp, tile, parts, depth, pack):
     # The original BF16 scoring kernel accepts arbitrary BHLD strides for
     # batch one. Every output position is assigned, including partial blocks.
     from mcsparse.kernels.flash_mcsa.ops.triton.block_probs import _token_probs_kernel_bf16
     _,h,n,d = qp.shape
     m = triton.cdiv(n,128)
     out = torch.empty((1,h,m,n),device=qp.device,dtype=qp.dtype)
+    if pack:
+        kh = kh.contiguous()
+    if parts:
+        assert qp.is_contiguous() and lp.is_contiguous()
+        _token_probs_loop[(m,parts,h)](qp,kh,lp,out,n,1./math.sqrt(d),
+                    SKH=-1 if pack else kh.stride(1),SKN=kh.stride(2),D=d,
+                    BQ=128,BK=tile,SPLITS=parts,num_warps=4,num_stages=depth)
+        return out
     _token_probs_kernel_bf16[(m,triton.cdiv(n,tile),h)](
         qp,kh,lp,out,*qp.stride()[1:],*kh.stride()[1:],*lp.stride()[1:],
         *out.stride()[1:],n,n,d,m,128,tile,d,1./math.sqrt(d))
     return out
 
 
-def _calibrate(ctx, cache, q, k, v, tile):
+def _calibrate(ctx, cache, q, k, v, scoring):
     if __package__:
         from .ada import flash_lse
     else:
@@ -117,7 +149,7 @@ def _calibrate(ctx, cache, q, k, v, tile):
     perm = cache.get_or_make_perm(grouped,recompute=True,k=kh)
     qp = mc._apply_perm_bhld(grouped,perm).contiguous()
     lp = torch.gather(lse,-1,perm[None])
-    tp = _score(qp,kh,lp,tile)
+    tp = _score(qp,kh,lp,*scoring)
     ratio = ctx._be._resolve_topk(tp,cache)
     idx,lengths = mc._select_topk_tokens(tp,ratio,128,ds_k=1,orig_L_K=n,
                 selection_mode=cfg.selection_mode,topp=cfg.topp,sink_ranges=cfg.sink_ranges)
@@ -126,7 +158,7 @@ def _calibrate(ctx, cache, q, k, v, tile):
     return dense
 
 
-def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major, ordered, native, anchor, tile):
+def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major, ordered, native, anchor, scoring):
     cache = ctx._gc(layer)
     cal = cache.mode=='full_calibrate'
     if cal and not anchor:
@@ -146,7 +178,7 @@ def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major, ordered, nat
         raise ValueError('Expected BF16 [N,H,128] with packed heads')
     ctx._forward_called_this_step = True
     if cal:
-        dense = _calibrate(ctx,cache,q,k,v,tile)
+        dense = _calibrate(ctx,cache,q,k,v,scoring)
         delta = torch.empty((1,h,n,d),device=q.device,dtype=q.dtype)
     else:
         delta = cache.get_residual(q.device)
@@ -180,13 +212,13 @@ def _forward(ctx, layer, q, k, v, *, bq, warps, stages, head_major, ordered, nat
 
 
 def make_runner(*, bq=64, warps=4, stages=2, head_major=True, ordered=False, native=False,
-                anchor=False, tile=64):
+                anchor=False, tile=64, parts=0, depth=2, pack=False):
     cap = torch.cuda.get_device_capability()
     if cap not in ((8,0),(8,9)):
         raise ValueError(f'Unvalidated device {cap}')
-    if tile not in (32,64,128):
+    if tile not in (32,64) or parts not in (0,1,2,4,8,16) or depth not in (1,2,3,4):
         raise ValueError('Unsupported score tile')
     if bq not in (32,64,128) or warps not in (2,4,8) or stages not in (1,2,3,4):
         raise ValueError('Unsupported launch options')
     return partial(_forward,bq=bq,warps=warps,stages=stages,head_major=head_major,ordered=ordered,native=native,
-                   anchor=anchor,tile=tile)
+                   anchor=anchor,scoring=(tile,parts,depth,pack))

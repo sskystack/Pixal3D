@@ -37,7 +37,7 @@ def run(root, script, filename, row):
               bytes=minimum+full+n*h*8,flops=4*n*h*d*top+n*h*d,
               note='Additionally load int64 permutation and BF16 correction.'),
          dict(match='flash_fwd_kernel',bytes=4*full,flops=4*n*h*d*n),
-         dict(match='_token_probs_kernel',bytes=2*full+4*n*h+2*h*((n+127)//128)*n,
+         dict(match='_token_probs_(kernel|loop)',bytes=2*full+4*n*h+2*h*((n+127)//128)*n,
               flops=2*n*h*d*n,note='BF16 score size is a lower bound.')]
     stem = filename.name.removesuffix('.json.gz')
     base = root/stem
