@@ -41,6 +41,8 @@ def build(root):
                 if mode!="sdpa":
                     r["mask"]=data_url(path/(name+"-mask.png"))
         d["samples"]=SAMPLES
+        if (root/"compare.html").is_file():
+            d["returnLink"]="../compare.html#"+s
         d["labels"]=MODES
         output=dst/(s+".html")
         output.write_text(template.replace("/*DATA*/",json.dumps(d, ensure_ascii=False, separators=(",",":"))))

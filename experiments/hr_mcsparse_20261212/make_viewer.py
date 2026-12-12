@@ -9,6 +9,13 @@ from PIL import Image
 def build(root):
     d=json.loads((root/'summary.json').read_text())
     graphics={}
+    d['downloads']={}
+    for s in d['order']:
+        choices={'36 个角度与缺口标注':f'orbit/{s}.html',
+                 'SDPA 灰模':f'meshes/{s}-sdpa.glb',
+                 'Draft 50% 灰模':f'meshes/{s}-bg.glb',
+                 'MC 15% 灰模':f'meshes/{s}-mc15.glb'}
+        d['downloads'][s]={label:link for label,link in choices.items() if (root/link).is_file()}
     for s in d['order']:
         graphics[s]={}
         for m in ['sdpa',*d['methods']]:

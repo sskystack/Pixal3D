@@ -36,6 +36,7 @@ footer{font-size:12px;color:var(--muted);border-top:1px solid var(--line);paddin
 <div class="grid" id="cards"></div>
 <div class="note">点击任一灰模同步放大，拖动平移，再次点击还原。三列来自相同 HR 输入与相机，Shape Decoder 直接输出，未补洞、未贴材质。漏底率只统计 SDPA 内部离背景超过 5 像素的射线，无法排除遮挡或背面的缺面。</div>
 <div id="explain"></div>
+<div class="row" id="assets" aria-label="同样本的环绕视图和原始 GLB"></div>
 </section>
 <section hidden id="cd"><h2>相同网格，采样越密，最近点距离越小</h2><p class="lead">原脚本用表面点到另一组采样点的欧氏距离，两方向平均，不平方。即使模型没变，换一批点也会产生非零的距离。下面可以固定网格，只切换采样数或距离定义。</p>
 <div class="panel"><div class="row" style="margin-top:0"><label>来源<select id="source"><option value="gallery">作者展示网格 · 4 例</option><option value="pixal">Pixal3D 灰模 · 4 例</option></select></label>
@@ -61,7 +62,7 @@ const f=(v,n=6)=>Number.isFinite(v)?v.toFixed(n):'—', pct=(v,n=4)=>Number.isFi
 const name={fixed15:'Draft · 15% 仅冻结',fixed50:'Draft · 50% 仅冻结',mass15:'块权重 · 15% 冻结补偿',massnr15:'块权重 · 15% 仅冻结',equal15:'块权重 · 15% 均匀配额',step50:'Draft · 仅首步',layer50:'Draft · 仅首层',cache15:'Draft · 15% 冻结补偿',cache50:'Draft · 50% 冻结补偿',sdpa:'SDPA',bg:'DraftAttention2 · 50%',mc15:'MC-Sparse · 15%',mc42:'MC-Sparse · 42%',tg:'真值块打分 · 50%',nores15:'MC · 无残差',nosort15:'MC · 无查询分组',noL0:'MC · 不保护首层',refresh10:'MC · 第 10 步再校准',warm15:'Draft · 15% 同预热',warm50:'Draft · 50% 同预热',pool15:'MC · 先池化 Q',poolnr15:'MC · 池化 Q 无残差',same_mesh_seed43:'同面异种子',ours:'MC-Sparse',pisa:'PISA',solattn:'Sol-Attn'};
 const info={fixed15:'锚点固定原路由，不加残差',fixed50:'锚点固定原路由，不加残差',mass15:'原行配额，完整权重选块，加残差',massnr15:'原行配额，完整权重选块，无残差',equal15:'近等行配额，完整权重选块，加残差',step50:'首步全注意力，后续动态 50%',layer50:'首层全注意力，其余动态 50%',cache15:'第 1 步冻结路由，后续加残差',cache50:'第 1 步冻结路由，后续加残差',sdpa:'全部层使用完整注意力',bg:'邻域分块，每块 64 个 token，BF16 打分',mc15:'首步校准，后续复用并加残差',mc42:'主输出的注意力对约占一半',tg:'每行配额固定，按完整 token 权重选块',nores15:'保留缓存索引，去掉残差',nosort15:'按输入行序分组，取消 PDDP',noL0:'第 2 至 12 步所有层稀疏',refresh10:'锚点为第 1、10 步',warm15:'首步与首层全注意力',warm50:'首步与首层全注意力',pool15:'先取 Q 均值，保留残差',poolnr15:'先取 Q 均值，取消残差'};
 const specimens={'0_img':'龟壳','1_img':'塔楼','4_img':'人物','10_img':'盔甲'},angles=[25,115,215];
-let s='1_img',angle=0,zoom=1,cx=.5,cy=.5; const left=get('#left'),right=get('#right');
+let s=D.order.includes(location.hash.slice(1))?location.hash.slice(1):'1_img',angle=0,zoom=1,cx=.5,cy=.5; const left=get('#left'),right=get('#right');
 for(let select of [left,right])for(let m of Object.keys(D.methods))select.add(new Option(name[m],m));
 left.value='bg';right.value='mc15';
 function buttons(parent,items,chosen,fn){
@@ -88,6 +89,12 @@ function paint(){
 }
 function render(){
  const cards=get('#cards');cards.replaceChildren();
+ const assets=get('#assets');assets.replaceChildren();
+ for(const [title,path] of Object.entries(D.downloads[s])){
+  let link=make('a',title);link.href=path;
+  if(path.endsWith('.glb'))link.download=path.split('/').pop();
+  assets.append(link)
+ }
  for(let m of ['sdpa',left.value,right.value]){
   const r=D.images[s].views[m],v=D.images[s].metrics[m];
   let article=make('article',''),head=make('div','');head.className='head';head.append(make('h3',name[m]),make('div',info[m]));

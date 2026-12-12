@@ -47,6 +47,9 @@ $('#title').textContent=title;document.title=title+' | Pixal3D';
 for(let [id,label] of Object.entries(D.samples)){
  let b=document.createElement('a');b.href=id+'.html';b.textContent=label;if(id===D.sample)b.setAttribute('aria-current','page');$('nav').append(b)
 }
+if(D.returnLink){
+ let back=document.createElement('a');back.href=D.returnLink;back.textContent='三视图与 CD';$('nav').append(back)
+}
 const cards=[], sets=['sdpa','bg','mc15'];
 let index=peak, hi=false, zoom=false, seq=0, cx=.5, cy=.5;
 function position(){
