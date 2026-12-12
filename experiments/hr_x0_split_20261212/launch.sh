@@ -30,7 +30,9 @@ git -C "$repo" rev-parse HEAD
 git -C "$here" rev-parse HEAD
 nvidia-smi -i "$gpu" --query-gpu=index,memory.free,utilization.gpu --format=csv
 script=trace_x0.py
+extra=()
 if [[ ${1:-main} == tail ]]; then script=tail_replay.py; fi
-"$rt/pixal3d-run" env PYTHONPATH="$paths" python -u "$here/$script" "$out"
+if [[ ${1:-main} == singles ]]; then script=tail_replay.py; extra=(--singles); fi
+"$rt/pixal3d-run" env PYTHONPATH="$paths" python -u "$here/$script" "$out" "${extra[@]}"
 nvidia-smi -i "$gpu" --query-gpu=index,memory.free,utilization.gpu --format=csv
 echo GPU_DONE

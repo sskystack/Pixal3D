@@ -15,9 +15,10 @@ from trace_x0 import (MODEL, WORK, Observe, QuantConfig, SparseConfig, SparseTen
 # First character: history up to step 9. Others: predictors at steps 10, 11, 12.
 # h=fresh same-budget self-block swaps in L0/H5, s=unprotected sparse, d=SDPA.
 ARMS=('sssh','shsh','sshh','shhh','sdsh','ssdh','sddh','dssh','dddh')
+SINGLES=tuple(f'only{i:02}' for i in range(1,10))
 
 @torch.inference_mode()
-def replay(root,cfg):
+def replay(root,cfg,singles=False):
     sc=cfg['shape_slat_sampler']
     sampler=getattr(samplers,sc['name'])(**sc['args'])
     model=models.from_pretrained(str(MODEL/cfg['models']['shape_slat_flow_model_1024'])).eval().cuda()
@@ -40,10 +41,19 @@ def replay(root,cfg):
     details={}
     with ExitStack() as stack:
         obs.attach(model,c,n,stack)
-        for name in ARMS:
+        for name in (SINGLES if singles else ARMS):
             before=len(obs.diags)
-            state=noise.replace(old[name[0]*2]['state'][9].cuda())
-            for k,policy in enumerate(name[1:],10):
+            if singles:
+                start=int(name[-2:])
+                source='ss'
+                policies='d'+'s'*(11-start)+'h'
+            else:
+                start=10
+                source=name[0]*2
+                policies=name[1:]
+            assert start+len(policies)==13
+            state=noise.replace(old[source]['state'][start-1].cuda())
+            for k,policy in enumerate(policies,start):
                 obs.step=k
                 obs.mode='sh' if policy=='h' else 'ds'
                 for i,b in enumerate(model.blocks):
@@ -53,6 +63,8 @@ def replay(root,cfg):
                 args,kw=params[k-1]
                 out=sampler.sample_once(model,state,*args,**kw)
                 state=out.pred_x_prev
+                if singles and start==k==1:
+                    assert torch.equal(state.feats.cpu(),old['dd']['state'][1])
                 if name in ('sssh','dddh') and k<12:
                     assert torch.equal(state.feats.cpu(),old[name[0]*2]['state'][k])
             feat=out.pred_x_0.feats.float().cpu()
@@ -63,15 +75,16 @@ def replay(root,cfg):
             details[name]=dict(mse_to_dd=float((feat-old['dd']['x0'][-1]).square().mean()),
                   swaps={rec['step']:rec['swaps'] for rec in obs.diags[before:] if rec['mode']=='sh'})
             print('REPLAY',name,details[name],flush=True)
-    dump(root/'results/tail_inputs.json',dict(controls_match=True,arms=details,fp16_only=obs.count[0]))
+    record='single_inputs.json' if singles else 'tail_inputs.json'
+    dump(root/'results'/record,dict(controls_match=True,arms=details,fp16_only=obs.count[0]))
 
 @torch.inference_mode()
-def decode(root,cfg):
+def decode(root,cfg,singles=False):
     decoder=models.from_pretrained(str(MODEL/cfg['models']['shape_slat_decoder'])).eval().cuda()
     decoder.low_vram=True
     decoder.set_resolution(1024)
     std,mean=[torch.tensor(cfg['shape_slat_normalization'][k],device='cuda') for k in ('std','mean')]
-    for name in ARMS[1:-1]:
+    for name in (SINGLES if singles else ARMS[1:-1]):
         final=root/f'{name}-12.npz'
         if final.is_file():
             continue
@@ -88,11 +101,14 @@ def decode(root,cfg):
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path)
-    root=p.parse_args().root
+    p.add_argument('--singles',action='store_true')
+    args=p.parse_args()
+    root=args.root
     torch.set_float32_matmul_precision('highest')
     cfg=json.loads((MODEL/'pipeline.json').read_text())['args']
-    if not (root/'results/tail_inputs.json').exists():
-        replay(root,cfg)
+    record='single_inputs.json' if args.singles else 'tail_inputs.json'
+    if not (root/'results'/record).exists():
+        replay(root,cfg,args.singles)
     gc.collect()
     torch.cuda.empty_cache()
-    decode(root,cfg)
+    decode(root,cfg,args.singles)
