@@ -185,7 +185,11 @@ def sample(model,sc,base,sample_id,modes):
     x,c,n=stage_input(model,'hr',WORK/'results'/sample_id/'sdpa',WORK/'sparse-fixed-fixtures'/sample_id)
     coords,ref=load_ref(sample_id,'sdpa')
     assert torch.equal(x.coords.cpu(),coords)
-    torch.save((coords,ref),work/'sdpa.pt')
+    if not (work/'sdpa.pt').exists():
+        torch.save((coords,ref),work/'sdpa.pt')
+    else:
+        old=torch.load(work/'sdpa.pt',map_location='cpu',weights_only=True)
+        assert torch.equal(coords,old[0]) and torch.equal(ref,old[1])
     native=executor.materialize_ragged_2d_layout(x.coords.device,frames=1,height=1,width=len(coords),
                                                  logical_block=64,enable_anchors=False)
     neighbor,_=build_layout(x.coords,native)
@@ -258,7 +262,8 @@ def decode(cfg,base,samples,modes):
     std,mean=[torch.tensor(cfg['shape_slat_normalization'][name],device='cuda') for name in ('std','mean')]
     for s in samples:
         work=base/s
-        for m in ['sdpa',*modes]:
+        targets=modes if all(m.startswith('e_') for m in modes) else ['sdpa',*modes]
+        for m in targets:
             dest=work/f'{m}.npz'
             if dest.exists() or m in ('replay','e_sdpa'): continue
             co,h=torch.load(work/f'{m}.pt',map_location='cpu',weights_only=True)

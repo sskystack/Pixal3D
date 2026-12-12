@@ -6,7 +6,7 @@ from pathlib import Path
 
 PAGE="""<!DOCTYPE html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HR 灰模对照 · 打分与路由</title><style>
+<title>HR 灰模对照 · 打分与路由</title><link rel="icon" href="data:,"><style>
 :root{font-family:system-ui,-apple-system,"PingFang SC",sans-serif;color:#142d41;background:#f6f8fb}
 body{margin:0 auto;max-width:1450px;padding:24px 3.2vw 48px}h1{margin:6px 0 10px;font-size:clamp(23px,2.3vw,34px);letter-spacing:-.02em}p{font-size:14px;line-height:1.7;margin:8px 0;color:#425c70}
 small{color:#146a68;font-weight:650;letter-spacing:.08em}nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #d6e2eb;margin-top:18px;padding:14px 0}
@@ -37,10 +37,10 @@ summary{cursor:pointer;font-weight:600}.detail{width:100%;margin-top:12px;border
 const data=DATA, pics=PICS, crops=CROPS;
 const modes={
  sdpa:['SDPA','全量参考'],bg:['原配置','BF16 池化 · 头内全局排序'],bu:['只改配额','BF16 池化 · 行间均分'],
- tg:['原配额换打分','真实 token 质量 · 原轨迹行配额'],tu:['均分配额换打分','真实 token 质量 · 行间均分'],tt:['全局排序换打分','真实 token 质量 · 头内全局排序'],
+ tg:['原配额换打分','逐 token 注意力权重求和 · 原行配额'],tu:['均分配额换打分','逐 token 注意力权重求和 · 行间均分'],tt:['全局排序换打分','逐 token 注意力权重求和 · 头内全局排序'],
  self:['优先保自块','BF16 池化 · 自块优先再全局排序'],log:['对数域打分','BF16 池化 logits · 对数域排序'],full:['所有块都保留','原稀疏算子 · FP16 全算'],
  lg:['原配额对数域','对数域排序 · 原轨迹行配额'],safe:['同行保自块','BF16 池化 · 原轨迹行配额'],tsafe:['真值同行保自块','真实 token 质量 · 原轨迹行配额'],
- native:['原始序列分块','按行序连续分块 · BF16 池化'],tt75:['真值保留 75%','真实 token 质量 · 全局排序'],bg75:['池化保留 75%','BF16 池化 · 全局排序']};
+ native:['原始序列分块','按行序连续分块 · BF16 池化'],tt75:['真值保留 75%','逐 token 注意力权重求和 · 全局排序'],bg75:['池化保留 75%','BF16 池化 · 全局排序']};
 for(const k of ['bg','bu','tg','tu'])modes['e_'+k]=['前九步 · '+modes[k][0],'最后三步均改用 SDPA'];
 const presets=[
 ['固定原配额','bg','tg','每一行保留块数不变，观察排序的作用。'],
@@ -113,7 +113,9 @@ def build(root):
         path=root/'show'/f'{s}-detail.png'
         if path.exists():
             crops[s]=uri(path)
-    html=PAGE.replace('DATA',json.dumps(j)).replace('CROPS',json.dumps(crops)).replace('PICS',json.dumps(pics))
+    html=PAGE.replace('DATA',json.dumps(j),1).replace('PICS',json.dumps(pics),1)
+    marker='crops=CROPS;'
+    html=html.replace(marker,'crops='+json.dumps(crops)+';',1)
     (root/'compare.html').write_text(html)
 
 if __name__=='__main__':
