@@ -18,7 +18,7 @@ from mass import true_mass
 PREV=Path('/tmp/zhouchongtian-hr-x0-split-1212')
 MODES=('bg','bu','tg','tu','tt','log','self','full','replay','tg_live','lg','lu','native',
        'safe','tsafe','tt75','bg75','self75','e_bg','e_tg','e_bu','e_tu','e_tt','e_self','e_sdpa',
-       'ntt','tbf','flog')
+       'ntt','tbf','flog','nmin')
 
 def dump(path,data):
     tmp=path.with_suffix('.part')
@@ -56,6 +56,7 @@ class Factor:
         self.qkv=None
         self.step=0
         self.audits=[]
+        self.floor=[]
         self.iq=torch.randperm(len(layout.inverse),generator=torch.Generator().manual_seed(1212))[:64].cuda()
         self.blocks=layout.inverse.long()//64
         self.counts=layout.counts.long()
@@ -128,11 +129,28 @@ class Factor:
         elif self.mode in ('self','self75'):
             ranking=scores.clone()
             ranking.diagonal(dim1=-2,dim2=-1).fill_(2.)
+        elif self.mode=='nmin' and self.calls==570:
+            before=flat(scores,k)
+            empty=~before.any(-1)
+            assert int(empty.sum())==15 and self.step==11 and self.layer==0
+            best=scores.argmax(-1,keepdim=True)
+            # Prioritize each row's winner. With a stable sort the original
+            # winners stay in, and the lowest surplus slots fund the 15 additions.
+            protected=scores.clone().scatter_(-1,best,2.)
+            selected=flat(protected,k)
+            added=selected&~before
+            assert torch.equal(added.sum(-1),empty.long())
+            assert int((before&~selected).sum())==15
+            assert selected.any(-1).all()
+            ranking=scores.masked_fill(~selected,-torch.inf)
+            self.floor=dict(added=added.nonzero().tolist(),removed=(before&~selected).nonzero().tolist())
         plan=phase_route(ranking,self.scorer.router,kw)
         used,count=unpack(plan)
         mismatch=(used.sum(-1)!=count).sum()+(count.sum(-1)!=k).sum()
         if requested is not None:
             mismatch=mismatch+(count!=requested).sum()+(used!=selected).sum()
+        elif self.mode=='nmin' and self.calls==570:
+            mismatch=mismatch+(used!=selected).sum()
         elif audit:
             mismatch=mismatch+(used!=flat(scores,k)).sum()
         diag=used.diagonal(dim1=-2,dim2=-1)
@@ -208,7 +226,7 @@ def sample(model,sc,base,sample_id,modes):
         if is_tail and (mode=='sdpa' or (work/f'{mode}-after9.pt').exists()):
             dense_tail(model,sc,x,c,n,work,mode,ref)
             continue
-        layout=native if mode in ('native','ntt') else neighbor
+        layout=native if mode in ('native','ntt','nmin') else neighbor
         start=time.monotonic()
         sampler=getattr(samplers,sc['name'])(**sc['args'])
         for i,block in enumerate(model.blocks):
@@ -221,6 +239,9 @@ def sample(model,sc,base,sample_id,modes):
         def take(model,state,*args,**kw):
             a.step+=1
             o=orig(model,state,*args,**kw)
+            if mode=='nmin' and a.step==9:
+                prev=torch.load(work/'native-after9.pt',map_location='cpu',weights_only=True)
+                assert torch.equal(o.pred_x_prev.feats.cpu(),prev[1])
             if a.step==9:
                 torch.save((x.coords.cpu(),o.pred_x_prev.feats.cpu()),work/f'{mode}-after9.pt')
             if a.step in (1,6,9,12):
@@ -255,6 +276,11 @@ def sample(model,sc,base,sample_id,modes):
             missed_self=int(stats[:,2].sum()),last_h5=int(stats[600,3]),
             mean_token_fraction=float(stats[:,4].mean()/(12*len(coords)**2)),
             mse=float((h-ref).square().mean()),checks=a.checks)
+        if mode=='nmin':
+            pre=np.load(work/'native-stats.npz')['counts']
+            assert np.array_equal(stats[:570],pre[:570]) and a.floor
+            assert int(stats[570,1])==0
+            info['floor']=a.floor
         torch.save((coords,h),work/f'{mode}.pt')
         np.savez_compressed(work/f'{mode}-stats.npz',counts=stats)
         dump(work/f'{mode}.json',info)

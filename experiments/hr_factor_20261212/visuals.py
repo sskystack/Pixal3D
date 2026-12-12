@@ -18,7 +18,7 @@ LABELS={'sdpa':'SDPA reference','bg':'Pooled BF16 | original global ranking',
         'safe':'Same-row diagonal protection','early':'Steps 10-12 SDPA',
         'tsafe':'Token mass | protect diagonal at fixed quotas',
         'ntt':'Original order | token mass | global','tbf':'Token mass cast to BF16 | frozen quotas',
-        'flog':'FP32 logits | pooled log score | global',
+        'flog':'FP32 logits | pooled log score | global','nmin':'Original order | fill 15 empty rows at step 11',
         'tt75':'Token mass | global | 75% kept','bg75':'Pooled BF16 | global | 75% kept',
         'self75':'Pooled BF16 | diagonal | 75% kept'}
 HOLES=Path('/data/zhouchongtian/pixal-three-diagonal-1210/holes.json')

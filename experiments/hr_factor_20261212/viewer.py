@@ -36,6 +36,7 @@ summary{cursor:pointer;font-weight:600}.detail{width:100%;margin-top:12px;border
 <script>
 const data=DATA, pics=PICS, crops=CROPS;
 const modes={
+ nmin:['补 15 个空行','原始行序 · 第 11 步第 0 层 · 总预算不变'],
  ntt:['原始序列换打分','原行序 · 逐 token 权重求和 · 全局排序'],tbf:['真值转 BF16','真值分数转 BF16 · 原行配额'],flog:['池化后 FP32','FP32 计算池化 logits · 对数域全局排序'],
  sdpa:['SDPA','全量参考'],bg:['原配置','BF16 池化 · 头内全局排序'],bu:['只改配额','BF16 池化 · 行间均分'],
  tg:['原配额换打分','逐 token 注意力权重求和 · 原行配额'],tu:['均分配额换打分','逐 token 注意力权重求和 · 行间均分'],tt:['全局排序换打分','逐 token 注意力权重求和 · 头内全局排序'],
