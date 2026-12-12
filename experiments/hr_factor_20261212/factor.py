@@ -16,7 +16,7 @@ from bench_fp32_draftmap import (ScoreOverride,phase_route,probabilities,score_v
 from mass import true_mass
 
 PREV=Path('/tmp/zhouchongtian-hr-x0-split-1212')
-MODES=('bg','bu','tg','tu','tt','log','self','full','replay','tg_live','lg','lu')
+MODES=('bg','bu','tg','tu','tt','log','self','full','replay','tg_live','lg','lu','native')
 
 def dump(path,data):
     tmp=path.with_suffix('.part')
@@ -151,11 +151,13 @@ def sample(model,sc,base,sample_id,modes):
     torch.save((coords,ref),work/'sdpa.pt')
     native=executor.materialize_ragged_2d_layout(x.coords.device,frames=1,height=1,width=len(coords),
                                                  logical_block=64,enable_anchors=False)
-    layout,_=build_layout(x.coords,native)
+    neighbor,_=build_layout(x.coords,native)
+    layout=neighbor
     print('CASE',sample_id,len(coords),len(layout.counts),layout.counts.min().item(),flush=True)
     for mode in modes:
         if (work/f'{mode}.json').exists():
             continue
+        layout=native if mode=='native' else neighbor
         start=time.monotonic()
         sampler=getattr(samplers,sc['name'])(**sc['args'])
         for i,block in enumerate(model.blocks):
@@ -168,6 +170,8 @@ def sample(model,sc,base,sample_id,modes):
         def take(model,state,*args,**kw):
             a.step+=1
             o=orig(model,state,*args,**kw)
+            if a.step==9:
+                torch.save((x.coords.cpu(),o.pred_x_prev.feats.cpu()),work/f'{mode}-after9.pt')
             if a.step in (1,6,9,12):
                 print('STEP',sample_id,mode,a.step,round(time.monotonic()-start,2),flush=True)
             return o

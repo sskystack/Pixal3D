@@ -13,7 +13,7 @@ paths="$here/../hr_x0_split_20261212:$here/../hr_score_20261212:$repo:$repo/expe
 function select_device() {
   local line
   line=$(nvidia-smi --query-gpu=index,memory.free,utilization.gpu --format=csv,noheader,nounits |
-          awk -F, '$2+0>=18000 && $3+0<65 {print $3+0,$1+0}' | sort -n | head -1)
+          awk -F, -v blocked="${EXCLUDE_GPU:--1}" '$1+0!=blocked && $2+0>=18000 && $3+0<65 {print $3+0,$1+0}' | sort -n | head -1)
   [[ -n "$line" ]] || return 1
   export CUDA_VISIBLE_DEVICES="${line##* }"
   sleep 2
