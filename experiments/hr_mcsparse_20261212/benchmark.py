@@ -40,6 +40,17 @@ def trial(mode, model, sc, x, c, n, work):
             ctrl=stack.enter_context(install(model,sampler,attention,POLICIES[mode],x.feats.size(0)))
         else:
             assert all(b.self_attn.draft_attention2_options is None for b in model.blocks)
+        events=[]
+        original=sampler.sample_once
+        def measured(*a,**kw):
+            start_ev=torch.cuda.Event(enable_timing=True)
+            end_ev=torch.cuda.Event(enable_timing=True)
+            start_ev.record()
+            out=original(*a,**kw)
+            end_ev.record()
+            events.append((start_ev,end_ev))
+            return out
+        stack.enter_context(patch.object(sampler,'sample_once',measured))
         torch.cuda.synchronize()
         setup=time.perf_counter()-start
         tt=time.perf_counter()
@@ -57,7 +68,10 @@ def trial(mode, model, sc, x, c, n, work):
     # Never silently benchmark another path.
     err=float((y-h).square().mean())
     assert err==0, (mode,err)
-    return dict(mode=mode,setup_s=setup,hr_s=wall,total_s=wall+setup,peak_bytes=peak,replay_mse=err)
+    step_ms=[a.elapsed_time(b) for a,b in events]
+    assert len(step_ms)==12 and min(step_ms)>0
+    return dict(mode=mode,setup_s=setup,hr_s=wall,total_s=wall+setup,peak_bytes=peak,replay_mse=err,
+                step_ms=step_ms,first_s=step_ms[0]/1000,reuse_phase_s=sum(step_ms[1:])/1000)
 
 
 @torch.inference_mode()
@@ -86,7 +100,7 @@ def main():
             print('TRIAL',r,m,round(row['hr_s'],3),round(row['total_s'],3),row['replay_mse'],flush=True)
             dump(work/'timing-partial.json',result)
     result['medians']={m:{k:statistics.median(z[k] for z in rows if z['mode']==m and not z['warmup'])
-                          for k in ('hr_s','total_s','peak_bytes')} for m in args.modes}
+                          for k in ('hr_s','total_s','peak_bytes','first_s','reuse_phase_s')} for m in args.modes}
     dump(work/'timing.json',result)
     print('MEDIAN',result['medians'],flush=True)
 
