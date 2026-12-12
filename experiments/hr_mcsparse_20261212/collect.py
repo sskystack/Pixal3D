@@ -9,7 +9,7 @@ SAMPLES=['0_img','1_img','4_img','10_img']
 CASES=['1','2','3','5']
 SELF='same_mesh_seed43'
 MODES=['bg','mc15','tg','nores15','nosort15','noL0','mc42','refresh10','warm50','warm15','pool15','poolnr15',
-       'step50','layer50','cache15','cache50']
+       'step50','layer50','cache15','cache50','fixed15','fixed50','mass15','massnr15','equal15']
 PAPER={'ours':.177,'pisa':.976,'solattn':1.901}
 
 
@@ -88,7 +88,7 @@ def generate(root, partial):
         work=root/s
         views={}
         center=extent=None
-        for key in ['main','ablation','budget','warm','score','split','frozen']:
+        for key in ['main','ablation','budget','warm','score','split','frozen','bridge','anchor']:
             f=root/'show'/f'{s}-{key}.json'
             if not f.exists() and partial:
                 continue
@@ -102,7 +102,7 @@ def generate(root, partial):
                 views[m]=v
         metrics={}
         ref=None
-        for folder in ['refs','pixal','metrics-ctrl','metrics-warm','metrics-score','metrics-split']:
+        for folder in ['refs','pixal','metrics-ctrl','metrics-warm','metrics-score','metrics-split','metrics-bridge']:
             fp=root/folder/(s+'.json')
             if not fp.exists() and partial:
                 continue
@@ -116,6 +116,19 @@ def generate(root, partial):
                 r=metric(y)
                 assert m not in metrics or metrics[m]==r
                 metrics[m]=r
+        if not partial or (work/'equal15.json').exists():
+            arms={m:read(work/(m+'.json')) for m in ('cache15-replay','cache50-replay',
+                        'fixed15','fixed50','mass15','massnr15','equal15')}
+            assert len({a['dense_sha256'] for a in arms.values()})==1
+            for pct in ('15','50'):
+                cached=arms['cache'+pct+'-replay']
+                assert cached['replay_mse']==0 and cached['mask_sha256']==arms['fixed'+pct]['mask_sha256']
+                assert cached['mse']==read(work/('cache'+pct+'.json'))['mse']
+            assert len({a['quota_sha256'] for k,a in arms.items() if '15' in k})==1
+            assert arms['mass15']['mask_sha256']==arms['massnr15']['mask_sha256']
+            assert arms['equal15']['empty']==0
+            out.setdefault('anchor_checks',{})[s]={k:{f:a[f] for f in
+                   ('dense_sha256','mask_sha256','quota_sha256','uses_correction','empty')} for k,a in arms.items()}
         assert read(work/'dense.json')['mse']==0 and views['sdpa']['total']==0
         out['images'][s]=dict(sdpa_sha256=ref,views=views,metrics=metrics,center=center,extent=extent)
         complete.intersection_update(set(metrics)&set(views))
@@ -134,6 +147,10 @@ def generate(root, partial):
             if m.startswith('cache'):
                 assert v['calibrations']==v['residual_entries']==v['score_calls']==60
                 assert v['calls']==v['fp16_calls']==630
+            if m.startswith(('fixed','mass','equal')):
+                assert v['calibrations']==v['score_calls']==60 and v['calls']==v['fp16_calls']==630
+                assert v['residual_entries']==(60 if v['uses_correction'] else 0)
+                qk+=v.get('extra_score_calls',0)/630
             if 'counts' in v:
                 assert v['calls']==630 and v['fallbacks']==0
                 assert v['counts']['full']+v['counts']['full_calibrate']+v['counts']['reuse']==630
@@ -147,6 +164,8 @@ def generate(root, partial):
                 empty=v.get('empty'),rate=g['rate'],missing=g['total'],restored=g['base_recovered'],
                 still_missing=g['still_missing'],elsewhere=g['elsewhere'],bad_depth=g['bad_depth'],
                 worst_cluster=max(g['max_connected']),**metrics[m])
+            if 'anchor_summary' in v:
+                r.update(v['anchor_summary'])
             if m in ('pool15','poolnr15'):
                 r.update(v['calibration'])
                 assert read(work/'pool15.json')['masks_sha256']==read(work/'poolnr15.json')['masks_sha256']

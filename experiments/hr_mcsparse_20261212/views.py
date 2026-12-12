@@ -7,6 +7,9 @@ import visuals
 import detail
 
 NAMES = {
+    'fixed15':'Draft 15% | frozen without residual','fixed50':'Draft 50% | frozen without residual',
+    'massnr15':'Block mass 15% | no residual','mass15':'Block mass 15% | residual',
+    'equal15':'Block mass 15% | balanced quotas, residual',
     'layer50':'Draft 50% | full layer 0 only','step50':'Draft 50% | full step 1 only',
     'cache15':'Draft 15% | frozen routes and residual','cache50':'Draft 50% | frozen routes and residual',
     'bg':'DraftAttention2 | BF16 pooled scores | 50%',
@@ -26,7 +29,8 @@ NAMES = {
     'refresh3x':'MC-Sparse | 15% | anchors 1, 6, 10',
     'noL0':'MC-Sparse | 15% | all layers sparse on reuse',
 }
-SHORT = {'layer50':'Layer 0 only','step50':'Step 1 only','cache15':'Cached Draft 15%','cache50':'Cached Draft 50%',
+SHORT = {'fixed15':'Frozen 15% only','fixed50':'Frozen 50% only','massnr15':'Mass, no residual',
+         'mass15':'Mass + residual','equal15':'Balanced mass','layer50':'Layer 0 only','step50':'Step 1 only','cache15':'Cached Draft 15%','cache50':'Cached Draft 50%',
          'sdpa':'SDPA','bg':'Draft 50%','tg':'True mass 50%', 'mc15':'MC 15%', 'mc25':'MC 25%',
          'warm15':'Draft 15% warm','warm50':'Draft 50% warm',
          'pool15':'Mean Q + residual','poolnr15':'Mean Q only',
