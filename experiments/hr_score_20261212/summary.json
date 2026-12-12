@@ -1,0 +1,491 @@
+{
+  "images": [
+    "0_img",
+    "1_img",
+    "4_img",
+    "10_img"
+  ],
+  "denominators": "Gap fraction and relative L2 are equally weighted by image. Pixel, block and query counts are sums. Near, far, open partition base gaps. Appeared counts gaps outside the base gap rays.",
+  "reference_queries": 55413,
+  "reference_blocks": 868,
+  "aggregate": {
+    "sdpa": {
+      "interior_gap_fraction": 0.0,
+      "near": 36927,
+      "far": 0,
+      "open": 0,
+      "appeared": 0,
+      "total_open": 0
+    },
+    "base": {
+      "interior_gap_fraction": 0.01876837341450984,
+      "near": 0,
+      "far": 0,
+      "open": 36927,
+      "appeared": 0,
+      "total_open": 36927,
+      "missed_blocks": 358,
+      "missed_queries": 22801,
+      "head_relative_l2": 0.7431075274944305,
+      "latent_relative_l2": 0.5564158260822296
+    },
+    "reverse": {
+      "interior_gap_fraction": 0.011349389067856139,
+      "near": 13916,
+      "far": 11294,
+      "open": 11717,
+      "appeared": 10547,
+      "total_open": 22264,
+      "missed_blocks": 325,
+      "missed_queries": 20800,
+      "head_relative_l2": 0.6967905908823013,
+      "latent_relative_l2": 0.5467458218336105
+    },
+    "log": {
+      "interior_gap_fraction": 0.004955508357796501,
+      "near": 19397,
+      "far": 10625,
+      "open": 6905,
+      "appeared": 2897,
+      "total_open": 9802,
+      "missed_blocks": 54,
+      "missed_queries": 3448,
+      "head_relative_l2": 0.23529492691159248,
+      "latent_relative_l2": 0.5365696996450424
+    },
+    "diag": {
+      "interior_gap_fraction": 0.00423806013121121,
+      "near": 20397,
+      "far": 10314,
+      "open": 6216,
+      "appeared": 2181,
+      "total_open": 8397,
+      "missed_blocks": 0,
+      "missed_queries": 0,
+      "head_relative_l2": 0.018361247843131423,
+      "latent_relative_l2": 0.5334586203098297
+    },
+    "fp32": {
+      "interior_gap_fraction": 0.018697829776886502,
+      "near": 1416,
+      "far": 1699,
+      "open": 33812,
+      "appeared": 2974,
+      "total_open": 36786,
+      "missed_blocks": 358,
+      "missed_queries": 22801,
+      "head_relative_l2": 0.7430073469877243,
+      "latent_relative_l2": 0.5563438087701797
+    },
+    "oracle": {
+      "interior_gap_fraction": 0.004230644057820735,
+      "near": 20422,
+      "far": 10320,
+      "open": 6185,
+      "appeared": 2193,
+      "total_open": 8378,
+      "missed_blocks": 0,
+      "missed_queries": 0,
+      "head_relative_l2": 0.0,
+      "latent_relative_l2": 0.5334010124206543
+    },
+    "row": {
+      "interior_gap_fraction": 0.015677236095359016,
+      "near": 10379,
+      "far": 9635,
+      "open": 16913,
+      "appeared": 14062,
+      "total_open": 30975,
+      "missed_blocks": 361,
+      "missed_queries": 22993,
+      "head_relative_l2": 0.7004106789827347,
+      "latent_relative_l2": 0.5550214946269989
+    }
+  },
+  "by_method": {
+    "sdpa": {
+      "0_img": {
+        "interior_gap_fraction": 0.0,
+        "near": 1604,
+        "far": 0,
+        "open": 0,
+        "appeared": 0,
+        "total_open": 0
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.0,
+        "near": 23949,
+        "far": 0,
+        "open": 0,
+        "appeared": 0,
+        "total_open": 0
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.0,
+        "near": 8308,
+        "far": 0,
+        "open": 0,
+        "appeared": 0,
+        "total_open": 0
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.0,
+        "near": 3066,
+        "far": 0,
+        "open": 0,
+        "appeared": 0,
+        "total_open": 0
+      }
+    },
+    "base": {
+      "0_img": {
+        "interior_gap_fraction": 0.0034271723520939885,
+        "near": 0,
+        "far": 0,
+        "open": 1604,
+        "appeared": 0,
+        "total_open": 1604,
+        "missed_blocks": 61,
+        "missed_queries": 3888,
+        "head_relative_l2": 0.6045333743095398,
+        "latent_relative_l2": 0.5221229195594788
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.05099689366965727,
+        "near": 0,
+        "far": 0,
+        "open": 23949,
+        "appeared": 0,
+        "total_open": 23949,
+        "missed_blocks": 80,
+        "missed_queries": 5087,
+        "head_relative_l2": 0.8456979990005493,
+        "latent_relative_l2": 0.5732913613319397
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.015519250326218906,
+        "near": 0,
+        "far": 0,
+        "open": 8308,
+        "appeared": 0,
+        "total_open": 8308,
+        "missed_blocks": 102,
+        "missed_queries": 6480,
+        "head_relative_l2": 0.76022869348526,
+        "latent_relative_l2": 0.5822014212608337
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.005130177310069205,
+        "near": 0,
+        "far": 0,
+        "open": 3066,
+        "appeared": 0,
+        "total_open": 3066,
+        "missed_blocks": 115,
+        "missed_queries": 7346,
+        "head_relative_l2": 0.761970043182373,
+        "latent_relative_l2": 0.5480476021766663
+      }
+    },
+    "reverse": {
+      "0_img": {
+        "interior_gap_fraction": 0.0038055904139642975,
+        "near": 696,
+        "far": 505,
+        "open": 403,
+        "appeared": 1387,
+        "total_open": 1790,
+        "missed_blocks": 51,
+        "missed_queries": 3264,
+        "head_relative_l2": 0.5422536730766296,
+        "latent_relative_l2": 0.5212936401367188
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.02950560007347929,
+        "near": 8125,
+        "far": 7842,
+        "open": 7982,
+        "appeared": 5898,
+        "total_open": 13880,
+        "missed_blocks": 67,
+        "missed_queries": 4288,
+        "head_relative_l2": 0.7734403014183044,
+        "latent_relative_l2": 0.5532370209693909
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.00985546820563022,
+        "near": 3351,
+        "far": 2185,
+        "open": 2772,
+        "appeared": 2479,
+        "total_open": 5251,
+        "missed_blocks": 99,
+        "missed_queries": 6336,
+        "head_relative_l2": 0.7511489987373352,
+        "latent_relative_l2": 0.5729526877403259
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.0022308975783507505,
+        "near": 1744,
+        "far": 762,
+        "open": 560,
+        "appeared": 783,
+        "total_open": 1343,
+        "missed_blocks": 108,
+        "missed_queries": 6912,
+        "head_relative_l2": 0.720319390296936,
+        "latent_relative_l2": 0.5394999384880066
+      }
+    },
+    "log": {
+      "0_img": {
+        "interior_gap_fraction": 0.0015727591152815228,
+        "near": 795,
+        "far": 427,
+        "open": 382,
+        "appeared": 367,
+        "total_open": 749,
+        "missed_blocks": 16,
+        "missed_queries": 1021,
+        "head_relative_l2": 0.2887305021286011,
+        "latent_relative_l2": 0.5192539691925049
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.012229734792377288,
+        "near": 12618,
+        "far": 7266,
+        "open": 4065,
+        "appeared": 1689,
+        "total_open": 5754,
+        "missed_blocks": 3,
+        "missed_queries": 192,
+        "head_relative_l2": 0.1486576348543167,
+        "latent_relative_l2": 0.5462963581085205
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.00487781341441345,
+        "near": 4155,
+        "far": 2122,
+        "open": 2031,
+        "appeared": 587,
+        "total_open": 2618,
+        "missed_blocks": 7,
+        "missed_queries": 446,
+        "head_relative_l2": 0.17649254202842712,
+        "latent_relative_l2": 0.5527840852737427
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.0011417261091137424,
+        "near": 1829,
+        "far": 810,
+        "open": 427,
+        "appeared": 254,
+        "total_open": 681,
+        "missed_blocks": 28,
+        "missed_queries": 1789,
+        "head_relative_l2": 0.327299028635025,
+        "latent_relative_l2": 0.5279443860054016
+      }
+    },
+    "diag": {
+      "0_img": {
+        "interior_gap_fraction": 0.0009707103377616027,
+        "near": 848,
+        "far": 468,
+        "open": 288,
+        "appeared": 172,
+        "total_open": 460,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.02049390785396099,
+        "latent_relative_l2": 0.5157722234725952
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.010539963964968377,
+        "near": 13293,
+        "far": 7044,
+        "open": 3612,
+        "appeared": 1342,
+        "total_open": 4954,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.014485559426248074,
+        "latent_relative_l2": 0.5447877049446106
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.004441301061301463,
+        "near": 4360,
+        "far": 2057,
+        "open": 1891,
+        "appeared": 497,
+        "total_open": 2388,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.015741929411888123,
+        "latent_relative_l2": 0.5507254600524902
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.0010002651608133986,
+        "near": 1896,
+        "far": 745,
+        "open": 425,
+        "appeared": 170,
+        "total_open": 595,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.022723594680428505,
+        "latent_relative_l2": 0.5225490927696228
+      }
+    },
+    "fp32": {
+      "0_img": {
+        "interior_gap_fraction": 0.003413484251506826,
+        "near": 275,
+        "far": 238,
+        "open": 1091,
+        "appeared": 507,
+        "total_open": 1598,
+        "missed_blocks": 61,
+        "missed_queries": 3888,
+        "head_relative_l2": 0.604389488697052,
+        "latent_relative_l2": 0.5219434499740601
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.050727077786782905,
+        "near": 792,
+        "far": 987,
+        "open": 22170,
+        "appeared": 1647,
+        "total_open": 23817,
+        "missed_blocks": 80,
+        "missed_queries": 5087,
+        "head_relative_l2": 0.8455749750137329,
+        "latent_relative_l2": 0.5732724070549011
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.01550071778548872,
+        "near": 195,
+        "far": 235,
+        "open": 7878,
+        "appeared": 418,
+        "total_open": 8296,
+        "missed_blocks": 102,
+        "missed_queries": 6480,
+        "head_relative_l2": 0.7600661516189575,
+        "latent_relative_l2": 0.5821582674980164
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.005150039283767561,
+        "near": 154,
+        "far": 239,
+        "open": 2673,
+        "appeared": 402,
+        "total_open": 3075,
+        "missed_blocks": 115,
+        "missed_queries": 7346,
+        "head_relative_l2": 0.7619987726211548,
+        "latent_relative_l2": 0.5480011105537415
+      }
+    },
+    "oracle": {
+      "0_img": {
+        "interior_gap_fraction": 0.0010216357365367046,
+        "near": 855,
+        "far": 460,
+        "open": 289,
+        "appeared": 195,
+        "total_open": 484,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.0,
+        "latent_relative_l2": 0.5157498121261597
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.010465062396464041,
+        "near": 13323,
+        "far": 7037,
+        "open": 3589,
+        "appeared": 1331,
+        "total_open": 4920,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.0,
+        "latent_relative_l2": 0.5447580218315125
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.004462072945527608,
+        "near": 4337,
+        "far": 2076,
+        "open": 1895,
+        "appeared": 499,
+        "total_open": 2394,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.0,
+        "latent_relative_l2": 0.5506337881088257
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.0009738051527545865,
+        "near": 1907,
+        "far": 747,
+        "open": 412,
+        "appeared": 168,
+        "total_open": 580,
+        "missed_blocks": 0,
+        "missed_queries": 0,
+        "head_relative_l2": 0.0,
+        "latent_relative_l2": 0.5224624276161194
+      }
+    },
+    "row": {
+      "0_img": {
+        "interior_gap_fraction": 0.002849798181548295,
+        "near": 606,
+        "far": 388,
+        "open": 610,
+        "appeared": 731,
+        "total_open": 1341,
+        "missed_blocks": 59,
+        "missed_queries": 3760,
+        "head_relative_l2": 0.5694892406463623,
+        "latent_relative_l2": 0.5218410491943359
+      },
+      "1_img": {
+        "interior_gap_fraction": 0.04179753464994488,
+        "near": 6523,
+        "far": 6589,
+        "open": 10837,
+        "appeared": 8783,
+        "total_open": 19620,
+        "missed_blocks": 80,
+        "missed_queries": 5087,
+        "head_relative_l2": 0.790057897567749,
+        "latent_relative_l2": 0.571922242641449
+      },
+      "4_img": {
+        "interior_gap_fraction": 0.013411680845287719,
+        "near": 2226,
+        "far": 1916,
+        "open": 4166,
+        "appeared": 3061,
+        "total_open": 7227,
+        "missed_blocks": 104,
+        "missed_queries": 6608,
+        "head_relative_l2": 0.7230079174041748,
+        "latent_relative_l2": 0.5801862478256226
+      },
+      "10_img": {
+        "interior_gap_fraction": 0.00464993070465517,
+        "near": 1024,
+        "far": 742,
+        "open": 1300,
+        "appeared": 1487,
+        "total_open": 2787,
+        "missed_blocks": 118,
+        "missed_queries": 7538,
+        "head_relative_l2": 0.7190876603126526,
+        "latent_relative_l2": 0.5461364388465881
+      }
+    }
+  }
+}
