@@ -1,0 +1,678 @@
+{
+  "sample": "0_img",
+  "seed": 42,
+  "n": 13731,
+  "sigma_min": 1e-05,
+  "times": [
+    [
+      1.0,
+      0.9705882352941178
+    ],
+    [
+      0.9705882352941178,
+      0.9374999999999999
+    ],
+    [
+      0.9374999999999999,
+      0.9
+    ],
+    [
+      0.9,
+      0.8571428571428571
+    ],
+    [
+      0.8571428571428571,
+      0.8076923076923076
+    ],
+    [
+      0.8076923076923076,
+      0.75
+    ],
+    [
+      0.75,
+      0.6818181818181819
+    ],
+    [
+      0.6818181818181819,
+      0.6
+    ],
+    [
+      0.6,
+      0.5
+    ],
+    [
+      0.5,
+      0.3750000000000001
+    ],
+    [
+      0.3750000000000001,
+      0.21428571428571436
+    ],
+    [
+      0.21428571428571436,
+      0.0
+    ]
+  ],
+  "sdpa_x0_exact": true,
+  "direct_formula_exact": true,
+  "all_fp16_calls": 1320,
+  "routes": {
+    "dd": 0,
+    "ss": 630,
+    "sd": 0,
+    "ds": 630,
+    "sh": 30,
+    "dh": 30
+  },
+  "keep_fraction": 0.5,
+  "layout": "26-neighbor 64",
+  "score": "bf16",
+  "diags": [
+    {
+      "mode": "ss",
+      "step": 1,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 1,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 2,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 2,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 3,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 3,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 4,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 4,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 5,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 5,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 6,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 6,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 7,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 7,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 8,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 8,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 9,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 9,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 10,
+      "branch": "pos",
+      "missing_before": [
+        15
+      ],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 11,
+      "branch": "pos",
+      "missing_before": [
+        8,
+        15,
+        23,
+        39,
+        154,
+        169,
+        170,
+        172,
+        180,
+        213
+      ],
+      "zero_scores": 2,
+      "swaps": 0
+    },
+    {
+      "mode": "ss",
+      "step": 12,
+      "branch": "pos",
+      "missing_before": [
+        76,
+        78,
+        83,
+        84,
+        86,
+        96,
+        102,
+        106,
+        119,
+        126,
+        129,
+        130,
+        136,
+        140,
+        143,
+        144,
+        147,
+        148,
+        151,
+        153,
+        154,
+        156,
+        159,
+        160,
+        162,
+        163,
+        164,
+        165,
+        167,
+        168,
+        171,
+        172,
+        173,
+        175,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        187,
+        191,
+        195,
+        198,
+        199,
+        200,
+        201,
+        203,
+        204,
+        205,
+        208,
+        210,
+        213,
+        214
+      ],
+      "zero_scores": 54,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 1,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 1,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 2,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 2,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 3,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 3,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 4,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 4,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 5,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 5,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 6,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 6,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 7,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 7,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 8,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 8,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 9,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 9,
+      "branch": "neg",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 10,
+      "branch": "pos",
+      "missing_before": [],
+      "zero_scores": 0,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 11,
+      "branch": "pos",
+      "missing_before": [
+        8,
+        15,
+        19,
+        39,
+        169,
+        170,
+        180,
+        182
+      ],
+      "zero_scores": 4,
+      "swaps": 0
+    },
+    {
+      "mode": "ds",
+      "step": 12,
+      "branch": "pos",
+      "missing_before": [
+        83,
+        84,
+        86,
+        91,
+        93,
+        96,
+        100,
+        102,
+        105,
+        106,
+        110,
+        119,
+        130,
+        133,
+        136,
+        140,
+        143,
+        147,
+        148,
+        149,
+        151,
+        153,
+        154,
+        156,
+        157,
+        159,
+        160,
+        162,
+        163,
+        164,
+        165,
+        167,
+        168,
+        169,
+        170,
+        171,
+        173,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        185,
+        187,
+        191,
+        193,
+        195,
+        198,
+        199,
+        200,
+        201,
+        204,
+        205,
+        208,
+        209,
+        210,
+        214
+      ],
+      "zero_scores": 60,
+      "swaps": 0
+    },
+    {
+      "mode": "sh",
+      "step": 12,
+      "branch": "pos",
+      "missing_before": [
+        76,
+        78,
+        83,
+        84,
+        86,
+        96,
+        102,
+        106,
+        119,
+        126,
+        129,
+        130,
+        136,
+        140,
+        143,
+        144,
+        147,
+        148,
+        151,
+        153,
+        154,
+        156,
+        159,
+        160,
+        162,
+        163,
+        164,
+        165,
+        167,
+        168,
+        171,
+        172,
+        173,
+        175,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        187,
+        191,
+        195,
+        198,
+        199,
+        200,
+        201,
+        203,
+        204,
+        205,
+        208,
+        210,
+        213,
+        214
+      ],
+      "zero_scores": 54,
+      "swaps": 54
+    },
+    {
+      "mode": "dh",
+      "step": 12,
+      "branch": "pos",
+      "missing_before": [
+        83,
+        84,
+        86,
+        91,
+        93,
+        96,
+        100,
+        102,
+        105,
+        106,
+        110,
+        119,
+        130,
+        133,
+        136,
+        140,
+        143,
+        147,
+        148,
+        149,
+        151,
+        153,
+        154,
+        156,
+        157,
+        159,
+        160,
+        162,
+        163,
+        164,
+        165,
+        167,
+        168,
+        169,
+        170,
+        171,
+        173,
+        175,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        185,
+        187,
+        191,
+        193,
+        195,
+        198,
+        199,
+        200,
+        201,
+        204,
+        205,
+        208,
+        209,
+        210,
+        214
+      ],
+      "zero_scores": 60,
+      "swaps": 60
+    }
+  ]
+}

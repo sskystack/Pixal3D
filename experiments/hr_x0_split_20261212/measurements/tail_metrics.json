@@ -1,0 +1,1438 @@
+{
+  "both_missing": 417,
+  "all_after_protection": 611,
+  "arms": {
+    "dd": {
+      "gaps": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "counts": [
+        0,
+        0,
+        0
+      ],
+      "n": 0,
+      "components": [
+        {
+          "n": 0,
+          "max_area": 0
+        },
+        {
+          "n": 0,
+          "max_area": 0
+        },
+        {
+          "n": 0,
+          "max_area": 0
+        }
+      ],
+      "islands": [
+        {
+          "n": 0,
+          "max_area": 0
+        },
+        {
+          "n": 0,
+          "max_area": 0
+        },
+        {
+          "n": 0,
+          "max_area": 0
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": 0.0
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 0.0
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": 0.0
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": 0.0
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.0
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": 0.0
+        }
+      },
+      "mean": 0.0,
+      "residual_near": 611,
+      "common_near": 417,
+      "residual_open": 0,
+      "new": 0
+    },
+    "ss": {
+      "gaps": [
+        0.003948358401747132,
+        0.003663198759601842,
+        0.0033831981412790935
+      ],
+      "counts": [
+        593,
+        619,
+        498
+      ],
+      "n": 1710,
+      "components": [
+        {
+          "n": 215,
+          "max_area": 39,
+          "bbox_xyxy": [
+            363,
+            485,
+            371,
+            493
+          ],
+          "areas_ge4": 27,
+          "areas_ge16": 9
+        },
+        {
+          "n": 283,
+          "max_area": 33,
+          "bbox_xyxy": [
+            190,
+            467,
+            199,
+            473
+          ],
+          "areas_ge4": 36,
+          "areas_ge16": 5
+        },
+        {
+          "n": 202,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            525,
+            333
+          ],
+          "areas_ge4": 17,
+          "areas_ge16": 6
+        }
+      ],
+      "islands": [
+        {
+          "n": 214,
+          "max_area": 39,
+          "bbox_xyxy": [
+            363,
+            485,
+            371,
+            493
+          ],
+          "areas_ge4": 26,
+          "areas_ge16": 9
+        },
+        {
+          "n": 279,
+          "max_area": 33,
+          "bbox_xyxy": [
+            190,
+            467,
+            199,
+            473
+          ],
+          "areas_ge4": 34,
+          "areas_ge16": 5
+        },
+        {
+          "n": 201,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            525,
+            333
+          ],
+          "areas_ge4": 17,
+          "areas_ge16": 6
+        }
+      ],
+      "rays": 1,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -142.9192657470703
+        },
+        "head_2": {
+          "hit": false,
+          "delta": null
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.338037490844727
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.8009748458862305
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.20740509033203125
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.66180419921875
+        }
+      },
+      "mean": 0.0036649184342093556,
+      "residual_near": 96,
+      "common_near": 0,
+      "residual_open": 417,
+      "new": 1293
+    },
+    "sh": {
+      "gaps": [
+        0.0009454753677033605,
+        0.001532743907490916,
+        0.001426649818611666
+      ],
+      "counts": [
+        142,
+        259,
+        210
+      ],
+      "n": 611,
+      "components": [
+        {
+          "n": 75,
+          "max_area": 23,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        },
+        {
+          "n": 105,
+          "max_area": 35,
+          "bbox_xyxy": [
+            190,
+            467,
+            199,
+            473
+          ],
+          "areas_ge4": 11,
+          "areas_ge16": 4
+        },
+        {
+          "n": 96,
+          "max_area": 65,
+          "bbox_xyxy": [
+            515,
+            321,
+            525,
+            333
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 74,
+          "max_area": 23,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        },
+        {
+          "n": 102,
+          "max_area": 35,
+          "bbox_xyxy": [
+            190,
+            467,
+            199,
+            473
+          ],
+          "areas_ge4": 9,
+          "areas_ge16": 4
+        },
+        {
+          "n": 94,
+          "max_area": 65,
+          "bbox_xyxy": [
+            515,
+            321,
+            525,
+            333
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.5023956298828
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.1672821044921875
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.328445434570312
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.7654590606689453
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.2062835693359375
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.6689910888671875
+        }
+      },
+      "mean": 0.0013016230312686474,
+      "residual_near": 0,
+      "common_near": 0,
+      "residual_open": 611,
+      "new": 0
+    },
+    "shsh": {
+      "gaps": [
+        0.0009055257042792748,
+        0.0013196984222798233,
+        0.0013043655484449516
+      ],
+      "counts": [
+        136,
+        223,
+        192
+      ],
+      "n": 551,
+      "components": [
+        {
+          "n": 68,
+          "max_area": 21,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        },
+        {
+          "n": 110,
+          "max_area": 21,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 11,
+          "areas_ge16": 2
+        },
+        {
+          "n": 79,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            525,
+            333
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 67,
+          "max_area": 21,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        },
+        {
+          "n": 107,
+          "max_area": 21,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 9,
+          "areas_ge16": 2
+        },
+        {
+          "n": 77,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            525,
+            333
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.5221405029297
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.175323486328125
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.163232803344727
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.9535865783691406
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.20583343505859375
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.68255615234375
+        }
+      },
+      "mean": 0.0011765298916680165,
+      "residual_near": 115,
+      "common_near": 58,
+      "residual_open": 421,
+      "new": 130
+    },
+    "sshh": {
+      "gaps": [
+        0.000832284654668451,
+        0.000952786753305164,
+        0.0012228427016671422
+      ],
+      "counts": [
+        125,
+        161,
+        180
+      ],
+      "n": 466,
+      "components": [
+        {
+          "n": 68,
+          "max_area": 23,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        },
+        {
+          "n": 79,
+          "max_area": 22,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 8,
+          "areas_ge16": 1
+        },
+        {
+          "n": 78,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            526,
+            333
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 67,
+          "max_area": 23,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 3,
+          "areas_ge16": 1
+        },
+        {
+          "n": 76,
+          "max_area": 22,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        },
+        {
+          "n": 76,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            526,
+            333
+          ],
+          "areas_ge4": 3,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.3954620361328
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.1656341552734375
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.179383277893066
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.8748598098754883
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.20952606201171875
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.647308349609375
+        }
+      },
+      "mean": 0.001002638036546919,
+      "residual_near": 175,
+      "common_near": 90,
+      "residual_open": 334,
+      "new": 132
+    },
+    "shhh": {
+      "gaps": [
+        0.0008522594863804939,
+        0.000869935731278628,
+        0.001236429842796777
+      ],
+      "counts": [
+        128,
+        147,
+        182
+      ],
+      "n": 457,
+      "components": [
+        {
+          "n": 66,
+          "max_area": 23,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        },
+        {
+          "n": 71,
+          "max_area": 22,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 9,
+          "areas_ge16": 1
+        },
+        {
+          "n": 79,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            526,
+            333
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 65,
+          "max_area": 23,
+          "bbox_xyxy": [
+            531,
+            583,
+            541,
+            587
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        },
+        {
+          "n": 68,
+          "max_area": 22,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 7,
+          "areas_ge16": 1
+        },
+        {
+          "n": 77,
+          "max_area": 64,
+          "bbox_xyxy": [
+            515,
+            321,
+            526,
+            333
+          ],
+          "areas_ge4": 3,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.39158630371094
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.16632080078125
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.175244331359863
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.975375175476074
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.20433807373046875
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.66180419921875
+        }
+      },
+      "mean": 0.0009862083534852995,
+      "residual_near": 177,
+      "common_near": 97,
+      "residual_open": 318,
+      "new": 139
+    },
+    "sdsh": {
+      "gaps": [
+        0.0008189681001937558,
+        0.001284190841411308,
+        0.0010597970081115233
+      ],
+      "counts": [
+        123,
+        217,
+        156
+      ],
+      "n": 496,
+      "components": [
+        {
+          "n": 65,
+          "max_area": 10,
+          "bbox_xyxy": [
+            447,
+            235,
+            450,
+            238
+          ],
+          "areas_ge4": 7,
+          "areas_ge16": 0
+        },
+        {
+          "n": 115,
+          "max_area": 22,
+          "bbox_xyxy": [
+            476,
+            408,
+            480,
+            413
+          ],
+          "areas_ge4": 9,
+          "areas_ge16": 1
+        },
+        {
+          "n": 65,
+          "max_area": 41,
+          "bbox_xyxy": [
+            517,
+            322,
+            525,
+            332
+          ],
+          "areas_ge4": 8,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 64,
+          "max_area": 10,
+          "bbox_xyxy": [
+            447,
+            235,
+            450,
+            238
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 0
+        },
+        {
+          "n": 112,
+          "max_area": 22,
+          "bbox_xyxy": [
+            476,
+            408,
+            480,
+            413
+          ],
+          "areas_ge4": 7,
+          "areas_ge16": 1
+        },
+        {
+          "n": 63,
+          "max_area": 41,
+          "bbox_xyxy": [
+            517,
+            322,
+            525,
+            332
+          ],
+          "areas_ge4": 7,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.53724670410156
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.2253341674804688
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.047109603881836
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -3.1070756912231445
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.23007965087890625
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.654296875
+        }
+      },
+      "mean": 0.001054318649905529,
+      "residual_near": 157,
+      "common_near": 76,
+      "residual_open": 296,
+      "new": 200
+    },
+    "ssdh": {
+      "gaps": [
+        0.0008256263774311035,
+        0.0008817715915681332,
+        0.0010733841492411582
+      ],
+      "counts": [
+        124,
+        149,
+        158
+      ],
+      "n": 431,
+      "components": [
+        {
+          "n": 59,
+          "max_area": 38,
+          "bbox_xyxy": [
+            532,
+            581,
+            551,
+            587
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        },
+        {
+          "n": 79,
+          "max_area": 21,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 7,
+          "areas_ge16": 1
+        },
+        {
+          "n": 66,
+          "max_area": 51,
+          "bbox_xyxy": [
+            515,
+            322,
+            525,
+            329
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 2
+        }
+      ],
+      "islands": [
+        {
+          "n": 58,
+          "max_area": 38,
+          "bbox_xyxy": [
+            532,
+            581,
+            551,
+            587
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        },
+        {
+          "n": 76,
+          "max_area": 21,
+          "bbox_xyxy": [
+            476,
+            408,
+            479,
+            413
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        },
+        {
+          "n": 64,
+          "max_area": 51,
+          "bbox_xyxy": [
+            515,
+            322,
+            525,
+            329
+          ],
+          "areas_ge4": 3,
+          "areas_ge16": 2
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.38465881347656
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.1799850463867188
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -7.803645133972168
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.8891477584838867
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.24498748779296875
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.639556884765625
+        }
+      },
+      "mean": 0.0009269273727467983,
+      "residual_near": 207,
+      "common_near": 113,
+      "residual_open": 272,
+      "new": 159
+    },
+    "sddh": {
+      "gaps": [
+        0.0006591694464974133,
+        0.0007338233379493188,
+        0.0006453892036576583
+      ],
+      "counts": [
+        99,
+        124,
+        95
+      ],
+      "n": 318,
+      "components": [
+        {
+          "n": 54,
+          "max_area": 10,
+          "bbox_xyxy": [
+            473,
+            397,
+            482,
+            398
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 0
+        },
+        {
+          "n": 59,
+          "max_area": 23,
+          "bbox_xyxy": [
+            476,
+            408,
+            480,
+            413
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 2
+        },
+        {
+          "n": 68,
+          "max_area": 9,
+          "bbox_xyxy": [
+            624,
+            422,
+            628,
+            424
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 0
+        }
+      ],
+      "islands": [
+        {
+          "n": 53,
+          "max_area": 10,
+          "bbox_xyxy": [
+            473,
+            397,
+            482,
+            398
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 0
+        },
+        {
+          "n": 56,
+          "max_area": 23,
+          "bbox_xyxy": [
+            476,
+            408,
+            480,
+            413
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 2
+        },
+        {
+          "n": 66,
+          "max_area": 9,
+          "bbox_xyxy": [
+            624,
+            422,
+            628,
+            424
+          ],
+          "areas_ge4": 3,
+          "areas_ge16": 0
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": 1.6154327392578125
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.2346572875976562
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -4.466466903686523
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -3.27748966217041
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.24132537841796875
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.6270751953125
+        }
+      },
+      "mean": 0.0006794606627014635,
+      "residual_near": 257,
+      "common_near": 145,
+      "residual_open": 161,
+      "new": 157
+    },
+    "dssh": {
+      "gaps": [
+        0.00013316554474695217,
+        0.0005622033637514943,
+        0.0004551692278427696
+      ],
+      "counts": [
+        20,
+        95,
+        67
+      ],
+      "n": 182,
+      "components": [
+        {
+          "n": 19,
+          "max_area": 2,
+          "bbox_xyxy": [
+            572,
+            612,
+            572,
+            613
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        },
+        {
+          "n": 58,
+          "max_area": 27,
+          "bbox_xyxy": [
+            362,
+            357,
+            371,
+            363
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        },
+        {
+          "n": 33,
+          "max_area": 34,
+          "bbox_xyxy": [
+            517,
+            320,
+            523,
+            328
+          ],
+          "areas_ge4": 1,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 19,
+          "max_area": 2,
+          "bbox_xyxy": [
+            572,
+            612,
+            572,
+            613
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        },
+        {
+          "n": 58,
+          "max_area": 27,
+          "bbox_xyxy": [
+            362,
+            357,
+            371,
+            363
+          ],
+          "areas_ge4": 4,
+          "areas_ge16": 1
+        },
+        {
+          "n": 33,
+          "max_area": 34,
+          "bbox_xyxy": [
+            517,
+            320,
+            523,
+            328
+          ],
+          "areas_ge4": 1,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -0.0644989013671875
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 0.01544189453125
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": 0.7424812316894531
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -49.957096099853516
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": -0.24330902099609375
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -0.4886016845703125
+        }
+      },
+      "mean": 0.0003835127121137387,
+      "residual_near": 522,
+      "common_near": 346,
+      "residual_open": 29,
+      "new": 153
+    },
+    "dh": {
+      "gaps": [
+        5.326621789878087e-05,
+        5.917930144752571e-05,
+        6.793570564817457e-05
+      ],
+      "counts": [
+        8,
+        10,
+        10
+      ],
+      "n": 28,
+      "components": [
+        {
+          "n": 8,
+          "max_area": 1,
+          "bbox_xyxy": [
+            364,
+            372,
+            364,
+            372
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        },
+        {
+          "n": 10,
+          "max_area": 1,
+          "bbox_xyxy": [
+            339,
+            219,
+            339,
+            219
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        },
+        {
+          "n": 10,
+          "max_area": 1,
+          "bbox_xyxy": [
+            428,
+            236,
+            428,
+            236
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        }
+      ],
+      "islands": [
+        {
+          "n": 8,
+          "max_area": 1,
+          "bbox_xyxy": [
+            364,
+            372,
+            364,
+            372
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        },
+        {
+          "n": 10,
+          "max_area": 1,
+          "bbox_xyxy": [
+            339,
+            219,
+            339,
+            219
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        },
+        {
+          "n": 10,
+          "max_area": 1,
+          "bbox_xyxy": [
+            428,
+            236,
+            428,
+            236
+          ],
+          "areas_ge4": 0,
+          "areas_ge16": 0
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": 0.0297698974609375
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 0.02953338623046875
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": 0.7542572021484375
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -0.04574298858642578
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": -0.03643798828125
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": 0.006683349609375
+        }
+      },
+      "mean": 6.0127074998160374e-05,
+      "residual_near": 600,
+      "common_near": 409,
+      "residual_open": 0,
+      "new": 28
+    },
+    "sd": {
+      "gaps": [
+        0.00091884225875397,
+        0.0013907135840168542,
+        0.0012636041250560469
+      ],
+      "counts": [
+        138,
+        235,
+        186
+      ],
+      "n": 559,
+      "components": [
+        {
+          "n": 69,
+          "max_area": 33,
+          "bbox_xyxy": [
+            536,
+            580,
+            551,
+            587
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        },
+        {
+          "n": 98,
+          "max_area": 33,
+          "bbox_xyxy": [
+            190,
+            467,
+            199,
+            473
+          ],
+          "areas_ge4": 13,
+          "areas_ge16": 3
+        },
+        {
+          "n": 79,
+          "max_area": 55,
+          "bbox_xyxy": [
+            515,
+            322,
+            526,
+            332
+          ],
+          "areas_ge4": 6,
+          "areas_ge16": 1
+        }
+      ],
+      "islands": [
+        {
+          "n": 68,
+          "max_area": 33,
+          "bbox_xyxy": [
+            536,
+            580,
+            551,
+            587
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        },
+        {
+          "n": 94,
+          "max_area": 33,
+          "bbox_xyxy": [
+            190,
+            467,
+            199,
+            473
+          ],
+          "areas_ge4": 11,
+          "areas_ge16": 3
+        },
+        {
+          "n": 77,
+          "max_area": 55,
+          "bbox_xyxy": [
+            515,
+            322,
+            526,
+            332
+          ],
+          "areas_ge4": 5,
+          "areas_ge16": 1
+        }
+      ],
+      "rays": 0,
+      "targets": {
+        "head_1": {
+          "hit": true,
+          "delta": -143.5175323486328
+        },
+        "head_2": {
+          "hit": true,
+          "delta": 1.1721572875976562
+        },
+        "front_leg_1": {
+          "hit": true,
+          "delta": -8.139615058898926
+        },
+        "front_leg_2": {
+          "hit": true,
+          "delta": -2.982926368713379
+        },
+        "shell_1": {
+          "hit": true,
+          "delta": 0.2353973388671875
+        },
+        "shell_2": {
+          "hit": true,
+          "delta": -1.6591949462890625
+        }
+      },
+      "mean": 0.001191053322608957,
+      "residual_near": 99,
+      "common_near": 32,
+      "residual_open": 400,
+      "new": 159
+    }
+  },
+  "history_1_9_vs_10_11": {
+    "n": 611,
+    "history_only": 279,
+    "current_only": 14,
+    "either": 243,
+    "neither": 75
+  },
+  "history_1_9_vs_10_11_common": {
+    "n": 417,
+    "history_only": 208,
+    "current_only": 7,
+    "either": 138,
+    "neither": 64
+  },
+  "h10_vs_h11": {
+    "n": 611,
+    "history_only": 24,
+    "current_only": 84,
+    "either": 91,
+    "neither": 412
+  },
+  "dense10_vs_dense11": {
+    "n": 611,
+    "history_only": 38,
+    "current_only": 88,
+    "either": 119,
+    "neither": 366
+  }
+}

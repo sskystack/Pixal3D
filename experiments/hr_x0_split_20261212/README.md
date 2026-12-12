@@ -30,6 +30,8 @@ cpu_eval "$X/tail_metrics.py" "$O"
 cpu_eval "$X/localize.py" "$O"
 bash "$X/launch.sh" "$O" singles
 cpu_eval "$X/single_metrics.py" "$O"
+cpu_eval "$X/single_gallery.py" "$O"
+cpu_eval "$X/scan_summary.py" "$O/results"
 cpu_eval "$X/viewer.py" "$O/results"
 ```
 
