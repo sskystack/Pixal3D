@@ -60,13 +60,13 @@ A separate optional diagnostic on the pure DA warmup compares sparse and dense o
 For each projection put trial JSONs, mesh manifests and optional alignment NPZs in `raw/`, matched images and camera files in `views/`, optional WebP atlases and their manifests in `orbit/`, and the clean guard log in `run.log` with its final `EXIT=0` line. Keep `references.json` next to these directories or generate it using `--reference-outputs` with the historical project outputs. The secondary run lives in `xyz/` under the primary results directory. Python requires Pillow and NumPy. The static boards also use macOS fonts.
 
 ```bash
-python3 -B -m unittest -v test_gallery test_summary test_alignment
+python3 -B -m unittest -v test_gallery test_summary test_alignment test_subpixel
 CUDA_VISIBLE_DEVICES="" python3 -B -m unittest -v test_storage
 python3 summarize.py "$RESULTS"
 python3 summarize.py "$RESULTS/xyz" --step 2
 python3 summarize_alignment.py "$RESULTS/xyz"
 python3 alignment_board.py "$RESULTS/xyz"
-python3 boards.py "$RESULTS"
+python3 boards.py "$RESULTS" --compare-xyz
 python3 boards.py "$RESULTS/xyz" --step 2
 python3 gallery.py "$RESULTS/xyz" --step 2
 python3 gallery.py "$RESULTS" --compare-xyz
@@ -75,6 +75,8 @@ python3 pack_gallery.py "$RESULTS" "$RESULTS/viewer.zip"
 ```
 
 The main gallery needs its relative image directories. It works as a local HTML file. Angles 25°, 115° and 215° use the large three-view sheets. Other angles, when present, use lossless 6×6 atlases in increasing azimuth from 5° to 355°. No network connection is required. Speedup is a ratio of equally weighted four-sample mean total times. The two rounds measure repeatability on fixed inputs and are not independent seeds.
+
+The renderer preserves very small decoder outputs at the same camera scale. If the rasterizer hits no sample, the renderer verifies that every face ID is still empty and that the summed projected area is below one supersampled pixel. Only these angles can show plain background. Camera manifests record their areas as `subpixel_misses`. The offline audit checks the true blank RGB values at each such angle and the gallery labels them. Unexplained blank views and clipping remain errors.
 
 The archive index also verifies CPU `views.log` and `orbit.log`, including their exit lines. Run the optional independent readback from the server run root with a CPU-only PyTorch environment, using `CUDA_VISIBLE_DEVICES="" python -B verify_storage.py prefix_run` and then the same for the second run. The corresponding `storage.log` in each results directory includes the exit line. It records hashes of the latent feature bytes, the original mesh NPZ and the entire saved PT file separately. The CPU storage test requires a NumPy version compatible with the installed PyTorch. The archive index does not calculate mesh quality metrics.
 

@@ -126,12 +126,19 @@ def audit_pictures(root, name, d):
             pic.load()
             w = cam['side']
             check(pic.size==(3*w,w) and pic.mode=='RGB' and pic.format=='PNG', key+' render dimensions')
+            missed = image.get('subpixel_misses',{})
+            check(isinstance(missed,dict) and set(missed)<=set(map(str,cam['angles'])) and
+                  all(0<=v<1 for v in missed.values()),key+' invalid subpixel record')
             views=set()
             for i in range(3):
                 single=pic.crop((i*w,0,(i+1)*w,w))
+                if str(cam['angles'][i]) in missed:
+                    check(single.getextrema()==tuple((c,c) for c in cam['background']),
+                          key+' unexpected pixels on registered subpixel miss')
+                    continue
                 check(single.getextrema()[0][1]-single.getextrema()[0][0]>5, key+' blank frame')
                 views.add(hashlib.sha256(single.tobytes()).digest())
-            check(len(views)==3, key+' repeated angle')
+            check(len(views)==3-len(missed), key+' repeated angle')
     return cam
 
 

@@ -163,6 +163,34 @@ class GalleryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'out of sync'):
             pack(self.root,archive)
 
+    def test_subpixel_angles_must_match_the_atlas(self):
+        self.add_orbits()
+        # One truly background-only tile at 15 degrees. Normal image checks
+        # cannot establish why it is blank, so require the raster record too.
+        cam=self.root/'views/4_img.json'
+        camera=json.loads(cam.read_text())
+        camera['background']=[243,246,249]
+        cam.write_text(json.dumps(camera))
+        meta=self.root/'orbit/4_img.json'
+        record=json.loads(meta.read_text())
+        path=self.root/'orbit/4_img-w6.webp'
+        with Image.open(path) as sheet:
+            image=sheet.copy()
+        image.paste(tuple(camera['background']),(8,0,16,8))
+        image.save(path,lossless=True)
+        spec=record['sheets']['w6']
+        spec['webp_sha256']=hashlib.sha256(path.read_bytes()).hexdigest()
+        meta.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError,'15°'):
+            gallery.read_results(self.root)
+        spec['subpixel_misses']={'15':.019}
+        meta.write_text(json.dumps(record))
+        self.assertEqual(gallery.read_results(self.root)['results']['4_img']['w6']['orbitMisses'],[15])
+        spec['subpixel_misses']={'15':1.5}
+        meta.write_text(json.dumps(record))
+        with self.assertRaisesRegex(ValueError,'亚像素'):
+            gallery.read_results(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -22,7 +22,7 @@ def gallery_files(root):
         groups.append((data['xyz'],'xyz/'))
     for group, prefix in groups:
         files.add(prefix+'summary.csv')
-        for report in ('overview.png','timing.png','details.png','alignment.png'):
+        for report in ('overview.png','timing.png','details.png','alignment.png','projections.png'):
             if (root/(prefix+report)).is_file():
                 files.add(prefix+report)
         with (root/(prefix+'summary.csv')).open(encoding='utf-8-sig',newline='') as f:

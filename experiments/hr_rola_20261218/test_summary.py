@@ -174,6 +174,20 @@ class SummaryTest(unittest.TestCase):
             path.write_bytes(b'bad')
             with self.assertRaisesRegex(ValueError,'render hash'):
                 audit_pictures(root,self.name,self.data)
+            cam['background']=[243,246,249]
+            Image.new('RGB',(36,12),tuple(cam['background'])).save(path)
+            last=cam['renders']['w9']
+            last['png_sha256']=sha(path)
+            cpath.write_text(json.dumps(cam))
+            with self.assertRaisesRegex(ValueError,'blank frame'):
+                audit_pictures(root,self.name,self.data)
+            last['subpixel_misses']={str(a):.03 for a in cam['angles']}
+            cpath.write_text(json.dumps(cam))
+            audit_pictures(root,self.name,self.data)
+            last['subpixel_misses']['25']=2.
+            cpath.write_text(json.dumps(cam))
+            with self.assertRaisesRegex(ValueError,'invalid subpixel'):
+                audit_pictures(root,self.name,self.data)
 
 
 if __name__=='__main__':

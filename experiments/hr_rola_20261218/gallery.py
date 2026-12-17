@@ -36,6 +36,18 @@ def attach_orbit(root, sample, records):
             side = meta["side"]
             if sheet.size != (side*6, side*6) or sheet.mode != "RGB" or sheet.format != "WEBP":
                 raise ValueError(f"{path} 环视尺寸或格式不符")
+            missed = spec.get("subpixel_misses", {})
+            if not set(missed)<=set(map(str,ORBIT)) or not all(0<=x<1 for x in missed.values()):
+                raise ValueError(f"{path} 亚像素记录无效")
+            if "background" in main:
+                blank = tuple((c,c) for c in main["background"])
+                for idx, angle in enumerate(ORBIT):
+                    x,y = (idx%6)*side,(idx//6)*side
+                    is_empty = sheet.crop((x,y,x+side,y+side)).getextrema()==blank
+                    if is_empty != (str(angle) in missed):
+                        raise ValueError(f"{path} {angle}° 的空白状态与光栅化记录不符")
+            if missed:
+                records[mode]["orbitMisses"] = sorted(map(int,missed))
         records[mode]["orbit"] = "orbit/" + path.name
 
 
@@ -91,6 +103,13 @@ def read_results(root, step=1):
                 sheet.load()
             records[mode]["source"] = source
         if sample != "mean":
+            camera_path = root / "views" / f"{sample}.json"
+            if camera_path.is_file():
+                camera = json.loads(camera_path.read_text())
+                for mode in MODES:
+                    missed = camera["renders"][mode].get("subpixel_misses", {})
+                    if missed:
+                        records[mode]["viewMisses"] = sorted(map(int,missed))
             attach_orbit(root, sample, records)
     return dict(samples=SAMPLES, modes=MODES, angles=ANGLES, side=side, results=timings)
 
@@ -158,6 +177,7 @@ article a{font-size:13px}
 #azLabel{color:#09675f;min-width:43px;font-weight:700}
 .stats{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:9px 12px}
 .stats strong{font-size:18px;color:#06635c;margin-left:auto}
+.miss{margin:0 12px 10px;color:#854305;font-size:14px}
 section{border-top:1px solid #d9e2e9;margin-top:24px;padding-top:16px}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap;margin-top:10px}
@@ -349,7 +369,8 @@ function enableZoom(frame) {
 const panels = Array.from({length:3}, () => {
   const card = document.createElement("article");
   card.innerHTML = '<div class="bar"><b></b><a target="_blank" rel="noopener">三视原图 ↗</a></div>' +
-    '<button class="frame"><img draggable="false"></button><div class="stats"></div>';
+    '<button class="frame"><img draggable="false"></button><div class="stats"></div>'+
+    '<p class="miss" hidden>原网格在该角度的投影面积不足一个像素，未覆盖采样点。此处保留原始尺度。</p>';
   enableZoom(card.querySelector("button"));
   $("panels").append(card);
   return card;
@@ -395,6 +416,8 @@ function update() {
   [modes[0], modes[1], weight].forEach((mode, i) => {
     const card = panels[i], img = card.querySelector("img");
     const source = angle >= 0 ? results[sample][mode].source : results[sample][mode].orbit;
+    const misses = results[sample][mode][angle>=0 ? 'viewMisses' : 'orbitMisses'] || [];
+    card.querySelector('.miss').hidden = !misses.includes(az);
     if (img.getAttribute("src") !== source) img.src = source;
     img.alt = sample + " " + label(mode) + " " + az + "°";
     card.querySelector("b").textContent = label(mode);

@@ -1,6 +1,7 @@
 """Static boards for the measured HR study. No geometric corrections or per-method crops."""
 import argparse
 import csv
+import json
 from functools import lru_cache
 from pathlib import Path
 
@@ -113,6 +114,45 @@ def details(root, step):
     image.save(root/'details.png')
 
 
+def projections(root):
+    """Show what changes at a given weight across the two rank-64 selectors."""
+    other=root/'xyz'
+    cols=[(root,'sdpa','SDPA'),(root,'da15','纯 DA15'),
+          (root,'w3','前缀 · 0.3'),(other,'w3','三轴 · 0.3'),
+          (root,'w5','前缀 · 0.5'),(other,'w5','三轴 · 0.5')]
+    rows=[('1_img',1),('0_img',0),('4_img',2),('10_img',2)]
+    side,left,top=384,186,196
+    canvas=Image.new('RGB',(left+len(cols)*side,top+len(rows)*side+64),BG)
+    d=ImageDraw.Draw(canvas)
+    d.rectangle((0,0,canvas.width,124),fill='white')
+    d.rectangle((0,0,9,124),fill=TEAL)
+    text(d,(34,39),'同一权重下的两种 64 维取样',38,True)
+    text(d,(34,93),'前缀选取 X / Y / Z 各 21 / 11 / 0 对，三轴取样为 11 / 10 / 11 对。共享相机与尺度，所有基线网格和三视图均逐字节匹配。',24,False,SUB)
+    d.rectangle((0,125,canvas.width,top-1),fill=INK)
+    text(d,(28,160),'样本与角度',22,True,'white')
+    for j,(_,_,name) in enumerate(cols):
+        text(d,(left+(j+.5)*side,160),name,30,True,'white','mm')
+    for i,(s,a) in enumerate(rows):
+        first,second=[json.loads((p/'views'/f'{s}.json').read_text()) for p in [root,other]]
+        if any(first[k]!=second[k] for k in ['angles','center','extent','elevation','side']):
+            raise ValueError('Projection camera mismatch')
+        for m in MODES[:2]:
+            if any(first['renders'][m][k]!=second['renders'][m][k] for k in ['mesh_sha256','png_sha256']):
+                raise ValueError('Projection reference mismatch')
+        y=top+i*side
+        text(d,(24,y+side/2-32),NAMES[s],28,True)
+        text(d,(24,y+side/2+12),s,23,False,SUB,latin=True)
+        text(d,(24,y+side/2+49),f'{ANGLES[a]}°',23,False,SUB,latin=True)
+        for j,(folder,mode,_) in enumerate(cols):
+            canvas.paste(tile(folder,s,mode,a,side),(left+j*side,y))
+        d.line((0,y+side-1,canvas.width,y+side-1),fill=RULE,width=2)
+    for j in [2,4]:
+        d.line((left+j*side,top,left+j*side,top+side*len(rows)),fill=RULE,width=3)
+    text(d,(26,canvas.height-31),'各组独立采样 12 步，四列融合的稀疏权重均为 1。改变取样也会改变 Q/K 通道和旋转频率，无法将差异单独归于某个轴。',23,False,SUB)
+    canvas.save(root/'projections.png')
+    canvas.resize((1360,round(1360*canvas.height/canvas.width)),Image.Resampling.LANCZOS).save(root/'projections-small.png')
+
+
 def full(root, step, results, s):
     side,left,top=480,232,190
     image=Image.new('RGB',(left+3*side,top+len(MODES)*side+56),BG)
@@ -128,6 +168,8 @@ def full(root, step, results, s):
         text(d,(24,y+side*.5-40),label(m),30,True,INK,latin=True)
         text(d,(24,y+side*.5+12),f"{t['total_s']:.3f} s",26,False,SUB,latin=True)
         text(d,(24,y+side*.5+55),f"{t['speedup']:.3f}×",26,True,TEAL,latin=True)
+        if t.get('viewMisses'):
+            text(d,(24,y+side*.5+103),'投影不足 1 像素',21,True,'#854305')
         for i in range(3):
             image.paste(tile(root,s,m,i,side),(left+i*side,y))
         d.line((0,y+side-1,image.width,y+side-1), fill=TEAL if j==1 else RULE,width=2)
@@ -176,6 +218,7 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument('root',type=Path)
     p.add_argument('--step',type=int,choices=(1,2),default=1)
+    p.add_argument('--compare-xyz',action='store_true',help='Also draw matched cross-projection panels')
     a=p.parse_args()
     results=read_results(a.root,a.step)['results']
     (a.root/'boards').mkdir(exist_ok=True)
@@ -184,6 +227,10 @@ def main():
     timing(a.root,a.step)
     for s in SAMPLES:
         full(a.root,a.step,results,s)
+    if a.compare_xyz:
+        if a.step!=1:
+            p.error('Use --compare-xyz from the main results directory')
+        projections(a.root)
 
 
 if __name__=='__main__':
