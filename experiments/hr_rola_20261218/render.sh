@@ -18,7 +18,7 @@ shift 2
 [[ "$out" =~ ^[a-z][a-z0-9_-]+$ ]]
 if [[ "$in" == "historical" ]]; then
     in=../mcscore14/out
-    set -- --preflight
+    set -- --preflight "$@"
 else
     [[ "$in" =~ ^[a-z][a-z0-9_-]+$ ]] && test "$(realpath -e "$in")" = "$d/$in" || exit 2
 fi

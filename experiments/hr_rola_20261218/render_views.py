@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from concurrent.futures import ProcessPoolExecutor
+import time
 
 import numpy as np
 from PIL import Image
@@ -10,6 +12,7 @@ import trimesh
 import export_mesh_channels as render
 
 SAMPLES = ('0_img', '1_img', '4_img', '10_img')
+ORBIT = tuple(range(5,360,10))
 HISTORIC_FRAME = Path('/data/zhouchongtian/pixal-three-diagonal-1210/holes.json')
 
 
@@ -57,7 +60,7 @@ def views(mesh, center, extent, engine):
     return Image.fromarray(np.concatenate(images, axis=1))
 
 
-def run(root, sample, output, engine, side):
+def run(root, sample, output, engine, side, frame_from=None, include_run=None):
     manifest = json.loads((root / f'{sample}-meshes.json').read_text())
     timing = json.loads((root / f'{sample}.json').read_text())
     modes = timing['modes']
@@ -70,19 +73,32 @@ def run(root, sample, output, engine, side):
     # Never auto-fit individual variants. Enlarge all cameras together only if
     # necessary to show displaced fragments or silhouettes beyond SDPA's frame.
     requested_extent = float(extent)
-    for mode in modes:
-        with np.load(folder / f'{mode}.npz', allow_pickle=False) as d:
+    if frame_from is not None:
+        matched = json.loads((frame_from / 'views' / f'{sample}.json').read_text())
+        assert matched['sample']==sample and matched['side']==side
+        center, extent = np.asarray(matched['center']), matched['extent']
+    folders = [folder] if include_run is None else [folder, include_run / sample]
+    needed = 0.
+    for source in (f / f'{mode}.npz' for f in folders for mode in modes):
+        with np.load(source, allow_pickle=False) as d:
             v = d['vertices']
         if not len(v):
             continue
         for i in range(0, len(v), 300000):
             xyz = v[i:i+300000] * [-1.,1.,-1.] - center
-            for angle in render.ANGLES:
-                needed = np.abs(xyz @ render.camera(angle)[:, :2]).max() * 2.02
-                extent = max(extent, float(needed))
+            # Across all azimuths |u| <= radius and
+            # |v| <= |y| cos(elevation) + radius sin(elevation).
+            radius = np.hypot(xyz[:,0], xyz[:,2])
+            elevation = np.deg2rad(13)
+            vertical = np.abs(xyz[:,1])*np.cos(elevation) + radius*np.sin(elevation)
+            needed = max(needed, float(2.*max(radius.max(),vertical.max())))
         del v
+    if frame_from is None:
+        extent = max(extent, 1.03*needed)
+    elif needed*1.005 > extent:
+        raise ValueError(f'{sample} requires a wider common frame. Rerender primary with --include-run.')
     record = dict(sample=sample, center=center.tolist(), base_extent=requested_extent,
-                  extent=extent, angles=list(render.ANGLES), elevation=13, side=side,
+                  extent=extent, exact_envelope=needed, angles=list(render.ANGLES), elevation=13, side=side,
                   transform=[-1,1,-1], background=list(render.BACKGROUND), renders={})
     for mode in modes:
         meta = manifest[mode]
@@ -100,6 +116,51 @@ def run(root, sample, output, engine, side):
     (output / 'views' / f'{sample}.json').write_text(json.dumps(record, indent=2, allow_nan=False)+'\n')
 
 
+def orbit_sheet(mesh, center, extent, engine, path):
+    """6 by 6 lossless atlas, cameras increasing left to right then top to bottom."""
+    side=render.SIZE
+    sheet=Image.new('RGB',(6*side,6*side))
+    for i, angle in enumerate(ORBIT):
+        frame_data = render.render(mesh,engine,render.camera(angle),center,extent)
+        hit=frame_data['visible']
+        assert not hit[[0,-1],:].any() and not hit[:,[0,-1]].any(), ('clipped',angle)
+        sheet.paste(frame_data['shape'], ((i%6)*side,(i//6)*side))
+    sheet.save(path,lossless=True,method=2)
+    with Image.open(path) as check:
+        assert np.array_equal(np.asarray(check),np.asarray(sheet))
+
+
+def orbit(root,sample,output,engine,source):
+    frames=json.loads((source/'views'/f'{sample}.json').read_text())
+    manifest=json.loads((root/f'{sample}-meshes.json').read_text())
+    assert frames['sample']==sample and list(frames['renders'])==list(manifest)
+    center,extent=np.asarray(frames['center']),frames['extent']
+    render.SIZE=420
+    record=dict(sample=sample, angles=ORBIT, elevation=13, center=center.tolist(),
+                extent=extent, side=render.SIZE, sheets={})
+    for mode, meta in manifest.items():
+        assert meta['sha256']==frames['renders'][mode]['mesh_sha256']
+        path=output/'orbit'/f'{sample}-{mode}.webp'
+        mesh=mesh_at(root/sample/f'{mode}.npz',meta)
+        orbit_sheet(mesh,center,extent,engine,path)
+        del mesh
+        record['sheets'][mode]=dict(mesh_sha256=meta['sha256'], webp_sha256=sha(path))
+        print('ORBIT',sample,mode,path.stat().st_size,flush=True)
+    (output/'orbit'/f'{sample}.json').write_text(json.dumps(record,indent=2,allow_nan=False)+'\n')
+
+
+def render_one(params):
+    args,name=params
+    work=args.output/name
+    work.mkdir()
+    engine=render.rasterizer(work)
+    if args.orbit_from is not None:
+        orbit(args.root,name,args.output,engine,args.orbit_from)
+    else:
+        run(args.root,name,args.output,engine,args.side,args.frame_from,args.include_run)
+    return name
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('root', type=Path)
@@ -107,19 +168,30 @@ def main():
     p.add_argument('--samples', nargs='+', choices=SAMPLES, default=SAMPLES)
     p.add_argument('--side', type=int, default=720)
     p.add_argument('--preflight', action='store_true')
+    p.add_argument('--workers',type=int,choices=(1,2,3,4),default=1)
+    p.add_argument('--orbit-from',type=Path,help='Read the frame from a completed three-view run')
+    p.add_argument('--frame-from',type=Path,help='Reuse the primary three-view camera exactly')
+    p.add_argument('--include-run',type=Path,help='Include another mesh run in the common frame')
+    p.add_argument('--probe-orbit',action='store_true')
     args = p.parse_args()
-    assert __debug__ and render.ANGLES == (25,115,215)
+    if not __debug__ or render.ANGLES != (25,115,215):
+        p.error('Use assertions and the frozen three-view camera')
     output = args.output
     output.mkdir(exist_ok=False)
-    (output/'views').mkdir()
-    engine = render.rasterizer(output)
+    (output/('orbit' if args.orbit_from else 'views')).mkdir()
     if args.preflight:
+        engine = render.rasterizer(output)
         mesh = mesh_at(args.root / '0_img' / 'sdpa.npz')
         render.SIZE = 420
         views(mesh, *frame(mesh,'0_img'), engine).save(output/'historical.png')
+        if args.probe_orbit:
+            start=time.perf_counter()
+            orbit_sheet(mesh,*frame(mesh,'0_img'),engine,output/'historical.webp')
+            print('ORBIT_SECONDS',time.perf_counter()-start)
     else:
-        for name in args.samples:
-            run(args.root, name, output, engine, args.side)
+        with ProcessPoolExecutor(max_workers=args.workers) as workers:
+            completed = list(workers.map(render_one,[(args,s) for s in args.samples]))
+            assert completed==list(args.samples)
     print('FINISHED', flush=True)
 
 

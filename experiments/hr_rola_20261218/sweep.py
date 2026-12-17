@@ -51,7 +51,7 @@ def config_draft(stack, model, x, mode, step):
     return counts
 
 
-def trial(model, sc, x, c, n, mode, r, step):
+def trial(model, sc, x, c, n, mode, r, step, alignment_path=None):
     sampler = getattr(samplers, sc['name'])(**sc['args'])
     assert all(b.self_attn.draft_attention2_options is None for b in model.blocks)
     times, routes, checks = [], [], []
@@ -83,6 +83,10 @@ def trial(model, sc, x, c, n, mode, r, step):
                     return plan
                 stack.enter_context(patch.object(executor, '_route_sm89_probability', audit_route))
             native = rola_triton.linear_fusion
+            if alignment_path is not None:
+                assert mode == 'da15'
+                from alignment import Alignment
+                probe = Alignment(stack, model, attention, native)
             def checked(q, k, v, phases, sparse, weight, *, pair_step):
                 nonlocal linear_calls
                 assert weight == a and pair_step == step and a > 0.
@@ -121,6 +125,11 @@ def trial(model, sc, x, c, n, mode, r, step):
             assert fwd == 21 and linear_calls == (630 if a else 0)
             assert len(routes) == (0 if mode == 'sdpa' else 630)
             info.update(forwards=fwd, linear_calls=linear_calls, kernel_checks=checks)
+            if alignment_path is not None:
+                values = probe.finish()
+                assert np.isfinite(values).all()
+                np.savez_compressed(alignment_path, values=values, fields=np.array(probe.fields))
+                info.update(probe_sha256=file_hash(alignment_path), probe_readout_only=True)
             if routes:
                 kept = torch.stack([z[0] for z in routes])
                 k, total = int(kept.min()), routes[0][1]
@@ -137,7 +146,7 @@ def trial(model, sc, x, c, n, mode, r, step):
     return y, row
 
 
-def sample(model, sc, root, name, step, modes):
+def sample(model, sc, root, name, step, modes, alignment=False):
     work = root / name
     work.mkdir(exist_ok=False)
     previous = json.loads((ROOT.parent / 'hrspd15' / 'run39' / f'{name}.json').read_text())
@@ -160,7 +169,8 @@ def sample(model, sc, root, name, step, modes):
     for r, seq in ((-1, modes), (0, order), (1, order[::-1])):
         for mode in seq:
             print('BEGIN', name, r, mode, flush=True)
-            y, record = trial(model, sc, x, c, n, mode, r, step)
+            probe = root / f'{name}-alignment.npz' if alignment and r == -1 and mode == 'da15' else None
+            y, record = trial(model, sc, x, c, n, mode, r, step, probe)
             assert hashes == inputs(x, c, n)
             if r == -1:
                 if mode in data['previous_sha256']:
@@ -186,13 +196,23 @@ def decode(cfg, root, names, modes, step):
         assert records['pair_step'] == step
         assert records['modes'] == list(modes) and len(records['rows']) == 3 * len(modes)
         work = root / name
-        meshes = {}
+        manifest = root / f'{name}-meshes.json'
+        meshes = json.loads(manifest.read_text()) if manifest.is_file() else {}
+        if list(meshes) != list(modes[:len(meshes)]):
+            raise RuntimeError(f'Unexpected partial mesh order in {manifest}')
         for mode in modes:
             dest = work / f'{mode}.npz'
-            assert not dest.exists()
             co, h = torch.load(work / f'{mode}.pt', map_location='cpu', weights_only=True)
             assert digest(co) == records['input_sha256']['coords']
             assert {digest(h)} == {r['latent_sha256'] for r in records['rows'] if r['mode'] == mode}
+            if mode in meshes:
+                m = meshes[mode]
+                assert (m['latent_sha256']==digest(h) and m['resolution']==1024 and
+                        m['repaired'] is False and file_hash(dest)==m['sha256'])
+                print('VERIFIED_MESH', name, mode, flush=True)
+                continue
+            if dest.exists():
+                raise RuntimeError(f'Refusing to overwrite untracked mesh {dest}')
             z = SparseTensor(coords=co.cuda(), feats=h.cuda()*std + mean)
             torch.cuda.synchronize()
             start = time.perf_counter()
@@ -208,7 +228,7 @@ def decode(cfg, root, names, modes, step):
             meshes[mode] = dict(vertices=len(v), faces=len(f), latent_sha256=digest(h),
                                 sha256=file_hash(dest), decoder_s_uncontrolled=elapsed,
                                 repaired=False, resolution=1024)
-            dump(root / f'{name}-meshes.json', meshes)
+            dump(manifest, meshes)
             print('MESH', name, mode, len(v), len(f), round(elapsed, 4), flush=True)
             del v, f, z, mesh
         print('DECODED', name, flush=True)
@@ -220,6 +240,7 @@ def main():
     p.add_argument('run')
     p.add_argument('--samples', nargs='+', choices=SAMPLES, default=SAMPLES)
     p.add_argument('--pair-step', type=int, choices=(1, 2), default=1)
+    p.add_argument('--alignment', action='store_true', help='Observe dense residuals only during DA warmup')
     p.add_argument('--weights', nargs='+', type=int, choices=range(1, 10), default=range(1, 10))
     p.add_argument('--only', choices=('flow', 'decode', 'both'), default='both')
     args = p.parse_args()
@@ -241,7 +262,7 @@ def main():
         assert model.dtype == torch.bfloat16 and len(model.blocks) == 30
         assert all(b.self_attn.use_rope and b.self_attn.qk_rms_norm for b in model.blocks)
         for name in args.samples:
-            sample(model, cfg['shape_slat_sampler'], root, name, args.pair_step, modes)
+            sample(model, cfg['shape_slat_sampler'], root, name, args.pair_step, modes, args.alignment)
         del model
         gc.collect()
         torch.cuda.empty_cache()

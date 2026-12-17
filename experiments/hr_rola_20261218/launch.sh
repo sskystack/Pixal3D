@@ -22,7 +22,7 @@ export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=1 ATTN_B
 export STUDY_ROOT="$d" STUDY_SOURCE="$repo"
 program=$1
 shift
-case "$program" in test_kernels.py|sweep.py|diagnose.py) ;; *) echo "Unexpected program" >&2; exit 2;; esac
+case "$program" in test_kernels.py|sweep.py) ;; *) echo "Unexpected program" >&2; exit 2;; esac
 options=()
 if [[ -n "${GPU_INDEX:-}" ]]; then options+=(--gpu "$GPU_INDEX"); fi
 # idle_gpu.py only queries nvidia-smi until three successive checks have passed.
