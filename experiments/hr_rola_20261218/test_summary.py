@@ -89,6 +89,58 @@ class SummaryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit_log(invalid,[self.data])
 
+    def test_targeted_replication_does_not_replace_full_grid(self):
+        from audit_recheck import verify
+        name=SAMPLES[1]
+        data, ref=fixture(name,1)
+        data.update(pair_step=2,source='checked-source',triton='3.2')
+        modes=['sdpa','da15','w7']
+        order=modes.copy()
+        random.Random(1219).shuffle(order)
+        copy=deepcopy(data)
+        sub={ (r['trial'],r['mode']):r for r in copy['rows'] }
+        copy.update(modes=modes,rows=[sub[t,m] for t,seq in [(-1,modes),(0,order),(1,order[::-1])]
+                                     for m in seq])
+        with self.assertRaises(ValueError):
+            audit_sample(copy,name,ref,2)
+        with TemporaryDirectory() as dst:
+            root=Path(dst)
+            (root/'xyz/raw').mkdir(parents=True)
+            replica=root/'xyz/recheck'
+            (replica/'raw').mkdir(parents=True)
+            (root/'references.json').write_text(json.dumps({name:ref}))
+            source=root/'xyz/raw/1_img.json'
+            source.write_text(json.dumps(data))
+            def save():
+                (replica/'raw/1_img.json').write_text(json.dumps(copy))
+                (replica/'run.log').write_text(log_for(copy))
+            save()
+            self.assertEqual(len(verify(root)),6)
+            self.assertEqual(json.loads(source.read_text()),data)
+            for row in copy['rows']:
+                if row['mode']=='w7':
+                    row['latent_sha256']='c'*64
+            save()
+            with self.assertRaisesRegex(ValueError,'w7 replication failed'):
+                verify(root)
+
+    def test_storage_receipt_integrity(self):
+        from archive_index import read_storage_receipt
+        with TemporaryDirectory() as dst:
+            root=Path(dst)
+            ids={(s,m):None for s in SAMPLES for m in MODES}
+            lines=[f"CHECKED lab {s} {m} {'a'*64} {'b'*64} {'c'*64}" for s,m in ids]
+            body='\n'.join(lines+['FILES lab 88 CPU_ONLY','FINISHED','EXIT=0'])
+            receipt=root/'storage.log'
+            receipt.write_text(body)
+            self.assertEqual(len(read_storage_receipt(root,'lab',ids)),44)
+            for bad in (body.replace('lab','other'), body.replace('EXIT=0','EXIT=1'),
+                        body.replace(lines[1],lines[0]),body.replace(lines[0]+'\n',''),
+                        body.replace('b'*64,'hello')):
+                receipt.write_text(bad)
+                with self.assertRaises(ValueError):
+                    read_storage_receipt(root,'lab',ids)
+
     def test_tampered_image_and_mesh(self):
         with TemporaryDirectory() as dst:
             root=Path(dst)

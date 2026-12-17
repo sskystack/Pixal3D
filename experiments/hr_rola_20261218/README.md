@@ -61,13 +61,25 @@ For each projection put trial JSONs, mesh manifests and optional alignment NPZs 
 
 ```bash
 python3 -B -m unittest -v test_gallery test_summary test_alignment
+CUDA_VISIBLE_DEVICES="" python3 -B -m unittest -v test_storage
 python3 summarize.py "$RESULTS"
 python3 summarize.py "$RESULTS/xyz" --step 2
 python3 summarize_alignment.py "$RESULTS/xyz"
+python3 alignment_board.py "$RESULTS/xyz"
 python3 boards.py "$RESULTS"
 python3 boards.py "$RESULTS/xyz" --step 2
 python3 gallery.py "$RESULTS/xyz" --step 2
 python3 gallery.py "$RESULTS" --compare-xyz
+python3 archive_index.py "$RESULTS" prefix_run xyz_run
+python3 pack_gallery.py "$RESULTS" "$RESULTS/viewer.zip"
 ```
 
 The main gallery needs its relative image directories. It works as a local HTML file. Angles 25°, 115° and 215° use the large three-view sheets. Other angles, when present, use lossless 6×6 atlases in increasing azimuth from 5° to 355°. No network connection is required. Speedup is a ratio of equally weighted four-sample mean total times. The two rounds measure repeatability on fixed inputs and are not independent seeds.
+
+The archive index also verifies CPU `views.log` and `orbit.log`, including their exit lines. Run the optional independent readback from the server run root with a CPU-only PyTorch environment, using `CUDA_VISIBLE_DEVICES="" python -B verify_storage.py prefix_run` and then the same for the second run. The corresponding `storage.log` in each results directory includes the exit line. It records hashes of the latent feature bytes, the original mesh NPZ and the entire saved PT file separately. The CPU storage test requires a NumPy version compatible with the installed PyTorch. The archive index does not calculate mesh quality metrics.
+
+The diagnostic compares the realized 0.1 increment `d` to the missing output `e = D - S` from SDPA on the same operands. For a group of calls, the squared error decreases exactly when the cosine between `d` and `e` exceeds `norm(d) / (2 * norm(e))`. Sums are over original elements, including all tokens. Entries in `alignment_heads.csv` group the 21 forwards by image, layer and head before comparing each pair of squared errors. The frozen probes have no feedback into the trajectory.
+
+`alignment_breakdown.csv` separates layer 0 head 5 from the remaining heads and reports its share of the original sum of squared errors. Its last column gives the fractional saving attainable by an oracle choosing between 0 and 0.1 independently at every head invocation on the original trajectory. It uses dense outputs only for offline analysis and does not bound other weights, gating at finer granularity, or end-to-end behavior.
+
+The two-round timing for one secondary configuration showed a large discrepancy. A separate replication of tower SDPA, DA15 and 0.7 uses the same physical GPU, freshly checked for availability, with `bash "$experiment/launch.sh" sweep.py replication --samples 1_img --weights 7 --pair-step 2 --only flow`. Place that run's log and raw JSON in `xyz/recheck/run.log` and `xyz/recheck/raw/1_img.json`. Run `python3 audit_recheck.py "$RESULTS"`. The full grid always preserves the original measurements.

@@ -145,6 +145,24 @@ class GalleryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "4_img/w2"):
             gallery.read_results(self.root)
 
+    def test_offline_package_only_contains_viewer_files(self):
+        from pack_gallery import pack
+        from zipfile import ZipFile
+        self.add_orbits()
+        (self.root/'run.log').write_text('not part of the viewer')
+        gallery.build(self.root)
+        archive=self.root/'viewer.zip'
+        pack(self.root,archive)
+        with ZipFile(archive) as z:
+            self.assertNotIn('run.log',z.namelist())
+            self.assertEqual(z.read('views/10_img-w9.png'),self.sheet.read_bytes())
+            self.assertIn('orbit/1_img-w5.webp',z.namelist())
+            self.assertIsNone(z.testzip())
+        self.rows[0][2]+=1
+        self.write_csv()
+        with self.assertRaisesRegex(ValueError,'out of sync'):
+            pack(self.root,archive)
+
 
 if __name__ == "__main__":
     unittest.main()

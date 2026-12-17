@@ -15,8 +15,16 @@ LIGHT = '#e1f2ef'
 BG = '#f3f6f9'
 RULE = '#c8d6de'
 NAMES = dict(zip(SAMPLES, ('龟背城堡', '塔楼', '半身像', '盔甲')))
-MAIN = {'0_img':2,'1_img':0,'4_img':0,'10_img':0}
-HIGHLIGHTS = ('sdpa','da15','w1','w3','w5','w9')
+MAIN = {'0_img':2,'1_img':0,'4_img':2,'10_img':0}
+HIGHLIGHTS = ('sdpa','da15','w1','w3','w4','w5','w9')
+DETAILS = (
+    ('1_img',1,195,44,'塔尖和塔身'),
+    ('0_img',0,170,180,'龟壳与城墙'),
+    ('0_img',1,170,180,'龟壳侧面'),
+    ('4_img',2,180,103,'发髻与面部'),
+    ('4_img',0,180,290,'背部衣领'),
+    ('10_img',2,195,185,'双手与杯沿'),
+)
 
 
 @lru_cache(None)
@@ -78,11 +86,38 @@ def overview(root, step, modes=HIGHLIGHTS):
     image.resize((1280,round(image.height*1280/image.width)),Image.Resampling.LANCZOS).save(root/'overview-small.png')
 
 
+def details(root, step):
+    """Pixel-for-pixel crops of the six most informative low-weight panels."""
+    side,left,top = 320,222,194
+    modes=MODES[:6]
+    image=Image.new('RGB',(left+side*len(modes),top+side*len(DETAILS)+60),BG)
+    d=title(image,'局部对照   /   低权重下的表面变化',
+            '同一行从原始 720 像素视图截取相同的 320 × 320 像素区域。观察同一物体的不同面，尤其是轮廓、透底和碎片。',step)
+    d.rectangle((0,125,image.width,top-1), fill=INK)
+    text(d,(26,159),'观察区域',24,True,'white')
+    for j,m in enumerate(modes):
+        text(d,(left+(j+.5)*side,159),label(m),29,True,'white','mm',True)
+    for i,(s,a,x,y,part) in enumerate(DETAILS):
+        pos=top+i*side
+        text(d,(24,pos+120),part,28,True)
+        text(d,(24,pos+163),f'{s}   {ANGLES[a]}°',23,False,SUB,latin=True)
+        text(d,(24,pos+204),f'({x}, {y})',21,False,SUB,latin=True)
+        for j,m in enumerate(modes):
+            with Image.open(root/'views'/f'{s}-{m}.png') as im:
+                if im.size!=(2160,720):
+                    raise ValueError('Original 720 px three-view sheets are required for these crops')
+                sx=720*a+x
+                image.paste(im.crop((sx,y,sx+side,y+side)),(left+j*side,pos))
+        d.line((0,pos+side-1,left-1,pos+side-1),fill=RULE,width=2)
+    text(d,(26,image.height-29),'括号内为截取区域左上角在对应单视图中的像素坐标。各行直接使用解码结果，未做补洞或锐化。',23,False,SUB)
+    image.save(root/'details.png')
+
+
 def full(root, step, results, s):
     side,left,top=480,232,190
     image=Image.new('RGB',(left+3*side,top+len(MODES)*side+56),BG)
     d=title(image,f'{NAMES[s]}   /   {s}    全部权重与视角',
-            'SDPA 与纯 Draft 为对照。三视图使用相同尺度，图左为该样本两轮 HR 含准备总耗时及相对 SDPA 的加速比。',step)
+            'SDPA 与纯 Draft 为对照。各行使用相同尺度，左侧为含准备的 HR 耗时（两轮平均）及相对 SDPA 的加速比。',step)
     d.rectangle((0,125,image.width,top-1),fill=INK)
     text(d,(26,157),'方法',24,True,'white')
     for i,angle in enumerate(ANGLES):
@@ -145,6 +180,7 @@ def main():
     results=read_results(a.root,a.step)['results']
     (a.root/'boards').mkdir(exist_ok=True)
     overview(a.root,a.step)
+    details(a.root,a.step)
     timing(a.root,a.step)
     for s in SAMPLES:
         full(a.root,a.step,results,s)

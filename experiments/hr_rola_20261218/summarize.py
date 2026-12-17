@@ -48,18 +48,18 @@ def collect_reference(outputs):
     return refs
 
 
-def audit_sample(d, name, ref, step):
+def audit_sample(d, name, ref, step, modes=MODES):
     check(d['sample']==name and d['seed']==42 and d['pair_step']==step, f'{name} wrong protocol')
     for key in ('n','seed','input_sha256','sampler','previous_sha256','device','torch_version'):
         check(ref[key]==d[key], f'{name} changed {key}')
-    check(list(MODES)==d['modes'] and len(d['rows'])==3*len(MODES), f'{name} incomplete grid')
+    check(list(modes)==d['modes'] and len(d['rows'])==3*len(modes), f'{name} incomplete grid')
     check(d['sampler']['params']['steps']==12, 'wrong number of sampler steps')
     check(set(d['input_sha256'])=={'coords','proj','noise','global','neg_proj','neg_global'} and
           all(valid_hash(v) for v in d['input_sha256'].values()), f'{name} invalid input hashes')
-    order = list(MODES)
+    order = list(modes)
     random.Random(1218 + SAMPLES.index(name)).shuffle(order)
-    expected = [(m, r) for r, seq in ((-1, MODES),(0,order),(1,order[::-1])) for m in seq]
-    by_mode = {m:[] for m in MODES}
+    expected = [(m, r) for r, seq in ((-1, modes),(0,order),(1,order[::-1])) for m in seq]
+    by_mode = {m:[] for m in modes}
     for (mode, r), row in zip(expected, d['rows']):
         key = f'{name}/{mode}/{r}'
         check(row['mode']==mode and row['trial']==r and row['warmup'] is (r<0), key+' order')
@@ -92,7 +92,7 @@ def audit_sample(d, name, ref, step):
         else:
             check(by_mode[mode][0]['latent_sha256']==row['latent_sha256'], key+' nondeterministic')
         by_mode[mode].append(row)
-    check(len({v[0]['latent_sha256'] for v in by_mode.values()})==len(MODES),
+    check(len({v[0]['latent_sha256'] for v in by_mode.values()})==len(modes),
           f'{name} duplicate output')
     out = {}
     for mode, (warm,r0,r1) in by_mode.items():
