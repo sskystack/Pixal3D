@@ -103,12 +103,20 @@ class SparseMultiHeadAttention(nn.Module):
             qkv = self._linear(self.to_qkv, x)
             qkv = self._fused_pre(qkv, num_fused=3)
             separate_qkv = None
+            linear_inputs = None
+            use_linear = (self.draft_attention2_options is not None and
+                          self.draft_attention2_options.get("linear_weight", 0.) != 0.)
+            if use_linear and not (self.attn_mode == "full" and self.qk_rms_norm and self.use_rope):
+                raise ValueError("Draft linear compensation needs full self attention, Q/K norm and RoPE")
             if self.qk_rms_norm or self.use_rope:
                 q, k, v = qkv.unbind(dim=-3)
                 if self.qk_rms_norm:
                     q = self.q_rms_norm(q)
                     k = self.k_rms_norm(k)
                 if self.use_rope:
+                    if use_linear:
+                        # Branch before full RoPE. SiLU must precede the low-rank rotation.
+                        linear_inputs = q.feats, k.feats, self.rope.phases_for(q)
                     q, k = self.rope(q, k)
                 parts = (q.feats, k.feats, v.feats)
                 if (self.attn_mode == "full" and self.draft_attention2_options is not None
@@ -123,7 +131,8 @@ class SparseMultiHeadAttention(nn.Module):
                 if self.draft_attention2_options is None:
                     h = sparse_scaled_dot_product_attention(qkv)
                 else:
-                    h = draft_attention2(qkv, operands=separate_qkv, **self.draft_attention2_options)
+                    h = draft_attention2(qkv, operands=separate_qkv, linear_inputs=linear_inputs,
+                                         **self.draft_attention2_options)
             elif self.attn_mode == "windowed":
                 h = sparse_windowed_scaled_dot_product_self_attention(
                     qkv, self.window_size, shift_window=self.shift_window

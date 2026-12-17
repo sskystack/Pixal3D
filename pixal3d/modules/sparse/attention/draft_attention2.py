@@ -46,7 +46,13 @@ def _sparge_attention(q, k, v, sparse_config):
     return out.squeeze(0).transpose(0, 1).to(q.dtype)
 
 
-def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi", operands=None, anemoi_runner=None):
+def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi", operands=None,
+                     anemoi_runner=None, linear_weight=0., linear_inputs=None, linear_pair_step=1):
+    if linear_weight:
+        if linear_inputs is None:
+            raise ValueError("Missing pre-RoPE Q/K and phases for Draft linear compensation")
+        from .rola_triton import linear_fusion
+        q_norm, k_norm, phases = linear_inputs
     if backend == "anemoi":
         from anemoi.layers.attention import VisualLayout, anemoi_attention
 
@@ -71,6 +77,11 @@ def draft_attention2(qkv, *, layer, sparse_config, quant_config, backend="anemoi
                 sparse_config=sparse_config,
                 quant_config=quant_config,
             ).squeeze(0)
+        if linear_weight:
+            # The sparse output has already been restored to the input token order.
+            # Never pool context across objects in a ragged batch.
+            out = linear_fusion(q_norm[sample], k_norm[sample], v[sample], phases[sample],
+                                out, linear_weight, pair_step=linear_pair_step)
         outputs.append(out)
 
     if operands is not None and len(outputs) == 1:
